@@ -134,6 +134,42 @@ test('Split PDF and Text to PDF keep their selected routes after file input', as
   expect(textDownload.suggestedFilename()).toMatch(/\.pdf$/i);
 });
 
+test('the shared chooser is the only visible PDF picker and preserves the active tool', async ({ page }) => {
+  await page.goto('/compress-pdf/');
+  await expect(page.getByRole('button', { name: 'Choose file', exact: true })).toHaveCount(1);
+  const activeInput = page.locator('#generator input[type="file"]');
+  await expect(activeInput).toHaveCount(1);
+  await expect(activeInput).toHaveAttribute('accept', '.pdf,application/pdf');
+
+  const chooserEvent = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Choose file', exact: true }).click();
+  const chooser = await chooserEvent;
+  await chooser.setFiles(path.join(fixtures, 'first.pdf'));
+  await expect(page.getByText(/first\.pdf \(.+\)/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Compress & Download PDF' })).toBeEnabled();
+  expect(new URL(page.url()).pathname).toBe('/compress-pdf/');
+
+  await page.goto('/text-to-pdf/');
+  await expect(page.getByRole('button', { name: 'Choose file', exact: true })).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Upload TXT File' })).toHaveCount(0);
+});
+
+test('language selection updates page copy and mobile appearance control works', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/compress-pdf/');
+  await page.locator('select[aria-label="Select language"]').selectOption('es');
+  await expect(page.locator('#generator h2').first()).toHaveText('Comprimir PDF');
+  await expect(page.locator('#generator h3').first()).toHaveText('Comprimir y optimizar PDF');
+  await expect(page.getByRole('heading', { name: /Preguntas frecuentes/i })).toBeVisible();
+
+  const appearance = page.locator('select[aria-label="Apariencia"]');
+  await expect(appearance).toBeVisible();
+  await appearance.selectOption('dark');
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  await appearance.selectOption('light');
+  await expect(page.locator('html')).not.toHaveClass(/dark/);
+});
+
 test('cookie choices can be customized, saved, reopened, and changed', async ({ page }) => {
   await page.goto('/text-to-pdf/');
   const banner = page.getByRole('region', { name: 'Privacy and cookie preferences' });

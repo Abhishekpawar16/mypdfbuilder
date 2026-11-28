@@ -2,13 +2,16 @@ import React, { useMemo, useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Eye } from 'lucide-react';
 import { PdfSettings } from '../types/pdf';
 import { getPageDimensions, paginateText } from '../utils/pdfGenerator';
+import { translate } from '../data/i18n';
 
 interface PdfPreviewProps {
   text: string;
   settings: PdfSettings;
+  language: string;
 }
 
-export const PdfPreview: React.FC<PdfPreviewProps> = ({ text, settings }) => {
+export const PdfPreview: React.FC<PdfPreviewProps> = ({ text, settings, language }) => {
+  const tr = (phrase: string) => translate(language, phrase);
   const [currentPage, setCurrentPage] = useState(1);
 
   const dims = useMemo(() => getPageDimensions(settings), [settings]);
@@ -49,9 +52,9 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({ text, settings }) => {
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
           <Eye className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-          <span>Live PDF Preview</span>
+          <span>{tr('Live PDF Preview')}</span>
           <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
-            {pages.length} {pages.length === 1 ? 'Page' : 'Pages'}
+            {pages.length} {pages.length === 1 ? tr('Page') : tr('pages')}
           </span>
         </div>
 
@@ -60,19 +63,19 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({ text, settings }) => {
             type="button"
             disabled={currentPage <= 1}
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            aria-label="Previous preview page"
+            aria-label={tr('Previous preview page')}
             className="rounded-lg border border-slate-300 bg-white p-1.5 text-slate-700 transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
           <span className="px-2 text-xs font-medium text-slate-600 dark:text-slate-300">
-            Page {activePageIndex + 1} of {pages.length}
+            {tr('Page')} {activePageIndex + 1} {tr('of')} {pages.length}
           </span>
           <button
             type="button"
             disabled={currentPage >= pages.length}
             onClick={() => setCurrentPage((p) => Math.min(pages.length, p + 1))}
-            aria-label="Next preview page"
+            aria-label={tr('Next preview page')}
             className="rounded-lg border border-slate-300 bg-white p-1.5 text-slate-700 transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             <ChevronRight className="h-4 w-4" />
@@ -135,7 +138,7 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({ text, settings }) => {
               {settings.pageNumbering !== 'none' && (
                 <span className="shrink-0">
                   {settings.pageNumbering === 'page-of'
-                    ? `Page ${activePageIndex + 1} of ${pages.length}`
+                    ? `${tr('Page')} ${activePageIndex + 1} ${tr('of')} ${pages.length}`
                     : `${activePageIndex + 1} / ${pages.length}`}
                 </span>
               )}

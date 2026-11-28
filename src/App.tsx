@@ -94,19 +94,19 @@ const PLATFORM_TABS: { id: ActivePlatformTool; label: string; icon: React.Compon
 ];
 
 const UI_TRANSLATIONS: Record<string, { dir: 'ltr' | 'rtl'; cta: string; start: string; upload: string; choose: string; tools: string; how: string; faq: string; contact: string }> = {
-  en: { dir: 'ltr', cta: 'Create PDF Free', start: 'Start Creating PDF', upload: 'Upload TXT File', choose: 'Choose file', tools: 'Every PDF Tool You Need on MyPDFBuilder', how: 'How to Convert Text to PDF in 3 Simple Steps', faq: 'Frequently Asked Questions', contact: 'Contact Us' },
-  es: { dir: 'ltr', cta: 'Crear PDF Gratis', start: 'Empezar a Crear PDF', upload: 'Subir Archivo TXT', choose: 'Elegir archivo', tools: 'Todas las Herramientas PDF en MyPDFBuilder', how: 'Cómo Convertir Texto a PDF en 3 Pasos', faq: 'Preguntas Frecuentes', contact: 'Contáctanos' },
-  fr: { dir: 'ltr', cta: 'Créer un PDF Gratuit', start: 'Créer un PDF', upload: 'Importer TXT', choose: 'Choisir un fichier', tools: 'Tous les Outils PDF sur MyPDFBuilder', how: 'Comment Convertir Texte en PDF en 3 Étapes', faq: 'Questions Fréquentes', contact: 'Contactez-nous' },
-  de: { dir: 'ltr', cta: 'PDF Kostenlos Erstellen', start: 'PDF Erstellen', upload: 'TXT Hochladen', choose: 'Datei wählen', tools: 'Alle PDF-Tools auf MyPDFBuilder', how: 'Text in PDF Umwandeln in 3 Schritten', faq: 'Häufig Gestellte Fragen', contact: 'Kontakt' },
-  hi: { dir: 'ltr', cta: 'मुफ़्त PDF बनाएं', start: 'PDF बनाना शुरू करें', upload: 'TXT फ़ाइल अपलोड करें', choose: 'फ़ाइल चुनें', tools: 'MyPDFBuilder पर सभी PDF टूल्स', how: '3 आसान चरणों में टेक्स्ट को PDF में बदलें', faq: 'अक्सर पूछे जाने वाले प्रश्न', contact: 'संपर्क करें' },
-  pt: { dir: 'ltr', cta: 'Criar PDF Grátis', start: 'Começar a Criar PDF', upload: 'Enviar Arquivo TXT', choose: 'Escolher arquivo', tools: 'Todas as Ferramentas PDF no MyPDFBuilder', how: 'Como Converter Texto para PDF em 3 Passos', faq: 'Perguntas Frequentes', contact: 'Fale Conosco' },
+  en: { dir: 'ltr', cta: 'Create PDF Free', start: 'Start Creating PDF', upload: 'Upload TXT File', choose: 'Choose files', tools: 'Every PDF Tool You Need on MyPDFBuilder', how: 'How to Convert Text to PDF in 3 Simple Steps', faq: 'Frequently Asked Questions', contact: 'Contact Us' },
+  es: { dir: 'ltr', cta: 'Crear PDF Gratis', start: 'Empezar a Crear PDF', upload: 'Subir Archivo TXT', choose: 'Elegir archivos', tools: 'Todas las Herramientas PDF en MyPDFBuilder', how: 'Cómo Convertir Texto a PDF en 3 Pasos', faq: 'Preguntas Frecuentes', contact: 'Contáctanos' },
+  fr: { dir: 'ltr', cta: 'Créer un PDF Gratuit', start: 'Créer un PDF', upload: 'Importer TXT', choose: 'Choisir des fichiers', tools: 'Tous les Outils PDF sur MyPDFBuilder', how: 'Comment Convertir Texte en PDF en 3 Étapes', faq: 'Questions Fréquentes', contact: 'Contactez-nous' },
+  de: { dir: 'ltr', cta: 'PDF Kostenlos Erstellen', start: 'PDF Erstellen', upload: 'TXT Hochladen', choose: 'Dateien wählen', tools: 'Alle PDF-Tools auf MyPDFBuilder', how: 'Text in PDF Umwandeln in 3 Schritten', faq: 'Häufig Gestellte Fragen', contact: 'Kontakt' },
+  hi: { dir: 'ltr', cta: 'मुफ़्त PDF बनाएं', start: 'PDF बनाना शुरू करें', upload: 'TXT फ़ाइल अपलोड करें', choose: 'फ़ाइलें चुनें', tools: 'MyPDFBuilder पर सभी PDF टूल्स', how: '3 आसान चरणों में टेक्स्ट को PDF में बदलें', faq: 'अक्सर पूछे जाने वाले प्रश्न', contact: 'संपर्क करें' },
+  pt: { dir: 'ltr', cta: 'Criar PDF Grátis', start: 'Começar a Criar PDF', upload: 'Enviar Arquivo TXT', choose: 'Escolher arquivos', tools: 'Todas as Ferramentas PDF no MyPDFBuilder', how: 'Como Converter Texto para PDF em 3 Passos', faq: 'Perguntas Frequentes', contact: 'Fale Conosco' },
   zh: { dir: 'ltr', cta: '免费创建 PDF', start: '开始创建 PDF', upload: '上传 TXT 文件', choose: '选择文件', tools: 'MyPDFBuilder 全部 PDF 工具', how: '3 个简单步骤将文本转换为 PDF', faq: '常见问题', contact: '联系我们' },
-  ar: { dir: 'rtl', cta: 'إنشاء PDF مجاناً', start: 'ابدأ إنشاء PDF', upload: 'رفع ملف TXT', choose: 'اختر ملفاً', tools: 'جميع أدوات PDF على MyPDFBuilder', how: 'كيفية تحويل النص إلى PDF في 3 خطوات', faq: 'الأسئلة الشائعة', contact: 'اتصل بنا' },
+  ar: { dir: 'rtl', cta: 'إنشاء PDF مجاناً', start: 'ابدأ إنشاء PDF', upload: 'رفع ملف TXT', choose: 'اختر الملفات', tools: 'جميع أدوات PDF على MyPDFBuilder', how: 'كيفية تحويل النص إلى PDF في 3 خطوات', faq: 'الأسئلة الشائعة', contact: 'اتصل بنا' },
   ja: { dir: 'ltr', cta: '無料でPDF作成', start: 'PDFを作成開始', upload: 'TXTをアップロード', choose: 'ファイルを選択', tools: 'MyPDFBuilderのすべてのPDFツール', how: '3ステップでテキストをPDFに変換', faq: 'よくある質問', contact: 'お問い合わせ' },
   ko: { dir: 'ltr', cta: '무료 PDF 만들기', start: 'PDF 만들기 시작', upload: 'TXT 파일 업로드', choose: '파일 선택', tools: 'MyPDFBuilder의 모든 PDF 도구', how: '3단계로 텍스트를 PDF로 변환하기', faq: '자주 묻는 질문', contact: '문의하기' },
-  ru: { dir: 'ltr', cta: 'Создать PDF Бесплатно', start: 'Создать PDF', upload: 'Загрузить TXT', choose: 'Выбрать файл', tools: 'Все Инструменты PDF на MyPDFBuilder', how: 'Как Конвертировать Текст в PDF за 3 Шага', faq: 'Частые Вопросы', contact: 'Связаться с нами' },
+  ru: { dir: 'ltr', cta: 'Создать PDF Бесплатно', start: 'Создать PDF', upload: 'Загрузить TXT', choose: 'Выбрать файлы', tools: 'Все Инструменты PDF на MyPDFBuilder', how: 'Как Конвертировать Текст в PDF за 3 Шага', faq: 'Частые Вопросы', contact: 'Связаться с нами' },
   it: { dir: 'ltr', cta: 'Crea PDF Gratis', start: 'Inizia a Creare PDF', upload: 'Carica File TXT', choose: 'Scegli file', tools: 'Tutti gli Strumenti PDF su MyPDFBuilder', how: 'Come Convertire Testo in PDF in 3 Passaggi', faq: 'Domande Frequenti', contact: 'Contattaci' },
-  tr: { dir: 'ltr', cta: 'Ücretsiz PDF Oluştur', start: 'PDF Oluşturmaya Başla', upload: 'TXT Dosyası Yükle', choose: 'Dosya seç', tools: 'MyPDFBuilder Tüm PDF Araçları', how: '3 Adımda Metni PDF’ye Dönüştürme', faq: 'Sıkça Sorulan Sorular', contact: 'İletişim' },
+  tr: { dir: 'ltr', cta: 'Ücretsiz PDF Oluştur', start: 'PDF Oluşturmaya Başla', upload: 'TXT Dosyası Yükle', choose: 'Dosyaları seç', tools: 'MyPDFBuilder Tüm PDF Araçları', how: '3 Adımda Metni PDF’ye Dönüştürme', faq: 'Sıkça Sorulan Sorular', contact: 'İletişim' },
   id: { dir: 'ltr', cta: 'Buat PDF Gratis', start: 'Mulai Buat PDF', upload: 'Unggah File TXT', choose: 'Pilih file', tools: 'Semua Alat PDF di MyPDFBuilder', how: 'Cara Mengubah Teks ke PDF dalam 3 Langkah', faq: 'Pertanyaan Umum', contact: 'Hubungi Kami' },
   bn: { dir: 'ltr', cta: 'বিনামূল্যে PDF তৈরি করুন', start: 'PDF তৈরি শুরু করুন', upload: 'TXT ফাইল আপলোড', choose: 'ফাইল বাছুন', tools: 'MyPDFBuilder-এর সব PDF টুলস', how: '৩টি সহজ ধাপে টেক্সটকে PDF-এ রূপান্তর করুন', faq: 'সচরাচর জিজ্ঞাসিত প্রশ্ন', contact: 'যোগাযোগ করুন' },
 };
@@ -301,6 +301,8 @@ export default function App() {
 
   const selectPlatformTool = (tool: ActivePlatformTool) => {
     setActivePlatformTool(tool);
+    setStatusBanner(null);
+    setIsDragging(false);
     if (typeof window !== 'undefined') {
       const targetPath = `/${TOOLS_SEO[tool].slug}/`;
       if (window.location.pathname !== targetPath) {
@@ -310,10 +312,11 @@ export default function App() {
     setConvertDropdownOpen(false);
     setAllToolsDropdownOpen(false);
     setMobileMenuOpen(false);
-    const el = document.getElementById('generator');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-    if (tool === 'text-to-pdf') setTimeout(() => editorRef.current?.focus(), 350);
   };
+
+  useEffect(() => {
+    document.getElementById('upload-zone')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [activePlatformTool]);
 
   const getActiveFileInput = () => (activePlatformTool === 'text-to-pdf' ? fileInputRef.current : toolFileInputRef.current);
 
@@ -733,6 +736,7 @@ export default function App() {
                   if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsDragging(false);
                 }}
                 onDrop={handleSharedDrop}
+                id="upload-zone"
                 className={`rounded-3xl border-2 border-dashed bg-white px-6 py-10 text-center shadow-sm transition dark:bg-slate-900 ${
                   isDragging
                     ? 'border-indigo-500 ring-2 ring-indigo-500/30'
@@ -803,6 +807,7 @@ export default function App() {
             {activePlatformTool !== 'text-to-pdf' ? (
               <Suspense fallback={<div role="status" aria-live="polite" className="rounded-xl border border-slate-200 bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900">{tr('Loading PDF tool…')}</div>}>
                 <PdfToolsSuite
+                  key={activePlatformTool}
                   activeTool={activePlatformTool}
                   language={lang}
                   filePickerInputRef={toolFileInputRef}
@@ -1308,3 +1313,4 @@ export default function App() {
     </div>
   );
 }
+

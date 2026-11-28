@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib';
 import JSZip from 'jszip';
 import type * as XLSX from 'xlsx';
@@ -85,10 +85,6 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error'; msg: string } | null>(null);
 
-  useEffect(() => {
-    setStatus(null);
-  }, [activeTool]);
-
   // Merge PDF state
   const [mergeFiles, setMergeFiles] = useState<File[]>([]);
 
@@ -99,10 +95,22 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
 
   // Compress PDF state
   const [compressFile, setCompressFile] = useState<File | null>(null);
+  const [compressObjectStreams, setCompressObjectStreams] = useState(true);
+  const [compressRemoveMetadata, setCompressRemoveMetadata] = useState(true);
 
   // JPG to PDF state
   const [imageFiles, setImageFiles] = useState<{ file: File; previewUrl: string }[]>([]);
   const [imgOrientation, setImgOrientation] = useState<'portrait' | 'landscape'>('portrait');
+  const [imgPageSize, setImgPageSize] = useState<'a4' | 'letter' | 'legal' | 'original' | 'custom'>('a4');
+  const [imgMargin, setImgMargin] = useState(10);
+  const [imgCustomWidth, setImgCustomWidth] = useState(210);
+  const [imgCustomHeight, setImgCustomHeight] = useState(297);
+  const imagePreviewUrls = useRef(new Set<string>());
+
+  useEffect(() => () => {
+    imagePreviewUrls.current.forEach((url) => URL.revokeObjectURL(url));
+    imagePreviewUrls.current.clear();
+  }, []);
 
   // PDF to JPG state
   const [pdfToJpgPages, setPdfToJpgPages] = useState<{ page: number; dataUrl: string }[]>([]);
@@ -185,22 +193,22 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
       const src = await PDFDocument.load(await splitFile.arrayBuffer());
       const total = src.getPageCount();
       const indices = new Set<number>();
-      for (const part of splitRange.split(',')) {
-        const trimmed = part.trim();
-        if (!trimmed) continue;
-        if (trimmed.includes('-')) {
-          const [a, b] = trimmed.split('-').map((n) => parseInt(n.trim(), 10));
-          if (!Number.isNaN(a) && !Number.isNaN(b)) {
-            for (let p = Math.max(1, a); p <= Math.min(total, b); p++) indices.add(p - 1);
-          }
-        } else {
-          const n = parseInt(trimmed, 10);
-          if (!Number.isNaN(n) && n >= 1 && n <= total) indices.add(n - 1);
+      const parts = splitRange.split(',').map((part) => part.trim());
+      const validToken = /^\d+(?:\s*-\s*\d+)?$/;
+      if (!parts.length || parts.some((part) => !validToken.test(part))) {
+        setStatus({ type: 'error', msg: `Enter valid page numbers between 1 and ${total} (e.g. 1-3, 5).` });
+        return;
+      }
+      for (const part of parts) {
+        const [start, end = start] = part.split('-').map((value) => Number(value.trim()));
+        if (start < 1 || end > total || start > end) {
+          setStatus({ type: 'error', msg: `Enter valid page numbers between 1 and ${total} (e.g. 1-3, 5).` });
+          return;
         }
+        for (let page = start; page <= end; page++) indices.add(page - 1);
       }
       if (indices.size === 0) {
         setStatus({ type: 'error', msg: `Enter valid page numbers between 1 and ${total} (e.g. 1-3, 5).` });
-        setBusy(false);
         return;
       }
       const outDoc = await PDFDocument.create();
@@ -222,19 +230,22 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
     setBusy(true);
     setStatus(null);
     try {
-      const origSize = compressFile.size;
       const doc = await PDFDocument.load(await compressFile.arrayBuffer(), { updateMetadata: false });
-      doc.setTitle('');
-      doc.setAuthor('');
-      doc.setSubject('');
-      doc.setKeywords([]);
-      const out = await doc.save({ useObjectStreams: true, addDefaultPage: false });
+      if (compressRemoveMetadata) {
+        doc.setTitle('');
+        doc.setAuthor('');
+        doc.setSubject('');
+        doc.setKeywords([]);
+        doc.setCreator('');
+        doc.setProducer('');
+      }
+      const out = await doc.save({ useObjectStreams: compressObjectStreams, addDefaultPage: false });
       const blob = createPdfBlob(out);
       downloadBlob(blob, `compressed-${compressFile.name}`);
-      const savedPct = origSize > 0 ? Math.max(0, Math.round(((origSize - blob.size) / origSize) * 100)) : 0;
+      const savedPct = compressFile.size > 0 ? Math.round(((compressFile.size - blob.size) / compressFile.size) * 100) : 0;
       setStatus({
         type: 'success',
-        msg: `Optimized PDF: ${formatBytes(origSize)} → ${formatBytes(blob.size)} (${savedPct}% smaller).`,
+        msg: `Optimized PDF: ${formatBytes(compressFile.size)} → ${formatBytes(blob.size)} (${savedPct}% size change).`,
       });
     } catch (e) {
       setStatus({ type: 'error', msg: e instanceof Error ? e.message : 'Compression failed.' });
@@ -253,20 +264,34 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
     setStatus(null);
     try {
       const { jsPDF } = await import('jspdf');
-      const doc = new jsPDF({ orientation: imgOrientation, unit: 'mm', format: 'a4' });
-      const pageW = doc.internal.pageSize.getWidth();
-      const pageH = doc.internal.pageSize.getHeight();
-      const margin = 10;
-
-      for (let i = 0; i < imageFiles.length; i++) {
-        if (i > 0) doc.addPage('a4', imgOrientation);
-        const item = imageFiles[i];
-        const img = await new Promise<HTMLImageElement>((res, rej) => {
+      if (imgPageSize === 'custom' && (![imgCustomWidth, imgCustomHeight].every(Number.isFinite) || imgCustomWidth < 25 || imgCustomHeight < 25 || imgCustomWidth > 1000 || imgCustomHeight > 1000)) {
+        throw new Error('Custom page width and height must be between 25 mm and 1000 mm.');
+      }
+      const loadedImages = await Promise.all(imageFiles.map((item) => new Promise<HTMLImageElement>((res, rej) => {
           const im = new Image();
           im.onload = () => res(im);
           im.onerror = rej;
           im.src = item.previewUrl;
-        });
+        })));
+      const getPageSize = (img: HTMLImageElement): [number, number] => {
+        if (imgPageSize === 'original') return [img.width * 25.4 / 96, img.height * 25.4 / 96];
+        if (imgPageSize === 'custom') return [imgCustomWidth, imgCustomHeight];
+        const sizes: Record<'a4' | 'letter' | 'legal', [number, number]> = {
+          a4: [210, 297],
+          letter: [215.9, 279.4],
+          legal: [215.9, 355.6],
+        };
+        const [portraitWidth, portraitHeight] = sizes[imgPageSize];
+        return imgOrientation === 'landscape' ? [portraitHeight, portraitWidth] : [portraitWidth, portraitHeight];
+      };
+      const firstSize = getPageSize(loadedImages[0]);
+      const doc = new jsPDF({ unit: 'mm', format: firstSize, orientation: firstSize[0] > firstSize[1] ? 'landscape' : 'portrait' });
+
+      for (let i = 0; i < imageFiles.length; i++) {
+        const img = loadedImages[i];
+        const [pageW, pageH] = getPageSize(img);
+        if (i > 0) doc.addPage([pageW, pageH], pageW > pageH ? 'landscape' : 'portrait');
+        const margin = Math.min(imgMargin, Math.max(0, (Math.min(pageW, pageH) - 1) / 2));
         const maxW = pageW - margin * 2;
         const maxH = pageH - margin * 2;
         const ratio = Math.min(maxW / img.width, maxH / img.height);
@@ -540,6 +565,16 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
             onChange={(e) => setCompressFile(takeSelectedFiles(e.currentTarget)[0] || null)}
           />
           {compressFile && <p className="text-sm text-slate-500">{compressFile.name} ({formatBytes(compressFile.size)})</p>}
+          <div className="flex flex-wrap gap-4 text-sm">
+            <label className="inline-flex items-center gap-2">
+              <input type="checkbox" checked={compressObjectStreams} onChange={(e) => setCompressObjectStreams(e.target.checked)} />
+              {tr('Use PDF object stream compression')}
+            </label>
+            <label className="inline-flex items-center gap-2">
+              <input type="checkbox" checked={compressRemoveMetadata} onChange={(e) => setCompressRemoveMetadata(e.target.checked)} />
+              {tr('Remove document metadata')}
+            </label>
+          </div>
           <button
             type="button"
             disabled={busy || !compressFile}
@@ -567,10 +602,11 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
             aria-label={tr('Choose JPG or PNG images')}
             className="hidden"
             onChange={(e) => {
-              const files = takeSelectedFiles(e.currentTarget).map((file) => ({
-                file,
-                previewUrl: URL.createObjectURL(file),
-              }));
+              const files = takeSelectedFiles(e.currentTarget).map((file) => {
+                const previewUrl = URL.createObjectURL(file);
+                imagePreviewUrls.current.add(previewUrl);
+                return { file, previewUrl };
+              });
               if (files.length) setImageFiles((p) => [...p, ...files]);
             }}
           />
@@ -582,7 +618,12 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                   <img src={item.previewUrl} alt={item.file.name} className="h-24 w-full object-cover" />
                   <button
                     type="button"
-                    onClick={() => setImageFiles((p) => p.filter((_, i) => i !== idx))}
+                    aria-label={`${tr('Remove')} ${item.file.name}`}
+                    onClick={() => {
+                      URL.revokeObjectURL(item.previewUrl);
+                      imagePreviewUrls.current.delete(item.previewUrl);
+                      setImageFiles((p) => p.filter((_, i) => i !== idx));
+                    }}
                     className="absolute right-1 top-1 rounded-full bg-slate-900/70 p-1 text-white"
                   >
                     <Trash2 className="h-3 w-3" />
@@ -591,15 +632,57 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
               ))}
             </div>
           )}
-          <div className="flex flex-wrap items-center gap-3">
-            <select
-              value={imgOrientation}
-              onChange={(e) => setImgOrientation(e.target.value as 'portrait' | 'landscape')}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
-            >
-              <option value="portrait">{tr('Portrait (A4)')}</option>
-              <option value="landscape">{tr('Landscape (A4)')}</option>
-            </select>
+          <div className="flex flex-wrap items-end gap-3">
+            <label className="flex flex-col gap-1 text-xs font-semibold">
+              {tr('Page size')}
+              <select
+                aria-label={tr('Page size')}
+                value={imgPageSize}
+                onChange={(e) => setImgPageSize(e.target.value as typeof imgPageSize)}
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-normal dark:border-slate-700 dark:bg-slate-950"
+              >
+                <option value="a4">A4</option>
+                <option value="letter">Letter</option>
+                <option value="legal">Legal</option>
+                <option value="original">{tr('Original image size')}</option>
+                <option value="custom">{tr('Custom size')}</option>
+              </select>
+            </label>
+            {['a4', 'letter', 'legal'].includes(imgPageSize) && (
+              <label className="flex flex-col gap-1 text-xs font-semibold">
+                {tr('Orientation')}
+                <select
+                  aria-label={tr('Orientation')}
+                  value={imgOrientation}
+                  onChange={(e) => setImgOrientation(e.target.value as 'portrait' | 'landscape')}
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-normal dark:border-slate-700 dark:bg-slate-950"
+                >
+                  <option value="portrait">{tr('Portrait')}</option>
+                  <option value="landscape">{tr('Landscape')}</option>
+                </select>
+              </label>
+            )}
+            {imgPageSize === 'custom' && (
+              <>
+                <label className="flex flex-col gap-1 text-xs font-semibold">
+                  {tr('Page width (mm)')}
+                  <input aria-label={tr('Page width (mm)')} type="number" min={25} max={1000} step={1} value={imgCustomWidth} onChange={(e) => setImgCustomWidth(Number(e.target.value))} className="w-32 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-normal dark:border-slate-700 dark:bg-slate-950" />
+                </label>
+                <label className="flex flex-col gap-1 text-xs font-semibold">
+                  {tr('Page height (mm)')}
+                  <input aria-label={tr('Page height (mm)')} type="number" min={25} max={1000} step={1} value={imgCustomHeight} onChange={(e) => setImgCustomHeight(Number(e.target.value))} className="w-32 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-normal dark:border-slate-700 dark:bg-slate-950" />
+                </label>
+              </>
+            )}
+            <label className="flex flex-col gap-1 text-xs font-semibold">
+              {tr('Margins (mm)')}
+              <select aria-label={tr('Margins (mm)')} value={imgMargin} onChange={(e) => setImgMargin(Number(e.target.value))} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-normal dark:border-slate-700 dark:bg-slate-950">
+                <option value={0}>0 mm</option>
+                <option value={5}>5 mm</option>
+                <option value={10}>10 mm</option>
+                <option value={20}>20 mm</option>
+              </select>
+            </label>
             <button
               type="button"
               disabled={busy || imageFiles.length === 0}
@@ -1191,3 +1274,4 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
     </div>
   );
 };
+

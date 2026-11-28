@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { Calculator, CaseSensitive, Check, FileText, Hash, Sparkles, X } from 'lucide-react';
+import { translate } from '../data/i18n';
 
 export type UtilityToolId = 'word-counter' | 'char-counter' | 'text-formatter' | 'page-calculator' | null;
 
 interface AdditionalToolsModalProps {
   activeTool: UtilityToolId;
+  language: string;
   onClose: () => void;
   editorText: string;
   onApplyToEditor: (newText: string) => void;
@@ -19,10 +21,12 @@ const PAPER_SIZES = [
 
 export const AdditionalToolsModal: React.FC<AdditionalToolsModalProps> = ({
   activeTool,
+  language,
   onClose,
   editorText,
   onApplyToEditor,
 }) => {
+  const tr = (phrase: string) => translate(language, phrase);
   const [localText, setLocalText] = useState(editorText);
   const [applied, setApplied] = useState(false);
 
@@ -67,16 +71,16 @@ export const AdditionalToolsModal: React.FC<AdditionalToolsModalProps> = ({
             {activeTool === 'text-formatter' && <CaseSensitive className="h-5 w-5 text-indigo-600" />}
             {activeTool === 'page-calculator' && <Calculator className="h-5 w-5 text-indigo-600" />}
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              {activeTool === 'word-counter' && 'Word Counter & Reading Time'}
-              {activeTool === 'char-counter' && 'Character & Line Counter'}
-              {activeTool === 'text-formatter' && 'Text Formatter'}
-              {activeTool === 'page-calculator' && 'PDF Page Size Calculator'}
+              {activeTool === 'word-counter' && tr('Word Counter & Reading Time')}
+              {activeTool === 'char-counter' && tr('Character & Line Counter')}
+              {activeTool === 'text-formatter' && tr('Text Formatter')}
+              {activeTool === 'page-calculator' && tr('PDF Page Size Calculator')}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close tool"
+            aria-label={tr('Close tool')}
             className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
           >
             <X className="h-5 w-5" />
@@ -86,17 +90,17 @@ export const AdditionalToolsModal: React.FC<AdditionalToolsModalProps> = ({
         {activeTool === 'page-calculator' ? (
           <div className="mt-4 space-y-4">
             <p className="text-sm text-slate-600 dark:text-slate-300">
-              Compare standard PDF page dimensions in millimeters, inches, and 300 DPI print pixels.
+              {tr('Compare standard PDF page dimensions in millimeters, inches, and 300 DPI print pixels.')}
             </p>
             <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                   <tr>
-                    <th className="px-4 py-3">Format</th>
-                    <th className="px-4 py-3">Millimeters</th>
-                    <th className="px-4 py-3">Inches</th>
+                    <th className="px-4 py-3">{tr('Format')}</th>
+                    <th className="px-4 py-3">{tr('Millimeters')}</th>
+                    <th className="px-4 py-3">{tr('Inches')}</th>
                     <th className="px-4 py-3">300 DPI</th>
-                    <th className="px-4 py-3">Common Use</th>
+                    <th className="px-4 py-3">{tr('Common Use')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -106,7 +110,7 @@ export const AdditionalToolsModal: React.FC<AdditionalToolsModalProps> = ({
                       <td className="px-4 py-3">{row.mm}</td>
                       <td className="px-4 py-3">{row.inches}</td>
                       <td className="px-4 py-3">{row.px300}</td>
-                      <td className="px-4 py-3">{row.use}</td>
+                      <td className="px-4 py-3">{tr(row.use)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -117,28 +121,28 @@ export const AdditionalToolsModal: React.FC<AdditionalToolsModalProps> = ({
           <div className="mt-4 space-y-4">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-                <div className="text-xs text-slate-500 dark:text-slate-400">Words</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">{tr('Words')}</div>
                 <div className="text-xl font-bold text-slate-900 dark:text-white">{stats.words}</div>
               </div>
               <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-                <div className="text-xs text-slate-500 dark:text-slate-400">Characters (with spaces)</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">{tr('Characters (with spaces)')}</div>
                 <div className="text-xl font-bold text-slate-900 dark:text-white">{stats.charsWithSpaces}</div>
               </div>
               <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-                <div className="text-xs text-slate-500 dark:text-slate-400">Characters (no spaces)</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">{tr('Characters (no spaces)')}</div>
                 <div className="text-xl font-bold text-slate-900 dark:text-white">{stats.charsWithoutSpaces}</div>
               </div>
               <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-                <div className="text-xs text-slate-500 dark:text-slate-400">Lines</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">{tr('Lines')}</div>
                 <div className="text-xl font-bold text-slate-900 dark:text-white">{stats.lines}</div>
               </div>
               <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-                <div className="text-xs text-slate-500 dark:text-slate-400">Sentences</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">{tr('Sentences')}</div>
                 <div className="text-xl font-bold text-slate-900 dark:text-white">{stats.sentences}</div>
               </div>
               <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-                <div className="text-xs text-slate-500 dark:text-slate-400">Reading Time</div>
-                <div className="text-xl font-bold text-slate-900 dark:text-white">~{stats.readingMins} min</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">{tr('Reading Time')}</div>
+                <div className="text-xl font-bold text-slate-900 dark:text-white">~{stats.readingMins} {tr('min')}</div>
               </div>
             </div>
 
@@ -149,14 +153,14 @@ export const AdditionalToolsModal: React.FC<AdditionalToolsModalProps> = ({
                   onClick={() => transform((s) => s.toUpperCase())}
                   className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
-                  UPPERCASE
+                  {tr('UPPERCASE')}
                 </button>
                 <button
                   type="button"
                   onClick={() => transform((s) => s.toLowerCase())}
                   className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
-                  lowercase
+                  {tr('lowercase')}
                 </button>
                 <button
                   type="button"
@@ -167,21 +171,21 @@ export const AdditionalToolsModal: React.FC<AdditionalToolsModalProps> = ({
                   }
                   className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
-                  Title Case
+                  {tr('Title Case')}
                 </button>
                 <button
                   type="button"
                   onClick={() => transform((s) => s.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim())}
                   className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
-                  Clean Extra Spaces
+                  {tr('Clean Extra Spaces')}
                 </button>
                 <button
                   type="button"
                   onClick={() => transform((s) => s.replace(/\n{2,}/g, '\n'))}
                   className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
-                  Remove Blank Lines
+                  {tr('Remove Blank Lines')}
                 </button>
               </div>
             )}
@@ -193,7 +197,7 @@ export const AdditionalToolsModal: React.FC<AdditionalToolsModalProps> = ({
                 setApplied(false);
               }}
               rows={7}
-              placeholder="Type or paste text here..."
+              placeholder={tr('Type or paste text here...')}
               className="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
 
@@ -204,14 +208,14 @@ export const AdditionalToolsModal: React.FC<AdditionalToolsModalProps> = ({
                 className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
               >
                 {applied ? <Check className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
-                {applied ? 'Applied to PDF Editor' : 'Send Text to PDF Generator'}
+                {applied ? tr('Applied to PDF Editor') : tr('Send Text to PDF Generator')}
               </button>
               <button
                 type="button"
                 onClick={onClose}
                 className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
               >
-                Done
+                {tr('Done')}
               </button>
             </div>
           </div>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib';
 import JSZip from 'jszip';
 import type * as XLSX from 'xlsx';
+import { translate } from '../data/i18n';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import {
   Presentation,
@@ -18,7 +19,6 @@ import {
   Minimize2,
   Scissors,
   Trash2,
-  Upload,
 } from 'lucide-react';
 
 export type ActivePlatformTool =
@@ -41,6 +41,8 @@ export type ActivePlatformTool =
 
 interface PdfToolsSuiteProps {
   activeTool: Exclude<ActivePlatformTool, 'text-to-pdf'>;
+  language: string;
+  filePickerInputRef: React.RefObject<HTMLInputElement>;
   onSendTextToEditor: (extractedText: string) => void;
 }
 
@@ -78,7 +80,8 @@ async function loadPdfJs() {
   return pdfjsLib;
 }
 
-export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSendTextToEditor }) => {
+export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, language, filePickerInputRef, onSendTextToEditor }) => {
+  const tr = (phrase: string) => translate(language, phrase);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error'; msg: string } | null>(null);
 
@@ -103,9 +106,11 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
 
   // PDF to JPG state
   const [pdfToJpgPages, setPdfToJpgPages] = useState<{ page: number; dataUrl: string }[]>([]);
+  const [pdfToJpgFilename, setPdfToJpgFilename] = useState('');
 
   // PDF to Text state
   const [extractedText, setExtractedText] = useState('');
+  const [pdfToTextFilename, setPdfToTextFilename] = useState('');
 
   // HTML to PDF state
   const [wordText, setWordText] = useState('');
@@ -291,6 +296,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
     setBusy(true);
     setStatus(null);
     setPdfToJpgPages([]);
+    setPdfToJpgFilename(file.name);
     try {
       const data = new Uint8Array(await file.arrayBuffer());
       const pdfjsLib = await loadPdfJs();
@@ -320,6 +326,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
     setBusy(true);
     setStatus(null);
     setExtractedText('');
+    setPdfToTextFilename(file.name);
     try {
       const data = new Uint8Array(await file.arrayBuffer());
       const pdfjsLib = await loadPdfJs();
@@ -384,7 +391,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
               : 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-200'
           }`}
         >
-          {status.msg}
+          {tr(status.msg)}
         </div>
       )}
 
@@ -392,25 +399,23 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
             <Layers className="h-5 w-5 text-indigo-600" />
-            <h3 className="text-lg font-bold">Merge PDF Files</h3>
+            <h3 className="text-lg font-bold">{tr('Merge PDF Files')}</h3>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Combine multiple PDFs in your preferred order directly in your browser.
+            {tr('Combine multiple PDFs in your preferred order directly in your browser.')}
           </p>
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-8 text-center hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-950">
-            <Upload className="h-7 w-7 text-indigo-600" />
-            <span className="mt-2 text-sm font-semibold">Select PDF files to merge</span>
-            <input
-              type="file"
-              accept=".pdf,application/pdf"
-              multiple
-              className="hidden"
-              onChange={(e) => {
-                const files = takeSelectedFiles(e.currentTarget);
-                if (files.length) setMergeFiles((p) => [...p, ...files]);
-              }}
-            />
-          </label>
+          <input
+            type="file" ref={filePickerInputRef}
+            accept=".pdf,application/pdf"
+            multiple
+            aria-label={tr('Add PDF files to merge')}
+            className="hidden"
+            onChange={(e) => {
+              const files = takeSelectedFiles(e.currentTarget);
+              if (files.length) setMergeFiles((p) => [...p, ...files]);
+            }}
+          />
+          {mergeFiles.length === 0 && <p className="text-sm text-slate-500">{tr('Choose files above to get started.')}</p>}
           {mergeFiles.length > 0 && (
             <ul className="space-y-2">
               {mergeFiles.map((f, idx) => (
@@ -468,7 +473,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
             onClick={handleMerge}
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
-            <Download className="h-4 w-4" /> {busy ? 'Merging...' : 'Merge & Download PDF'}
+            <Download className="h-4 w-4" /> {busy ? tr('Merging...') : tr('Merge & Download PDF')}
           </button>
         </div>
       )}
@@ -477,30 +482,26 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
             <Scissors className="h-5 w-5 text-indigo-600" />
-            <h3 className="text-lg font-bold">Split PDF Pages</h3>
+            <h3 className="text-lg font-bold">{tr('Split PDF Pages')}</h3>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Extract specific pages or page ranges from a PDF document locally.
+            {tr('Select the pages or page ranges you want to extract.')}
           </p>
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-8 text-center hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-950">
-            <Upload className="h-7 w-7 text-indigo-600" />
-            <span className="mt-2 text-sm font-semibold">
-              {splitFile ? `${splitFile.name} (${splitPageCount} pages)` : 'Select a PDF file to split'}
-            </span>
-            <input
-              type="file"
-              accept=".pdf,application/pdf"
-              className="hidden"
-              onChange={(e) => {
-                const f = takeSelectedFiles(e.currentTarget)[0];
-                if (f) handleSplitUpload(f);
-              }}
-            />
-          </label>
+          <input
+            type="file" ref={filePickerInputRef}
+            accept=".pdf,application/pdf"
+            aria-label={tr('Choose a PDF to split')}
+            className="hidden"
+            onChange={(e) => {
+              const f = takeSelectedFiles(e.currentTarget)[0];
+              if (f) handleSplitUpload(f);
+            }}
+          />
+          <p className="text-sm text-slate-500">{splitFile ? `${splitFile.name} (${splitPageCount} ${tr('pages')})` : tr('Choose a file above to get started.')}</p>
           {splitFile && (
             <div className="flex flex-wrap items-end gap-3">
               <div className="flex-1">
-                <label className="mb-1 block text-xs font-semibold">Page Ranges (1 – {splitPageCount})</label>
+                <label className="mb-1 block text-xs font-semibold">{tr('Page Ranges')} (1 – {splitPageCount})</label>
                 <input
                   type="text"
                   value={splitRange}
@@ -515,7 +516,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
                 onClick={handleSplit}
                 className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
               >
-                <Download className="h-4 w-4" /> {busy ? 'Splitting...' : 'Extract & Download PDF'}
+                <Download className="h-4 w-4" /> {busy ? tr('Splitting...') : tr('Extract & Download PDF')}
               </button>
             </div>
           )}
@@ -526,30 +527,26 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
             <Minimize2 className="h-5 w-5 text-indigo-600" />
-            <h3 className="text-lg font-bold">Compress &amp; Optimize PDF</h3>
+            <h3 className="text-lg font-bold">{tr('Compress & Optimize PDF')}</h3>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Optimize PDF object streams and strip redundant metadata in your browser.
+            {tr('Optimize PDF object streams and strip redundant metadata in your browser.')}
           </p>
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-8 text-center hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-950">
-            <Upload className="h-7 w-7 text-indigo-600" />
-            <span className="mt-2 text-sm font-semibold">
-              {compressFile ? `${compressFile.name} (${formatBytes(compressFile.size)})` : 'Select a PDF file'}
-            </span>
-            <input
-              type="file"
-              accept=".pdf,application/pdf"
-              className="hidden"
-              onChange={(e) => setCompressFile(takeSelectedFiles(e.currentTarget)[0] || null)}
-            />
-          </label>
+          <input
+            type="file" ref={filePickerInputRef}
+            accept=".pdf,application/pdf"
+            aria-label={tr('Choose a PDF to compress')}
+            className="hidden"
+            onChange={(e) => setCompressFile(takeSelectedFiles(e.currentTarget)[0] || null)}
+          />
+          {compressFile && <p className="text-sm text-slate-500">{compressFile.name} ({formatBytes(compressFile.size)})</p>}
           <button
             type="button"
             disabled={busy || !compressFile}
             onClick={handleCompress}
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
-            <Download className="h-4 w-4" /> {busy ? 'Compressing...' : 'Compress & Download PDF'}
+            <Download className="h-4 w-4" /> {busy ? tr('Compressing...') : tr('Compress & Download PDF')}
           </button>
         </div>
       )}
@@ -558,28 +555,26 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
             <FileImage className="h-5 w-5 text-indigo-600" />
-            <h3 className="text-lg font-bold">JPG / PNG to PDF Converter</h3>
+            <h3 className="text-lg font-bold">{tr('JPG / PNG to PDF Converter')}</h3>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Convert one or multiple JPG/PNG images into a multi-page A4 PDF document.
+            {tr('Convert one or more images into a multi-page A4 PDF.')}
           </p>
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-8 text-center hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-950">
-            <Upload className="h-7 w-7 text-indigo-600" />
-            <span className="mt-2 text-sm font-semibold">Select JPG or PNG images</span>
-            <input
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              multiple
-              className="hidden"
-              onChange={(e) => {
-                const files = takeSelectedFiles(e.currentTarget).map((file) => ({
-                  file,
-                  previewUrl: URL.createObjectURL(file),
-                }));
-                if (files.length) setImageFiles((p) => [...p, ...files]);
-              }}
-            />
-          </label>
+          <input
+            type="file" ref={filePickerInputRef}
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            multiple
+            aria-label={tr('Choose JPG or PNG images')}
+            className="hidden"
+            onChange={(e) => {
+              const files = takeSelectedFiles(e.currentTarget).map((file) => ({
+                file,
+                previewUrl: URL.createObjectURL(file),
+              }));
+              if (files.length) setImageFiles((p) => [...p, ...files]);
+            }}
+          />
+          {imageFiles.length === 0 && <p className="text-sm text-slate-500">{tr('Choose files above to get started.')}</p>}
           {imageFiles.length > 0 && (
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
               {imageFiles.map((item, idx) => (
@@ -602,8 +597,8 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
               onChange={(e) => setImgOrientation(e.target.value as 'portrait' | 'landscape')}
               className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
             >
-              <option value="portrait">Portrait (A4)</option>
-              <option value="landscape">Landscape (A4)</option>
+              <option value="portrait">{tr('Portrait (A4)')}</option>
+              <option value="landscape">{tr('Landscape (A4)')}</option>
             </select>
             <button
               type="button"
@@ -611,7 +606,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
               onClick={handleImagesToPdf}
               className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
             >
-              <Download className="h-4 w-4" /> {busy ? 'Converting...' : 'Convert to PDF'}
+              <Download className="h-4 w-4" /> {busy ? tr('Converting...') : tr('Convert to PDF')}
             </button>
           </div>
         </div>
@@ -621,24 +616,22 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
             <FileImage className="h-5 w-5 text-indigo-600" />
-            <h3 className="text-lg font-bold">PDF to JPG Converter</h3>
+            <h3 className="text-lg font-bold">{tr('PDF to JPG Converter')}</h3>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Render every page of your PDF as a high-quality JPG image locally.
+            {tr('Render each page of the selected PDF as a JPG image.')}
           </p>
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-8 text-center hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-950">
-            <Upload className="h-7 w-7 text-indigo-600" />
-            <span className="mt-2 text-sm font-semibold">{busy ? 'Rendering pages...' : 'Select a PDF file'}</span>
-            <input
-              type="file"
-              accept=".pdf,application/pdf"
-              className="hidden"
-              onChange={(e) => {
-                const f = takeSelectedFiles(e.currentTarget)[0];
-                if (f) handlePdfToJpg(f);
-              }}
-            />
-          </label>
+          <input
+            type="file" ref={filePickerInputRef}
+            accept=".pdf,application/pdf"
+            aria-label={tr('Choose a PDF to convert to JPG')}
+            className="hidden"
+            onChange={(e) => {
+              const f = takeSelectedFiles(e.currentTarget)[0];
+              if (f) handlePdfToJpg(f);
+            }}
+          />
+          <p className="text-sm text-slate-500">{busy ? tr('Rendering pages...') : pdfToJpgFilename || tr('Choose a PDF file with the upload button above.')}</p>
           {pdfToJpgPages.length > 0 && (
             <div className="grid gap-4 sm:grid-cols-3">
               {pdfToJpgPages.map((pg) => (
@@ -662,24 +655,22 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
             <FileText className="h-5 w-5 text-indigo-600" />
-            <h3 className="text-lg font-bold">PDF Text Extractor (PDF to TXT)</h3>
+            <h3 className="text-lg font-bold">{tr('PDF Text Extractor (PDF to TXT)')}</h3>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Extract selectable text from any PDF document without uploading it.
+            {tr('Extract selectable text from a PDF in your browser.')}
           </p>
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-8 text-center hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-950">
-            <Upload className="h-7 w-7 text-indigo-600" />
-            <span className="mt-2 text-sm font-semibold">{busy ? 'Extracting text...' : 'Select a PDF file'}</span>
-            <input
-              type="file"
-              accept=".pdf,application/pdf"
-              className="hidden"
-              onChange={(e) => {
-                const f = takeSelectedFiles(e.currentTarget)[0];
-                if (f) handleExtractText(f);
-              }}
-            />
-          </label>
+          <input
+            type="file" ref={filePickerInputRef}
+            accept=".pdf,application/pdf"
+            aria-label={tr('Choose a PDF to extract text')}
+            className="hidden"
+            onChange={(e) => {
+              const f = takeSelectedFiles(e.currentTarget)[0];
+              if (f) handleExtractText(f);
+            }}
+          />
+          <p className="text-sm text-slate-500">{busy ? tr('Extracting text...') : pdfToTextFilename || tr('Choose a PDF file with the upload button above.')}</p>
           {extractedText && (
             <div className="space-y-3">
               <textarea
@@ -694,21 +685,21 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
                   onClick={() => onSendTextToEditor(extractedText)}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white"
                 >
-                  Open in Text to PDF Editor
+                  {tr('Open in Text to PDF Editor')}
                 </button>
                 <button
                   type="button"
                   onClick={() => downloadBlob(new Blob([extractedText], { type: 'text/plain' }), 'extracted-text.txt')}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold"
                 >
-                  <Download className="h-3.5 w-3.5" /> Download .TXT
+                  <Download className="h-3.5 w-3.5" /> {tr('Download .TXT')}
                 </button>
                 <button
                   type="button"
                   onClick={() => navigator.clipboard?.writeText(extractedText)}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold"
                 >
-                  <Copy className="h-3.5 w-3.5" /> Copy
+                  <Copy className="h-3.5 w-3.5" /> {tr('Copy')}
                 </button>
               </div>
             </div>
@@ -720,13 +711,13 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
             <FileText className="h-5 w-5 text-blue-600" />
-            <h3 className="text-lg font-bold">Word to PDF Converter (.docx)</h3>
+            <h3 className="text-lg font-bold">{tr('Word to PDF Converter (.docx)')}</h3>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Upload a Microsoft Word (.docx) document to extract its text and export it as a clean A4 PDF in your browser.
+            {tr('Your files stay on your device and are processed in your browser.')}
           </p>
           <input
-            type="file"
+            type="file" ref={filePickerInputRef}
             accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
             onChange={async (e) => {
               const f = takeSelectedFiles(e.currentTarget)[0];
@@ -741,13 +732,13 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
                 setStatus({ type: 'error', msg: 'Could not read .docx file.' });
               }
             }}
-            className="block w-full rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700"
+            className="hidden"
           />
           <textarea
             rows={8}
             value={wordText}
             onChange={(e) => setWordText(e.target.value)}
-            placeholder="Extracted Word text will appear here..."
+            placeholder={tr('Extracted Word text will appear here...')}
             className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-slate-950"
           />
           <div className="flex flex-wrap gap-3">
@@ -769,14 +760,14 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
               }}
               className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
             >
-              <Download className="h-4 w-4" /> Convert Word to PDF
+              <Download className="h-4 w-4" /> {tr('Convert Word to PDF')}
             </button>
             <button
               type="button"
               onClick={() => wordText.trim() && onSendTextToEditor(wordText)}
               className="rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700"
             >
-              Customize in Text to PDF Editor
+              {tr('Customize in Text to PDF Editor')}
             </button>
           </div>
         </div>
@@ -784,10 +775,10 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
 
       {activeTool === 'powerpoint-to-pdf' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5"><Presentation className="h-5 w-5 text-orange-600" /><h3 className="text-lg font-bold">PowerPoint to PDF (.pptx)</h3></div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Upload a .pptx presentation to convert slides into a 16:9 landscape PDF locally.</p>
+          <div className="flex items-center gap-2.5"><Presentation className="h-5 w-5 text-orange-600" /><h3 className="text-lg font-bold">{tr('PowerPoint to PDF')} (.pptx)</h3></div>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{tr('Upload a .pptx presentation to convert slides into a 16:9 landscape PDF locally.')}</p>
           <input
-            type="file"
+            type="file" ref={filePickerInputRef}
             accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"
             onChange={async (e) => {
               const f = takeSelectedFiles(e.currentTarget)[0];
@@ -811,7 +802,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
                 setStatus({ type: 'success', msg: `Loaded "${f.name}" (${parsed.length} slides).` });
               } catch { setStatus({ type: 'error', msg: 'Could not parse .pptx file.' }); }
             }}
-            className="block w-full rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700"
+            className="hidden"
           />
           <button
             type="button"
@@ -835,17 +826,17 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
             }}
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
-            <Download className="h-4 w-4" /> Convert PowerPoint to PDF
+            <Download className="h-4 w-4" /> {tr('Convert PowerPoint to PDF')}
           </button>
         </div>
       )}
 
       {activeTool === 'excel-to-pdf' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5"><Table className="h-5 w-5 text-emerald-600" /><h3 className="text-lg font-bold">Excel to PDF (.xlsx / .xls / .csv)</h3></div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Upload an Excel workbook or CSV file to render its sheets into a landscape A4 PDF locally.</p>
+          <div className="flex items-center gap-2.5"><Table className="h-5 w-5 text-emerald-600" /><h3 className="text-lg font-bold">{tr('Excel to PDF')} (.xlsx / .xls / .csv)</h3></div>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{tr('Upload an Excel workbook or CSV file to render its sheets into a landscape A4 PDF locally.')}</p>
           <input
-            type="file"
+            type="file" ref={filePickerInputRef}
             accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
             onChange={async (e) => {
               const f = takeSelectedFiles(e.currentTarget)[0];
@@ -859,7 +850,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
                 setStatus({ type: 'success', msg: `Loaded "${f.name}" (${wb.SheetNames.length} sheet(s)).` });
               } catch { setStatus({ type: 'error', msg: 'Could not parse spreadsheet file.' }); }
             }}
-            className="block w-full rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700"
+            className="hidden"
           />
           <button
             type="button"
@@ -888,16 +879,17 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
             }}
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
-            <Download className="h-4 w-4" /> Convert Excel to PDF
+            <Download className="h-4 w-4" /> {tr('Convert Excel to PDF')}
           </button>
         </div>
       )}
 
       {activeTool === 'pdf-to-word' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5"><FileText className="h-5 w-5 text-blue-600" /><h3 className="text-lg font-bold">PDF to Word (.docx)</h3></div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Extract text from your PDF and package it as an editable Microsoft Word (.docx) file in your browser.</p>
-          <input type="file" accept=".pdf,application/pdf" onChange={(e) => { const f = takeSelectedFiles(e.currentTarget)[0]; if (f && f.size <= 25 * 1024 * 1024) setP2wFile(f); }} className="block w-full rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700" />
+          <div className="flex items-center gap-2.5"><FileText className="h-5 w-5 text-blue-600" /><h3 className="text-lg font-bold">{tr('PDF to Word')} (.docx)</h3></div>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{tr('Your files stay on your device and are processed in your browser.')}</p>
+          <input type="file" ref={filePickerInputRef} accept=".pdf,application/pdf" onChange={(e) => { const f = takeSelectedFiles(e.currentTarget)[0]; if (f && f.size <= 25 * 1024 * 1024) setP2wFile(f); }} className="hidden" />
+          {p2wFile && <p className="text-sm text-slate-500">{p2wFile.name} ({formatBytes(p2wFile.size)})</p>}
           <button
             type="button"
             disabled={!p2wFile || busy}
@@ -935,9 +927,10 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
 
       {activeTool === 'pdf-to-excel' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5"><Table className="h-5 w-5 text-emerald-600" /><h3 className="text-lg font-bold">PDF to Excel (.xlsx)</h3></div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Extract positioned text rows and columns from each PDF page into an Excel (.xlsx) workbook.</p>
-          <input type="file" accept=".pdf,application/pdf" onChange={(e) => { const f = takeSelectedFiles(e.currentTarget)[0]; if (f && f.size <= 25 * 1024 * 1024) setP2xFile(f); }} className="block w-full rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700" />
+          <div className="flex items-center gap-2.5"><Table className="h-5 w-5 text-emerald-600" /><h3 className="text-lg font-bold">{tr('PDF to Excel')} (.xlsx)</h3></div>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{tr('Your files stay on your device and are processed in your browser.')}</p>
+          <input type="file" ref={filePickerInputRef} accept=".pdf,application/pdf" onChange={(e) => { const f = takeSelectedFiles(e.currentTarget)[0]; if (f && f.size <= 25 * 1024 * 1024) setP2xFile(f); }} className="hidden" />
+          {p2xFile && <p className="text-sm text-slate-500">{p2xFile.name} ({formatBytes(p2xFile.size)})</p>}
           <button
             type="button"
             disabled={!p2xFile || busy}
@@ -977,9 +970,10 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
 
       {activeTool === 'pdf-to-powerpoint' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5"><Presentation className="h-5 w-5 text-orange-600" /><h3 className="text-lg font-bold">PDF to PowerPoint (.pptx)</h3></div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Render every PDF page as a full-slide image in a downloadable PowerPoint (.pptx) presentation. Slide text and objects are not editable.</p>
-          <input type="file" accept=".pdf,application/pdf" onChange={(e) => { const f = takeSelectedFiles(e.currentTarget)[0]; if (f && f.size <= 25 * 1024 * 1024) setP2pFile(f); }} className="block w-full rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700" />
+          <div className="flex items-center gap-2.5"><Presentation className="h-5 w-5 text-orange-600" /><h3 className="text-lg font-bold">{tr('PDF to PowerPoint')} (.pptx)</h3></div>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{tr('Your files stay on your device and are processed in your browser.')}</p>
+          <input type="file" ref={filePickerInputRef} accept=".pdf,application/pdf" onChange={(e) => { const f = takeSelectedFiles(e.currentTarget)[0]; if (f && f.size <= 25 * 1024 * 1024) setP2pFile(f); }} className="hidden" />
+          {p2pFile && <p className="text-sm text-slate-500">{p2pFile.name} ({formatBytes(p2pFile.size)})</p>}
           <button
             type="button"
             disabled={!p2pFile || busy}
@@ -1025,9 +1019,10 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
 
       {activeTool === 'pdf-to-pdfa' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5"><ShieldCheck className="h-5 w-5 text-indigo-600" /><h3 className="text-lg font-bold">Update PDF Archive Metadata</h3></div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Save a copy with archival metadata fields. This does not convert or validate PDF/A compliance.</p>
-          <input type="file" accept=".pdf,application/pdf" onChange={(e) => { const f = takeSelectedFiles(e.currentTarget)[0]; if (f && f.size <= 25 * 1024 * 1024) setPdfaFile(f); }} className="block w-full rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700" />
+          <div className="flex items-center gap-2.5"><ShieldCheck className="h-5 w-5 text-indigo-600" /><h3 className="text-lg font-bold">{tr('Update PDF Archive Metadata')}</h3></div>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{tr('Save a copy with archival metadata fields. This does not convert or validate PDF/A compliance.')}</p>
+          <input type="file" ref={filePickerInputRef} accept=".pdf,application/pdf" onChange={(e) => { const f = takeSelectedFiles(e.currentTarget)[0]; if (f && f.size <= 25 * 1024 * 1024) setPdfaFile(f); }} className="hidden" />
+          {pdfaFile && <p className="text-sm text-slate-500">{pdfaFile.name} ({formatBytes(pdfaFile.size)})</p>}
           <button
             type="button"
             disabled={!pdfaFile || busy}
@@ -1057,10 +1052,10 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
 
       {activeTool === 'edit-pdf' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5"><FileText className="h-5 w-5 text-indigo-600" /><h3 className="text-lg font-bold">Online PDF Editor</h3></div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Add text annotations, watermarks, or rotate pages locally in your browser.</p>
+          <div className="flex items-center gap-2.5"><FileText className="h-5 w-5 text-indigo-600" /><h3 className="text-lg font-bold">{tr('Online PDF Editor')}</h3></div>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{tr('Your files stay on your device and are processed in your browser.')}</p>
           <input
-            type="file"
+            type="file" ref={filePickerInputRef}
             accept=".pdf,application/pdf"
             onChange={async (e) => {
               const f = takeSelectedFiles(e.currentTarget)[0];
@@ -1072,24 +1067,25 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
               setEditRotateDeg(0);
               setStatus({ type: 'success', msg: `Loaded "${f.name}" (${doc.getPageCount()} pages).` });
             }}
-            className="block w-full rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700"
+            className="hidden"
           />
+          <p className="text-sm text-slate-500">{editFile ? `${editFile.name} (${formatBytes(editFile.size)})` : tr('Choose a PDF file with the upload button above.')}</p>
           {editFile && (
             <div className="grid gap-4 rounded-xl border border-slate-200 p-4 sm:grid-cols-2 dark:border-slate-800">
               <div>
-                <label className="mb-1 block text-xs font-semibold">Page ({editPage} of {editTotalPages})</label>
+                <label className="mb-1 block text-xs font-semibold">{tr('Page')} ({editPage} {tr('of')} {editTotalPages})</label>
                 <div className="flex gap-2">
-                  <button type="button" disabled={editPage <= 1} onClick={() => setEditPage((p) => p - 1)} className="rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-40">Prev</button>
-                  <button type="button" disabled={editPage >= editTotalPages} onClick={() => setEditPage((p) => p + 1)} className="rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-40">Next</button>
+                  <button type="button" disabled={editPage <= 1} onClick={() => setEditPage((p) => p - 1)} className="rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-40">{tr('Prev')}</button>
+                  <button type="button" disabled={editPage >= editTotalPages} onClick={() => setEditPage((p) => p + 1)} className="rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-40">{tr('Next')}</button>
                   <button type="button" onClick={() => setEditRotateDeg((d) => (d + 90) % 360)} className="rounded-lg border px-3 py-1.5 text-xs font-semibold">Rotate +90° ({editRotateDeg}°)</button>
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold">Add Text on Page {editPage}</label>
+                <label className="mb-1 block text-xs font-semibold">{tr('Add Text on Page')} {editPage}</label>
                 <input type="text" value={editTextInput} onChange={(e) => setEditTextInput(e.target.value)} className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950" />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold">Position X% / Y% &amp; Size</label>
+                <label className="mb-1 block text-xs font-semibold">{tr('Position X% / Y% & Size')}</label>
                 <div className="flex gap-2">
                   <input type="number" min={0} max={95} value={editX} onChange={(e) => setEditX(Number(e.target.value))} className="w-20 rounded-lg border px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-950" />
                   <input type="number" min={0} max={95} value={editY} onChange={(e) => setEditY(Number(e.target.value))} className="w-20 rounded-lg border px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-950" />
@@ -1098,7 +1094,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold">Optional Watermark (All Pages)</label>
+                <label className="mb-1 block text-xs font-semibold">{tr('Optional Watermark (All Pages)')}</label>
                 <input type="text" value={editWatermark} onChange={(e) => setEditWatermark(e.target.value)} placeholder="e.g. CONFIDENTIAL" className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950" />
               </div>
               <div className="sm:col-span-2 flex flex-wrap gap-3">
@@ -1150,13 +1146,30 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
             <FileCode2 className="h-5 w-5 text-indigo-600" />
-            <h3 className="text-lg font-bold">HTML to PDF Converter</h3>
+            <h3 className="text-lg font-bold">{tr('HTML to PDF Converter')}</h3>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Paste HTML markup below to extract structured text and export it as a clean A4 PDF.
+            {tr('Paste your HTML below, or choose an HTML file above, to create an A4 PDF.')}
           </p>
+          <input
+            type="file"
+            ref={filePickerInputRef}
+            accept=".html,.htm,text/html"
+            className="hidden"
+            aria-label={tr('Choose an HTML file')}
+            onChange={async (event) => {
+              const file = takeSelectedFiles(event.currentTarget)[0];
+              if (!file) return;
+              try {
+                setHtmlInput(await file.text());
+                setStatus({ type: 'success', msg: `Loaded "${file.name}".` });
+              } catch {
+                setStatus({ type: 'error', msg: 'Could not read the HTML file.' });
+              }
+            }}
+          />
           <label htmlFor="html-to-pdf-input" className="block text-sm font-semibold">
-            HTML markup
+            {tr('HTML markup')}
           </label>
           <textarea
             id="html-to-pdf-input"
@@ -1171,7 +1184,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, onSend
             onClick={handleHtmlToPdf}
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-700"
           >
-            <Download className="h-4 w-4" /> {busy ? 'Converting...' : 'Convert HTML to PDF'}
+            <Download className="h-4 w-4" /> {busy ? tr('Converting...') : tr('Convert HTML to PDF')}
           </button>
         </div>
       )}

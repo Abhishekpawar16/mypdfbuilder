@@ -1,11 +1,13 @@
 import React from 'react';
 import { X } from 'lucide-react';
+import { translate } from '../data/i18n';
 
 export type LegalDocType = 'privacy' | 'terms' | 'disclaimer' | 'cookies' | 'about' | null;
 
 interface LegalModalProps {
   docType: LegalDocType;
   onClose: () => void;
+  language: string;
 }
 
 const LEGAL_CONTENT: Record<Exclude<LegalDocType, null>, { title: string; body: React.ReactNode }> = {
@@ -290,9 +292,10 @@ const LEGAL_CONTENT: Record<Exclude<LegalDocType, null>, { title: string; body: 
   },
 };
 
-export const LegalModal: React.FC<LegalModalProps> = ({ docType, onClose }) => {
+export const LegalModal: React.FC<LegalModalProps> = ({ docType, onClose, language }) => {
   if (!docType) return null;
   const content = LEGAL_CONTENT[docType];
+  const tr = (phrase: string) => translate(language, phrase);
 
   return (
     <div
@@ -308,12 +311,12 @@ export const LegalModal: React.FC<LegalModalProps> = ({ docType, onClose }) => {
       >
         <div className="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
           <h2 id="legal-modal-title" className="text-xl font-bold text-slate-900 dark:text-white">
-            {content.title}
+            {tr(content.title)}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={tr('Close modal')}
             className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-5 w-5" />
@@ -326,7 +329,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ docType, onClose }) => {
             onClick={onClose}
             className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
           >
-            Close
+            {tr('Close')}
           </button>
         </div>
       </div>

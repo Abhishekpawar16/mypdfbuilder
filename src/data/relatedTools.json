@@ -1,0 +1,82 @@
+{
+  "text-to-pdf": [
+    "pdf-to-text",
+    "word-to-pdf",
+    "html-to-pdf"
+  ],
+  "jpg-to-pdf": [
+    "pdf-to-jpg",
+    "merge-pdf",
+    "edit-pdf"
+  ],
+  "merge-pdf": [
+    "split-pdf",
+    "compress-pdf",
+    "edit-pdf"
+  ],
+  "split-pdf": [
+    "merge-pdf",
+    "edit-pdf",
+    "pdf-to-jpg"
+  ],
+  "compress-pdf": [
+    "merge-pdf",
+    "split-pdf",
+    "pdf-to-jpg"
+  ],
+  "pdf-to-jpg": [
+    "jpg-to-pdf",
+    "split-pdf",
+    "edit-pdf"
+  ],
+  "pdf-to-text": [
+    "text-to-pdf",
+    "pdf-to-word",
+    "pdf-to-excel"
+  ],
+  "html-to-pdf": [
+    "text-to-pdf",
+    "word-to-pdf",
+    "pdf-to-text"
+  ],
+  "word-to-pdf": [
+    "pdf-to-word",
+    "text-to-pdf",
+    "html-to-pdf"
+  ],
+  "powerpoint-to-pdf": [
+    "pdf-to-powerpoint",
+    "merge-pdf",
+    "excel-to-pdf"
+  ],
+  "excel-to-pdf": [
+    "pdf-to-excel",
+    "powerpoint-to-pdf",
+    "merge-pdf"
+  ],
+  "pdf-to-word": [
+    "word-to-pdf",
+    "pdf-to-text",
+    "text-to-pdf"
+  ],
+  "pdf-to-powerpoint": [
+    "powerpoint-to-pdf",
+    "pdf-to-jpg",
+    "split-pdf"
+  ],
+  "pdf-to-excel": [
+    "excel-to-pdf",
+    "pdf-to-text",
+    "pdf-to-word"
+  ],
+  "pdf-to-pdfa": [
+    "edit-pdf",
+    "compress-pdf",
+    "merge-pdf"
+  ],
+  "edit-pdf": [
+    "split-pdf",
+    "merge-pdf",
+    "pdf-to-pdfa"
+  ]
+}

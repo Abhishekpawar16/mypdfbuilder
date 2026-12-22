@@ -1,0 +1,18 @@
+{
+  "text-to-pdf": "TXT or typed text → PDF",
+  "jpg-to-pdf": "JPG, PNG or WebP → PDF",
+  "merge-pdf": "Multiple PDFs → PDF",
+  "split-pdf": "PDF → PDF",
+  "compress-pdf": "PDF → PDF",
+  "pdf-to-jpg": "PDF → JPG",
+  "pdf-to-text": "PDF → TXT",
+  "html-to-pdf": "HTML or typed markup → PDF",
+  "word-to-pdf": "DOCX → PDF",
+  "powerpoint-to-pdf": "PPTX → PDF",
+  "excel-to-pdf": "XLSX, XLS or CSV → PDF",
+  "pdf-to-word": "PDF → DOCX",
+  "pdf-to-powerpoint": "PDF → PPTX",
+  "pdf-to-excel": "PDF → XLSX",
+  "pdf-to-pdfa": "PDF → PDF with updated metadata",
+  "edit-pdf": "PDF → edited PDF"
+}

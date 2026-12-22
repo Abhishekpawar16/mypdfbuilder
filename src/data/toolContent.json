@@ -1,0 +1,146 @@
+{
+  "text-to-pdf": {
+    "intro": "Turn plain text into a paginated document for notes, letters or reports.",
+    "steps": [
+      "Enter text or choose a TXT file up to 5 MB.",
+      "Set the paper size, margins, type and optional header or footer.",
+      "Review the preview and generate the PDF."
+    ],
+    "note": "Plain text does not carry tables or rich formatting. Check line breaks and character rendering in the downloaded file."
+  },
+  "jpg-to-pdf": {
+    "intro": "Combine photos or screenshots into a PDF with one image per page.",
+    "steps": [
+      "Choose JPG, PNG or WebP images in the order you want them included.",
+      "Choose a paper size and orientation, or use the original image size or custom dimensions.",
+      "Set the margin and convert. Remove any unwanted image before downloading."
+    ],
+    "note": "Images are fitted within the margins without cropping. A small source image can look blurry when enlarged."
+  },
+  "merge-pdf": {
+    "intro": "Combine the pages of several PDFs into a single document.",
+    "steps": [
+      "Select at least two PDF files.",
+      "Use the arrows to arrange the files and remove any you do not need.",
+      "Merge and download the combined PDF."
+    ],
+    "note": "If a file cannot be read, check whether it opens in a PDF viewer and whether it requires a password."
+  },
+  "split-pdf": {
+    "intro": "Extract selected pages from a PDF into a new file.",
+    "steps": [
+      "Choose a PDF and check its page count.",
+      "Enter page numbers or ranges such as 1-3, 5.",
+      "Extract and download the selected pages."
+    ],
+    "note": "Page numbers start at 1. To make individual files, extract one page at a time. Overlapping ranges are combined."
+  },
+  "compress-pdf": {
+    "intro": "Rewrite a PDF using optional object streams and document metadata removal.",
+    "steps": [
+      "Choose the PDF you want to optimize.",
+      "Choose whether to use object streams and remove document metadata.",
+      "Download the optimized copy and compare its size with the original."
+    ],
+    "note": "This tool does not downsample images. A scan dominated by photos may shrink very little or even grow."
+  },
+  "pdf-to-jpg": {
+    "intro": "Render PDF pages as individual JPEG images for sharing or placement in other documents.",
+    "steps": [
+      "Choose the PDF to render.",
+      "Wait for the page previews to appear.",
+      "Download the pages you need using the link below each preview."
+    ],
+    "note": "JPEG is a raster format. Check small text at the final viewing size before using the image."
+  },
+  "pdf-to-text": {
+    "intro": "Extract selectable text from a PDF for reuse in an editor.",
+    "steps": [
+      "Choose a PDF with selectable text.",
+      "Review the extracted text and page markers.",
+      "Download a TXT file, copy the text or open it in the text editor."
+    ],
+    "note": "Scanned pages may contain only images. This tool does not perform optical character recognition."
+  },
+  "html-to-pdf": {
+    "intro": "Turn HTML markup into a text-focused PDF.",
+    "steps": [
+      "Paste HTML into the editor or choose an HTML file.",
+      "Review the text and headings in your markup.",
+      "Convert and download the A4 PDF."
+    ],
+    "note": "The converter extracts structured text. Complex CSS layouts, embedded media and interactive elements are not reproduced."
+  },
+  "word-to-pdf": {
+    "intro": "Create a text-focused PDF from a Word document.",
+    "steps": [
+      "Choose a DOCX file.",
+      "Review and edit the extracted text.",
+      "Convert to PDF or send the text to the text editor for more formatting."
+    ],
+    "note": "The conversion uses extracted text. Complex tables, images and original page styling may be lost."
+  },
+  "powerpoint-to-pdf": {
+    "intro": "Create a landscape PDF from text in a PowerPoint presentation.",
+    "steps": [
+      "Choose a PPTX file up to 15 MB.",
+      "Wait for the slides to be read.",
+      "Convert and download the PDF."
+    ],
+    "note": "The converter uses slide text. Charts, animations and original slide artwork are not reproduced."
+  },
+  "excel-to-pdf": {
+    "intro": "Export spreadsheet cell values to landscape PDF pages.",
+    "steps": [
+      "Choose an XLSX, XLS or CSV file up to 15 MB.",
+      "Wait for the workbook to load.",
+      "Convert to PDF and review the sheet headings and rows."
+    ],
+    "note": "Wide rows may wrap. Spreadsheet formulas and visual formatting may differ from the original."
+  },
+  "pdf-to-word": {
+    "intro": "Extract PDF text into an editable Word document.",
+    "steps": [
+      "Choose a PDF with selectable text.",
+      "Convert to Word and save the DOCX file.",
+      "Open the document in a word processor to review page breaks."
+    ],
+    "note": "This conversion focuses on text. Complex layouts and images are not reconstructed."
+  },
+  "pdf-to-powerpoint": {
+    "intro": "Place each rendered PDF page on a PowerPoint slide.",
+    "steps": [
+      "Choose a PDF file.",
+      "Convert to PowerPoint and download the PPTX.",
+      "Open the presentation and check the slides at presentation size."
+    ],
+    "note": "Slides contain page images, so the original text and objects cannot be edited individually. The tool processes up to 60 pages."
+  },
+  "pdf-to-excel": {
+    "intro": "Extract positioned PDF text into workbook sheets.",
+    "steps": [
+      "Choose a PDF containing selectable text.",
+      "Convert to Excel to create a sheet for each page.",
+      "Review the resulting rows and columns in your spreadsheet app."
+    ],
+    "note": "PDFs do not always store tables as cells. Complex layouts can need manual cleanup. The tool processes up to 200 pages."
+  },
+  "pdf-to-pdfa": {
+    "intro": "Update the document properties in a copy of a PDF.",
+    "steps": [
+      "Choose a PDF file.",
+      "Download the metadata-updated copy.",
+      "Inspect the title, subject and creator in a PDF viewer."
+    ],
+    "note": "This tool edits metadata. It does not convert to or validate PDF/A compliance."
+  },
+  "edit-pdf": {
+    "intro": "Add text, rotate a selected page or apply a watermark to a PDF copy.",
+    "steps": [
+      "Choose a PDF and use the page controls to select a page.",
+      "Set the text, position, size, color or rotation. An optional watermark applies to all pages.",
+      "Apply edits and download the result."
+    ],
+    "note": "The editor applies the selected page edits when you download. Review the output before submitting it."
+  }
+}

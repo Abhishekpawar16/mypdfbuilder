@@ -3,6 +3,14 @@ export interface FaqItem {
   answer: string;
 }
 
+export const HOME_FAQ: FaqItem[] = [
+  { question: 'Where are my documents processed?', answer: 'The conversion tools read selected files in your browser and create downloads on your device. Optional text Auto-Save stores a draft in browser storage.' },
+  { question: 'Can I combine several files?', answer: 'Merge PDF combines two or more PDFs in the order shown. JPG to PDF also accepts multiple images and places each on a page.' },
+  { question: 'Why does my converted document look different?', answer: 'Office conversions that extract text can omit images, charts and styling. Review the downloaded file in your intended viewer before sharing.' },
+  { question: 'Why is my compressed PDF still large?', answer: 'The compression tool can rewrite PDF objects and remove metadata. Image-heavy scans may remain large because this tool does not downsample images.' },
+  { question: 'Do I need an account?', answer: 'The tools can be used without creating an account. Your browser manages the downloaded files.' },
+];
+
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How do I convert text to PDF for free?',

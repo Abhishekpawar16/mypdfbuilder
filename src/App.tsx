@@ -8,14 +8,12 @@ import {
   BookOpen,
   Calculator,
   CaseSensitive,
-  CheckCircle2,
   ChevronDown,
   ClipboardPaste,
   Download,
   FileCheck2,
   FileCode2,
   FileImage,
-  FilePlus2,
   FileText,
   FileUp,
   Globe,
@@ -28,6 +26,7 @@ import {
   Mail,
   Menu,
   Minimize2,
+  Moon,
   Palette,
   Presentation,
   ShieldCheck,
@@ -39,19 +38,22 @@ import {
   Shield,
   Sliders,
   Smartphone,
+  Sun,
   Sparkles,
   Trash2,
   Undo2,
   X,
   Zap,
 } from 'lucide-react';
-import { AdSlot } from './components/AdSlot';
+import { ToolArticle } from './components/ToolArticle';
+import TOOL_CONTENT from './data/toolContent.json';
+import TOOL_FORMATS from './data/toolFormats.json';
 import { AdditionalToolsModal, UtilityToolId } from './components/AdditionalToolsModal';
 import { CookieConsent } from './components/CookieConsent';
 import { LegalDocType, LegalModal } from './components/LegalModal';
 import { PdfPreview } from './components/PdfPreview';
 import type { ActivePlatformTool } from './components/PdfToolsSuite';
-import { FAQ_ITEMS, SAMPLE_DOCUMENT_TEXT } from './data/seoContent';
+import { HOME_FAQ, SAMPLE_DOCUMENT_TEXT } from './data/seoContent';
 import { translate } from './data/i18n';
 import { TOOLS_SEO, getToolFromPathname } from './data/toolsSeo';
 import {
@@ -131,7 +133,8 @@ export default function App() {
 
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
-      return localStorage.getItem(THEME_KEY) === 'dark';
+      const saved = localStorage.getItem(THEME_KEY);
+      return saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     } catch {
       return false;
     }
@@ -152,31 +155,75 @@ export default function App() {
     typeof window !== 'undefined' ? getToolFromPathname(window.location.pathname) : 'text-to-pdf'
   );
 
+  const [currentPath, setCurrentPath] = useState(() => window.location.pathname);
+  const isHome = currentPath === '/';
   const activeSeo = TOOLS_SEO[activePlatformTool];
   const activeToolName = tr(activeSeo.name);
   const localizedHeroDescription = tr('Choose a file or drag & drop it here.');
 
   useEffect(() => {
-    document.title = lang === 'en' ? activeSeo.seoTitle : `${activeToolName} | MyPDFBuilder`;
+    const title = isHome ? 'Free Online PDF Tools | MyPDFBuilder' : `${activeToolName} | MyPDFBuilder`;
+    const description = isHome ? 'Create, combine and convert documents with free browser PDF tools. Explore formats, settings and practical PDF guides.' : lang === 'en' ? TOOL_CONTENT[activePlatformTool].intro : localizedHeroDescription;
+    document.title = title;
     const descMeta = document.querySelector('meta[name="description"]');
-    if (descMeta) descMeta.setAttribute('content', lang === 'en' ? activeSeo.seoDescription : localizedHeroDescription);
+    if (descMeta) descMeta.setAttribute('content', description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
     const canon = document.querySelector('link[rel="canonical"]');
-    const canonicalUrl = `https://mypdfbuilder.com/${activeSeo.slug}/`;
+    const canonicalUrl = isHome ? 'https://mypdfbuilder.com/' : `https://mypdfbuilder.com/${activeSeo.slug}/`;
     if (canon) canon.setAttribute('href', canonicalUrl);
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
     const twitterUrl = document.querySelector('meta[name="twitter:url"]');
     if (twitterUrl) twitterUrl.setAttribute('content', canonicalUrl);
-  }, [activeSeo, lang, activeToolName, localizedHeroDescription]);
+  }, [activeSeo, activePlatformTool, lang, activeToolName, localizedHeroDescription, isHome]);
 
   useEffect(() => {
-    const onPop = () => setActivePlatformTool(getToolFromPathname(window.location.pathname));
+    const onPop = () => {
+      setCurrentPath(window.location.pathname);
+      setActivePlatformTool(getToolFromPathname(window.location.pathname));
+      setStatusBanner(null);
+    };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
   const [convertDropdownOpen, setConvertDropdownOpen] = useState(false);
   const [allToolsDropdownOpen, setAllToolsDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const desktopNavRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const closeMenus = () => {
+      setConvertDropdownOpen(false);
+      setAllToolsDropdownOpen(false);
+      setMobileMenuOpen(false);
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMobileMenuOpen(false);
+      if (!desktopNavRef.current?.contains(event.target as Node)) {
+        setConvertDropdownOpen(false);
+        setAllToolsDropdownOpen(false);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      const trigger = convertDropdownOpen ? 'convert-menu-trigger' : allToolsDropdownOpen ? 'all-tools-trigger' : mobileMenuOpen ? 'mobile-menu-trigger' : null;
+      if (trigger) {
+        closeMenus();
+        document.getElementById(trigger)?.focus();
+      }
+    };
+    window.addEventListener('pointerdown', onPointer);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('popstate', closeMenus);
+    return () => {
+      window.removeEventListener('pointerdown', onPointer);
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('popstate', closeMenus);
+    };
+  }, [convertDropdownOpen, allToolsDropdownOpen, mobileMenuOpen]);
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
   const [activeToolModal, setActiveToolModal] = useState<UtilityToolId>(null);
 
@@ -273,7 +320,13 @@ export default function App() {
   const [uploadedFilename, setUploadedFilename] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const toolFileInputRef = useRef<HTMLInputElement>(null);
+  const toolFileInputRef = useRef<HTMLInputElement | null>(null);
+  const pendingDropRef = useRef<{ tool: ActivePlatformTool; files: File[] } | null>(null);
+  const [pickerReady, setPickerReady] = useState(false);
+  const registerToolPicker = useCallback((input: HTMLInputElement | null) => {
+    toolFileInputRef.current = input;
+    setPickerReady(Boolean(input));
+  }, []);
   const editorRef = useRef<HTMLTextAreaElement>(null);
 
   const [isGenerating, setIsGenerating] = useState(false);
@@ -300,6 +353,7 @@ export default function App() {
   }, [text]);
 
   const selectPlatformTool = (tool: ActivePlatformTool) => {
+    if (tool !== activePlatformTool) pendingDropRef.current = null;
     setActivePlatformTool(tool);
     setStatusBanner(null);
     setIsDragging(false);
@@ -307,30 +361,30 @@ export default function App() {
       const targetPath = `/${TOOLS_SEO[tool].slug}/`;
       if (window.location.pathname !== targetPath) {
         window.history.pushState({ tool }, '', targetPath);
+        setCurrentPath(targetPath);
       }
     }
     setConvertDropdownOpen(false);
     setAllToolsDropdownOpen(false);
     setMobileMenuOpen(false);
+    requestAnimationFrame(() => document.getElementById('generator')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
-
-  useEffect(() => {
-    document.getElementById('upload-zone')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, [activePlatformTool]);
 
   const getActiveFileInput = () => (activePlatformTool === 'text-to-pdf' ? fileInputRef.current : toolFileInputRef.current);
 
   const openActiveFilePicker = () => {
+    setStatusBanner(null);
     const input = getActiveFileInput();
     if (input) input.click();
     else setStatusBanner({ type: 'error', message: tr('The file picker is still loading. Please try again in a moment.') });
   };
 
   const handleSharedFileDrop = (files: File[]) => {
+    setStatusBanner(null);
     const input = getActiveFileInput();
     if (files.length === 0) return;
     if (!input) {
-      setStatusBanner({ type: 'error', message: tr('The file picker is still loading. Please try again in a moment.') });
+      pendingDropRef.current = { tool: activePlatformTool, files };
       return;
     }
 
@@ -350,6 +404,32 @@ export default function App() {
     selectedFiles.forEach((file) => transfer.items.add(file));
     input.files = transfer.files;
     input.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  useEffect(() => {
+    const pending = pendingDropRef.current;
+    if (pickerReady && pending?.tool === activePlatformTool && toolFileInputRef.current) {
+      pendingDropRef.current = null;
+      handleSharedFileDrop(pending.files);
+    }
+  }, [pickerReady, activePlatformTool]);
+
+  const validateFileSelection = (event: React.FormEvent<HTMLElement>) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.type !== 'file' || !input.files?.length) return;
+    const extensions = input.accept.split(',').map((type) => type.trim().toLowerCase()).filter((type) => type.startsWith('.'));
+    const files = Array.from(input.files);
+    const limit = activePlatformTool === 'text-to-pdf' ? 5
+      : ['powerpoint-to-pdf', 'excel-to-pdf'].includes(activePlatformTool) ? 15
+      : ['pdf-to-word', 'pdf-to-powerpoint', 'pdf-to-excel', 'pdf-to-pdfa', 'edit-pdf'].includes(activePlatformTool) ? 25
+      : null;
+    const invalid = extensions.length > 0 && files.some((file) => !extensions.some((extension) => file.name.toLowerCase().endsWith(extension)));
+    const tooLarge = limit !== null && files.some((file) => file.size > limit * 1024 * 1024);
+    if (invalid || tooLarge) {
+      event.stopPropagation();
+      input.value = '';
+      setStatusBanner({ type: 'error', message: invalid ? `Unsupported file. Choose a file matching ${extensions.join(', ')}.` : `File exceeds the ${limit} MB limit.` });
+    }
   };
 
   const handleSharedDragOver = (event: React.DragEvent<HTMLDivElement>) => {
@@ -493,10 +573,10 @@ export default function App() {
   return (
     <div id="home" className="min-h-screen bg-white text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
       {/* iLovePDF-inspired Sticky Header with Mega Dropdowns */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95">
+      <header ref={headerRef} className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-6 lg:gap-8">
-            <a href="#home" className="flex shrink-0 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+            <a href="/" className="flex shrink-0 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
               <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-10 w-10 shrink-0 drop-shadow-sm">
                 <defs>
                   <linearGradient id="mpbBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#312E81"/><stop offset="55%" stopColor="#4F46E5"/><stop offset="100%" stopColor="#0EA5E9"/></linearGradient>
@@ -528,7 +608,7 @@ export default function App() {
               </span>
             </a>
 
-            <nav aria-label="Primary Navigation" className="hidden items-center gap-5 xl:flex lg:gap-6">
+            <nav ref={desktopNavRef} aria-label="Primary Navigation" className="hidden items-center gap-5 xl:flex lg:gap-6">
               <button type="button" onClick={() => selectPlatformTool('text-to-pdf')} className="whitespace-nowrap text-xs font-bold uppercase tracking-wide text-slate-800 hover:text-indigo-600 dark:text-slate-100">
                 {tr('Text to PDF')}
               </button>
@@ -546,6 +626,8 @@ export default function App() {
             <div className="relative">
               <button
                 type="button"
+                id="convert-menu-trigger"
+                aria-expanded={convertDropdownOpen}
                 onClick={() => {
                   setConvertDropdownOpen((o) => !o);
                   setAllToolsDropdownOpen(false);
@@ -588,6 +670,8 @@ export default function App() {
             <div className="relative">
               <button
                 type="button"
+                id="all-tools-trigger"
+                aria-expanded={allToolsDropdownOpen}
                 onClick={() => {
                   setAllToolsDropdownOpen((o) => !o);
                   setConvertDropdownOpen(false);
@@ -609,9 +693,9 @@ export default function App() {
                     </button>
                   ))}
                   <div className="my-1.5 border-t border-slate-100 dark:border-slate-800" />
-                  <a href="#how-it-works" onClick={() => setAllToolsDropdownOpen(false)} className="block rounded-xl px-3 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100">{t.how}</a>
-                  <a href="#faq" onClick={() => setAllToolsDropdownOpen(false)} className="block rounded-xl px-3 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100">{t.faq}</a>
-                  <a href="#contact" onClick={() => setAllToolsDropdownOpen(false)} className="block rounded-xl px-3 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100">{t.contact}</a>
+                  <a href="/#how-it-works" onClick={() => setAllToolsDropdownOpen(false)} className="block rounded-xl px-3 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100">{tr('How MyPDFBuilder works')}</a>
+                  <a href="/#faq" onClick={() => setAllToolsDropdownOpen(false)} className="block rounded-xl px-3 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100">{t.faq}</a>
+                  <a href="/#contact" onClick={() => setAllToolsDropdownOpen(false)} className="block rounded-xl px-3 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100">{t.contact}</a>
                 </div>
               )}
             </div>
@@ -642,18 +726,19 @@ export default function App() {
               <option value="id">Indonesia</option>
               <option value="bn">বাংলা</option>
             </select>
-            <select
-              aria-label={tr('Appearance')}
-              value={darkMode ? 'dark' : 'light'}
-              onChange={(event) => setDarkMode(event.target.value === 'dark')}
-              className="w-[4.5rem] rounded-xl border border-slate-200 bg-white px-1.5 py-1.5 text-center text-xs font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none sm:w-auto sm:px-2.5 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+            <button
+              type="button"
+              aria-label={darkMode ? tr('Switch to light mode') : tr('Switch to dark mode')}
+              onClick={() => setDarkMode((value) => !value)}
+              className="rounded-xl border border-slate-200 p-2 text-slate-700 transition-colors hover:bg-indigo-50 dark:border-slate-800 dark:text-indigo-300 dark:hover:bg-slate-800"
             >
-              <option value="light">{tr('Light')}</option>
-              <option value="dark">{tr('Dark')}</option>
-            </select>
+              {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </button>
 
             <button
               type="button"
+              id="mobile-menu-trigger"
+              aria-expanded={mobileMenuOpen}
               onClick={() => selectPlatformTool('text-to-pdf')}
               className="hidden rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 xl:inline-flex"
             >
@@ -689,47 +774,29 @@ export default function App() {
         )}
       </header>
 
-      <AdSlot placement="header-banner" />
-
       <main>
-        {/* Hero Section */}
-        <section className="mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 lg:px-8 lg:pt-10">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-300">
-                <Shield className="h-3.5 w-3.5" /> MyPDFBuilder.com &bull; {tr('All-in-One Browser PDF Suite')}
-              </div>
-              <nav aria-label="Breadcrumb" className="mt-3 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                <a href="/" onClick={(e) => { e.preventDefault(); selectPlatformTool('text-to-pdf'); }} className="hover:text-indigo-600">mypdfbuilder.com</a>
-                <span>&rsaquo;</span>
-                <span className="font-semibold text-indigo-600 dark:text-indigo-400">{activeToolName}</span>
-              </nav>
-              <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
-                {lang === 'en' ? activeSeo.h1 : activeToolName}
-              </h1>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-                {lang === 'en' ? activeSeo.heroSubtitle : localizedHeroDescription}
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => selectPlatformTool('text-to-pdf')}
-                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-indigo-600/20 transition hover:bg-indigo-700"
-                >
-                  <FilePlus2 className="h-4 w-4" />
-                  {t.start}
-                </button>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-500" /> {tr('100% Free')}</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-500" /> {tr('No Sign-up')}</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-500" /> {tr('Secure Processing')}</span>
-              </div>
+        <section className="mx-auto max-w-7xl px-4 pb-6 pt-8 sm:px-6 lg:px-8">
+          {isHome ? (
+            <div className="max-w-3xl">
+              <p className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">MyPDFBuilder</p>
+              <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">{tr('Free Online PDF Tools')}</h1>
+              <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">{tr('Create, combine and convert documents in your browser. Choose a tool to see its supported formats and available settings.')}</p>
+              <a href="#tools" className="mt-5 inline-flex rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700">{tr('Explore PDF tools')}</a>
             </div>
+          ) : (
+            <>
+              <nav aria-label="Breadcrumb" className="mb-2 text-xs text-slate-500 dark:text-slate-400">
+                <a href="/" className="hover:text-indigo-600">MyPDFBuilder</a> &rsaquo; {activeToolName}
+              </nav>
+              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{lang === 'en' ? activeSeo.h1 : activeToolName}</h1>
+              <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">{lang === 'en' ? TOOL_CONTENT[activePlatformTool].intro : localizedHeroDescription}</p>
+            </>
+          )}
+        </section>
 
-            <div className="lg:col-span-5">
+        {!isHome && <section id="generator" onChangeCapture={validateFileSelection} className="scroll-mt-20 bg-slate-50 py-6 dark:bg-slate-900/40">
+          <div className="mx-auto grid max-w-7xl items-start gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(230px,1fr)_minmax(0,2fr)] lg:px-8">
+            <div className="min-w-0">
               <div
                 onDragOver={handleSharedDragOver}
                 onDragLeave={(event) => {
@@ -746,49 +813,29 @@ export default function App() {
                 <div className="mx-auto flex max-w-md flex-col items-center">
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm"><FileUp className="h-5 w-5" /></span>
-                    <h2 className="text-xl font-extrabold tracking-tight">{activeToolName}</h2>
+                    <h3 className="text-xl font-extrabold tracking-tight">{activeToolName}</h3>
                   </div>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                    {lang === 'en' ? activeSeo.heroSubtitle : localizedHeroDescription}
+                    {tr('Select a file from your device or drop it here.')}
                   </p>
                   <button
                     type="button"
                     onClick={openActiveFilePicker}
+                    disabled={activePlatformTool !== 'text-to-pdf' && !pickerReady}
                     className="mt-6 inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-full bg-indigo-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-700"
                   >
                     <Plus className="h-5 w-5" />
                     <span>{t.choose}</span>
                   </button>
+                  <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{tr('Or drag and drop files here')}</p>
+                  <p className="mt-3 text-xs font-semibold text-slate-600 dark:text-slate-300">{TOOL_FORMATS[activePlatformTool]}</p>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+            <div className="min-w-0">
+              <h2 className="mb-4 text-xl font-bold text-slate-900 dark:text-slate-100">{activeToolName}</h2>
 
-        <AdSlot placement="below-hero" />
-
-        {/* Platform Tool Switcher & Active Workspace */}
-        <section id="generator" className="bg-slate-50 py-10 dark:bg-slate-900/40">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="mb-4 text-xl font-bold text-slate-900 dark:text-white">{activeToolName}</h2>
-            <div className="mb-6 flex flex-wrap items-center gap-2">
-              {PLATFORM_TABS.map(({ id, label, icon: Icon }) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => selectPlatformTool(id)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                    activePlatformTool === id
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" /> {tr(label)}
-                </button>
-              ))}
-            </div>
-
-            {activePlatformTool !== 'text-to-pdf' && statusBanner && (
+            {statusBanner && (
               <div
                 role="status"
                 className={`mb-5 flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium ${
@@ -810,7 +857,7 @@ export default function App() {
                   key={activePlatformTool}
                   activeTool={activePlatformTool}
                   language={lang}
-                  filePickerInputRef={toolFileInputRef}
+                  filePickerInputRef={registerToolPicker}
                   onSendTextToEditor={(extracted) => {
                     updateTextWithHistory(extracted);
                     selectPlatformTool('text-to-pdf');
@@ -849,24 +896,8 @@ export default function App() {
                   </div>
                 </div>
 
-                {statusBanner && (
-                  <div
-                    role="status"
-                    className={`mb-5 flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium ${
-                      statusBanner.type === 'success'
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200'
-                        : 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-200'
-                    }`}
-                  >
-                    <span>{tr(statusBanner.message)}</span>
-                    <button type="button" onClick={() => setStatusBanner(null)} aria-label={tr('Dismiss notification')} className="ml-4 rounded p-1 hover:bg-black/5">
-                      <X className="h-4 w-4" />
-                    </button>
-                  </div>
-                )}
-
-                <div className="grid min-w-0 gap-6 lg:grid-cols-12">
-                  <div className="min-w-0 space-y-6 lg:col-span-7">
+                <div className="grid min-w-0 gap-6 2xl:grid-cols-12">
+                  <div className="min-w-0 space-y-6 2xl:col-span-7">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition dark:border-slate-800 dark:bg-slate-900">
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
                         <div className="flex flex-wrap items-center gap-1.5">
@@ -928,7 +959,7 @@ export default function App() {
                     <PdfPreview text={text} settings={settings} language={lang} />
                   </div>
 
-                  <div className="min-w-0 lg:col-span-5">
+                  <div className="min-w-0 2xl:col-span-5">
                     <div className="sticky top-20 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                       <div className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
                         <Sliders className="h-4 w-4 text-indigo-600" />
@@ -1081,11 +1112,29 @@ export default function App() {
                 </div>
               </div>
             )}
+            </div>
           </div>
-        </section>
+        </section>}
+
+        {!isHome && <section aria-label={tr('Tool navigation')} className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap gap-2">
+            {PLATFORM_TABS.map(({ id, label, icon: Icon }) => (
+              <a key={id} href={`/${TOOLS_SEO[id].slug}/`} onClick={(event) => {
+                if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                  event.preventDefault();
+                  selectPlatformTool(id);
+                }
+              }} aria-current={activePlatformTool === id ? 'page' : undefined}
+                className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold ${activePlatformTool === id ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 hover:border-indigo-400 dark:border-slate-700'}`}>
+                <Icon className="h-3.5 w-3.5" /> {tr(label)}
+              </a>
+            ))}
+          </div>
+        </section>}
+        {!isHome && <ToolArticle tool={activePlatformTool} />}
 
         {/* All Platform & Utility Tools Grid */}
-        <section id="tools" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        {isHome && <section id="tools" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="mb-8 text-center">
               <h2 className="text-2xl font-bold sm:text-3xl">{t.tools}</h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
@@ -1094,11 +1143,11 @@ export default function App() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PLATFORM_TABS.map(({ id, label, icon: Icon }) => (
-              <button key={id} type="button" onClick={() => selectPlatformTool(id)} className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900">
+              <a key={id} href={`/${TOOLS_SEO[id].slug}/`} className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900">
                 <Icon className="h-6 w-6 text-indigo-600" />
                 <h3 className="mt-3 text-base font-bold">{tr(label)}</h3>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{tr('Open this tool workspace')}</p>
-              </button>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{tr(TOOL_CONTENT[id].intro)}</p>
+              </a>
             ))}
             <button type="button" onClick={() => setActiveToolModal('word-counter')} className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900">
               <BookOpen className="h-6 w-6 text-indigo-600" />
@@ -1121,20 +1170,20 @@ export default function App() {
               <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{tr('Clean spaces & convert case.')}</p>
             </button>
           </div>
-        </section>
+        </section>}
 
         {/* How It Works */}
-        <section id="how-it-works" className="bg-slate-50 py-14 dark:bg-slate-900/40">
+        {isHome && <section id="how-it-works" className="bg-slate-50 py-14 dark:bg-slate-900/40">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-10 text-center">
-              <h2 className="text-2xl font-bold sm:text-3xl">{t.how}</h2>
+              <h2 className="text-2xl font-bold sm:text-3xl">{tr('How MyPDFBuilder works')}</h2>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{tr('Everything runs directly in your browser with no account registration or software installation.')}</p>
             </div>
             <div className="grid gap-6 md:grid-cols-3">
               {[
-                { step: '1', title: 'Enter or Upload Your Text', desc: 'Type or paste content into the editor, or drag and drop a .txt file directly from your device.' },
-                { step: '2', title: 'Customize Your PDF Document', desc: 'Choose paper size, orientation, margins, font family, colors, alignment, headers, footers, and page numbers.' },
-                { step: '3', title: 'Generate and Download Your PDF', desc: 'Verify the live multi-page preview, then click Generate & Download PDF or print immediately.' },
+                { step: '1', title: 'Choose a tool', desc: 'Select the tool for the document task and check the supported formats.' },
+                { step: '2', title: 'Select files and settings', desc: 'Choose or drop your files, then adjust the options available for that tool.' },
+                { step: '3', title: 'Convert and download', desc: 'Start the operation and review the downloaded result before sharing it.' },
               ].map((item) => (
                 <div key={item.step} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-base font-extrabold text-white">{item.step}</span>
@@ -1144,16 +1193,16 @@ export default function App() {
               ))}
             </div>
           </div>
-        </section>
+        </section>}
 
         {/* Benefits */}
-        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        {isHome && <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <h2 className="mb-10 text-center text-2xl font-bold sm:text-3xl">{tr('Why Use MyPDFBuilder?')}</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { icon: Sparkles, title: 'Completely Free PDF Generation', desc: 'Create unlimited PDFs with zero watermarks or hidden fees.' },
               { icon: Lock, title: 'No Registration Required', desc: 'Start converting text immediately without creating an account.' },
-              { icon: Zap, title: 'Fast PDF Conversion', desc: 'Instant client-side rendering produces downloadable files in milliseconds.' },
+                { icon: Zap, title: 'Browser PDF Conversion', desc: 'Conversion runs in your browser. Processing time depends on the file and your device.' },
               { icon: Shield, title: 'Secure Browser-Based Processing', desc: 'Your files stay on your device and are never uploaded to external servers.' },
               { icon: FileText, title: 'Multiple Paper Sizes', desc: 'Supports A4, A3, US Letter, and Legal in Portrait or Landscape.' },
               { icon: Palette, title: 'Custom Fonts & Formatting', desc: 'Adjust font family, size, color, bold/italic, alignment, and background.' },
@@ -1168,27 +1217,15 @@ export default function App() {
               </div>
             ))}
           </div>
-        </section>
+        </section>}
 
-        <AdSlot placement="mid-content" />
 
-        {/* SEO Content */}
-        <article className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
-          <section><h2 className="text-2xl font-bold">{tr('What Is a Text to PDF Converter?')}</h2><p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">{tr('Turn plain text or TXT files into a PDF with consistent type, margins, headers, footers, and page breaks.')}</p></section>
-          <section><h2 className="text-2xl font-bold">{tr('How to Convert Text to PDF Online for Free')}</h2><p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">{tr('Enter your text, adjust the page layout, check the preview, then generate and download the PDF.')}</p></section>
-          <section><h2 className="text-2xl font-bold">{tr('Why Convert Text Files into PDF?')}</h2><p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">{tr('PDFs keep their formatting across devices and printers, making them useful for reports, contracts, and invoices.')}</p></section>
-          <section><h2 className="text-2xl font-bold">{tr('Can I Convert TXT Files into PDF?')}</h2><p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">{tr('Yes. Choose or drop a TXT file up to 5 MB and export it as a formatted multi-page PDF.')}</p></section>
-          <section><h2 className="text-2xl font-bold">{tr('Is This Text to PDF Converter Free?')}</h2><p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">{tr('Yes. All tools are free to use, with no account or watermarks.')}</p></section>
-          <section><h2 className="text-2xl font-bold">{tr('Is My Text Secure?')}</h2><p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">{tr('Yes. Conversion happens locally in your browser; your text is not sent to external servers.')}</p></section>
-        </article>
-
-        <AdSlot placement="before-faq" />
 
         {/* FAQ */}
-        <section id="faq" className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+        {isHome && <section id="faq" className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
           <h2 className="text-center text-2xl font-bold sm:text-3xl">{t.faq}</h2>
           <div className="mt-8 space-y-3">
-            {FAQ_ITEMS.map((item, idx) => {
+            {HOME_FAQ.map((item, idx) => {
               const isOpen = openFaqIdx === idx;
               return (
                 <div key={item.question} className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
@@ -1201,10 +1238,10 @@ export default function App() {
               );
             })}
           </div>
-        </section>
+        </section>}
 
         {/* Contact */}
-        <section id="contact" className="bg-slate-50 py-14 dark:bg-slate-900/40">
+        {isHome && <section id="contact" className="bg-slate-50 py-14 dark:bg-slate-900/40">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center gap-2.5">
@@ -1230,10 +1267,15 @@ export default function App() {
               </form>
             </div>
           </div>
-        </section>
+        </section>}
+        {isHome && <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold">{tr('PDF guides')}</h2>
+          <p className="mt-2 text-slate-600 dark:text-slate-300">{tr('Practical instructions for common PDF tasks and page layout choices.')}</p>
+          <a href="/guides/" className="mt-3 inline-block font-semibold text-indigo-600 underline dark:text-indigo-400">{tr('Browse PDF guides')}</a>
+        </section>}
       </main>
 
-      <AdSlot placement="footer-banner" />
+
 
       <footer className="border-t border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1273,18 +1315,20 @@ export default function App() {
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider">{tr('Navigation')}</h3>
               <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                <li><a href="#home" className="hover:text-indigo-600">{tr('Home')}</a></li>
-                <li><a href="#generator" className="hover:text-indigo-600">{tr('PDF Tools')}</a></li>
-                <li><button type="button" onClick={() => setLegalDoc('about')} className="hover:text-indigo-600">{tr('About')}</button></li>
-                <li><a href="#contact" className="hover:text-indigo-600">{tr('Contact')}</a></li>
+                <li><a href="/" className="hover:text-indigo-600">{tr('Home')}</a></li>
+                <li><a href="/#tools" className="hover:text-indigo-600">{tr('PDF Tools')}</a></li>
+                <li><a href="/about/" className="hover:text-indigo-600">{tr('About')}</a></li>
+                <li><a href="/contact/" className="hover:text-indigo-600">{tr('Contact')}</a></li>
+                <li><a href="/guides/" className="hover:text-indigo-600">{tr('PDF guides')}</a></li>
+                <li><a href="/file-processing/" className="hover:text-indigo-600">{tr('File processing information')}</a></li>
               </ul>
             </div>
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider">{tr('Legal & Compliance')}</h3>
               <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                <li><button type="button" onClick={() => setLegalDoc('privacy')} className="hover:text-indigo-600">{tr('Privacy Policy')}</button></li>
-                <li><button type="button" onClick={() => setLegalDoc('terms')} className="hover:text-indigo-600">{tr('Terms and Conditions')}</button></li>
-                <li><button type="button" onClick={() => setLegalDoc('disclaimer')} className="hover:text-indigo-600">{tr('Disclaimer')}</button></li>
+                <li><a href="/privacy-policy/" className="hover:text-indigo-600">{tr('Privacy Policy')}</a></li>
+                <li><a href="/terms/" className="hover:text-indigo-600">{tr('Terms and Conditions')}</a></li>
+                <li><a href="/disclaimer/" className="hover:text-indigo-600">{tr('Disclaimer')}</a></li>
                 <li><button type="button" onClick={() => setLegalDoc('cookies')} className="hover:text-indigo-600">{tr('Cookie Policy')}</button></li>
                 <li><button type="button" onClick={() => window.dispatchEvent(new Event('mypdfbuilder:open-cookie-settings'))} className="hover:text-indigo-600">{tr('Cookie Settings')}</button></li>
               </ul>
@@ -1313,4 +1357,3 @@ export default function App() {
     </div>
   );
 }
-

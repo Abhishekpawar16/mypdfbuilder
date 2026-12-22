@@ -108,7 +108,7 @@ test('tool tabs keep URL, browser history, and file selection in sync', async ({
   expect(mergedPdf.getPageCount()).toBe(3);
   expect(new URL(page.url()).pathname).toBe('/merge-pdf/');
 
-  await page.locator('#generator').getByRole('button', { name: 'JPG to PDF', exact: true }).click();
+  await page.getByRole('link', { name: 'JPG to PDF', exact: true }).first().click();
   await page.waitForURL('**/jpg-to-pdf/');
   await page.goBack();
   await page.waitForURL('**/merge-pdf/');
@@ -320,15 +320,17 @@ test('language selection updates page copy and mobile appearance control works',
   await page.goto('/compress-pdf/');
   await page.locator('select[aria-label="Select language"]').selectOption('es');
   await expect(page.locator('#generator h2').first()).toHaveText('Comprimir PDF');
-  await expect(page.locator('#generator h3').first()).toHaveText('Comprimir y optimizar PDF');
+  await expect(page.getByRole('heading', { name: 'Comprimir y optimizar PDF' })).toBeVisible();
+  await page.goto('/');
   await expect(page.getByRole('heading', { name: /Preguntas frecuentes/i })).toBeVisible();
 
-  const appearance = page.locator('select[aria-label="Apariencia"]');
+  const appearance = page.getByRole('button', { name: /Switch to (light|dark) mode|Cambiar al modo (claro|oscuro)/i });
   await expect(appearance).toBeVisible();
-  await appearance.selectOption('dark');
-  await expect(page.locator('html')).toHaveClass(/dark/);
-  await appearance.selectOption('light');
-  await expect(page.locator('html')).not.toHaveClass(/dark/);
+  const initiallyDark = await page.locator('html').evaluate((el) => el.classList.contains('dark'));
+  await appearance.click();
+  await expect.poll(() => page.locator('html').evaluate((el) => el.classList.contains('dark'))).toBe(!initiallyDark);
+  await page.reload();
+  await expect.poll(() => page.locator('html').evaluate((el) => el.classList.contains('dark'))).toBe(!initiallyDark);
 });
 
 test('cookie choices can be customized, saved, reopened, and changed', async ({ page }) => {
@@ -378,13 +380,13 @@ test('policy links explain inactive analytics/ads and the regional CMP requireme
     page.locator('script[src*="googletagmanager"], script[src*="google-analytics"], script[src*="adsbygoogle"]'),
   ).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Privacy Policy' }).click();
-  let dialog = page.getByRole('dialog');
-  await expect(dialog).toContainText(/retention periods/i);
-  await dialog.getByRole('button', { name: 'Close modal' }).click();
+  await page.getByRole('link', { name: 'Privacy Policy' }).click();
+  await expect(page.getByRole('heading', { name: 'Privacy Policy' })).toBeVisible();
+  await expect(page.getByText(/retention periods/i)).toBeVisible();
+  await page.goto('/text-to-pdf/');
 
   await page.getByRole('button', { name: 'Cookie Policy' }).click();
-  dialog = page.getByRole('dialog');
+  const dialog = page.getByRole('dialog');
   await expect(dialog).toContainText(/not a certified CMP/i);
   await expect(dialog).toContainText(/EEA, UK, or Switzerland/i);
 });
@@ -402,3 +404,101 @@ test('tool layout stays within desktop, tablet, and mobile viewports', async ({ 
   }
 });
 
+test('conversion downloads contain the expected document format', async ({ page }) => {
+  test.setTimeout(120000);
+  const cases = [
+    ['html-to-pdf', 'report.html', 'Convert HTML to PDF', '.pdf', null],
+    ['word-to-pdf', 'report.docx', 'Convert Word to PDF', '.pdf', null],
+    ['powerpoint-to-pdf', 'slides.pptx', 'Convert PowerPoint to PDF', '.pdf', null],
+    ['excel-to-pdf', 'table.csv', 'Convert Excel to PDF', '.pdf', null],
+    ['pdf-to-word', 'first.pdf', 'Convert PDF to Word (.docx)', '.docx', 'word/document.xml'],
+    ['pdf-to-powerpoint', 'first.pdf', 'Convert PDF to PowerPoint (.pptx)', '.pptx', 'ppt/slides/slide1.xml'],
+    ['pdf-to-excel', 'first.pdf', 'Convert PDF to Excel (.xlsx)', '.xlsx', 'xl/workbook.xml'],
+    ['pdf-to-pdfa', 'first.pdf', 'Download Metadata-Updated PDF', '.pdf', null],
+    ['edit-pdf', 'two-pages.pdf', 'Apply Edits & Download PDF', '.pdf', null],
+  ];
+  for (const [slug, fixture, button, extension, part] of cases) {
+    await page.goto(`/${slug}/`);
+    await page.locator('#generator input[type="file"]').setInputFiles(path.join(fixtures, fixture));
+    if (slug === 'html-to-pdf') await expect(page.locator('#html-to-pdf-input')).toHaveValue(/HTML conversion text/);
+    if (slug === 'word-to-pdf') await expect(page.locator('#generator textarea')).toHaveValue(/DOCX fixture text/);
+    if (slug === 'edit-pdf') {
+      await page.getByRole('button', { name: /Rotate \+90/ }).click();
+      await page.getByRole('button', { name: 'Next', exact: true }).click();
+      await page.getByRole('button', { name: /Rotate \+90/ }).click();
+    }
+    await expect(page.getByRole('button', { name: button, exact: true })).toBeEnabled();
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: button, exact: true }).click(),
+    ]);
+    expect(download.suggestedFilename().toLowerCase(), slug).toMatch(new RegExp(extension.replace('.', '\\.') + '$'));
+    const bytes = await fs.readFile(await download.path());
+    if (part) {
+      const zip = await JSZip.loadAsync(bytes);
+      expect(zip.file(part), slug).not.toBeNull();
+    } else {
+      const pdf = await PDFDocument.load(bytes);
+      expect(pdf.getPageCount(), slug).toBeGreaterThan(0);
+      if (slug === 'edit-pdf') {
+        expect(pdf.getPage(0).getRotation().angle).toBe(90);
+        expect(pdf.getPage(1).getRotation().angle).toBe(90);
+      }
+    }
+  }
+});
+
+test('PDF to JPG provides downloadable page images and PDF to Text exports text', async ({ page }) => {
+  await page.goto('/pdf-to-jpg/');
+  await page.locator('#generator input[type="file"]').setInputFiles(path.join(fixtures, 'two-pages.pdf'));
+  await expect(page.getByRole('img', { name: /Page [12]/ })).toHaveCount(2);
+  const [image] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('link', { name: /Download Page 1/ }).click(),
+  ]);
+  expect(image.suggestedFilename()).toBe('page-1.jpg');
+  await page.goto('/pdf-to-text/');
+  await page.locator('#generator input[type="file"]').setInputFiles(path.join(fixtures, 'two-pages.pdf'));
+  await expect(page.locator('#generator textarea[readonly]')).toContainText('Browser test page 2');
+  const [text] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download .TXT' }).click(),
+  ]);
+  expect(await fs.readFile(await text.path(), 'utf8')).toContain('Browser test page 2');
+});
+
+test('menus close with Escape and outside clicks, and invalid selections are reported', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/merge-pdf/');
+  const menu = page.locator('#convert-menu-trigger');
+  await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await page.locator('main h1').dispatchEvent('pointerdown');
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await page.locator('#generator input[type="file"]').setInputFiles(path.join(fixtures, 'note.txt'));
+  await expect(page.getByRole('status').filter({ hasText: 'Unsupported file' })).toBeVisible();
+  await expect(page.locator('#generator ul li')).toHaveCount(0);
+});
+
+test('published pages contain readable content and unique canonical metadata without JavaScript', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+  expect(urls).toHaveLength(34);
+  const titles = new Set();
+  for (const url of urls) {
+    const response = await request.get(url);
+    expect(response.status(), url).toBe(200);
+    const html = await response.text();
+    expect((html.match(/<h1[ >]/g) || []).length, url).toBe(1);
+    expect(html, url).toContain(`href="https://mypdfbuilder.com${url}"`);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    expect(title, url).toBeTruthy();
+    expect(titles.has(title), url).toBe(false);
+    titles.add(title);
+    expect(html, url).not.toContain('Loading your PDF workspace');
+  }
+});

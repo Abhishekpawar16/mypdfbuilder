@@ -7,6 +7,7 @@ const tools = readJson('src/data/toolContent.json');
 const guides = readJson('src/data/guides.json');
 const info = readJson('src/data/infoPages.json');
 const formats = readJson('src/data/toolFormats.json');
+const examples = readJson('src/data/toolExamples.json');
 const names = {
   'text-to-pdf':'Text to PDF','jpg-to-pdf':'JPG to PDF','merge-pdf':'Merge PDF',
   'split-pdf':'Split PDF','compress-pdf':'Compress PDF','pdf-to-jpg':'PDF to JPG',
@@ -26,7 +27,7 @@ const home = `<main><h1>Free Online PDF Tools</h1><p class="intro">Create, combi
 const toolBody = (slug) => {
   const t=tools[slug];
   const guideLinks=guides.filter((g)=>g.tool===slug).map((g)=>`<li>${link('/guides/'+g.slug+'/',g.title)}</li>`).join('');
-  return `<main><p class="crumb">${link('/','MyPDFBuilder')} / ${esc(names[slug])}</p><h1>${esc(names[slug])}</h1><p class="intro">${esc(t.intro)}</p><p>Enable JavaScript to use the interactive tool.</p><h2>Supported formats</h2><p>${esc(formats[slug])}</p><h2>How to use ${esc(names[slug])}</h2><ol>${t.steps.map((s)=>`<li>${esc(s)}</li>`).join('')}</ol><h2>What should I check?</h2><p>${esc(t.note)}</p><h2>Related tools and guides</h2><ul>${related[slug].map((s)=>`<li>${link('/'+s+'/',names[s])}</li>`).join('')}${guideLinks}</ul></main>`;
+  return `<main><p class="crumb">${link('/','MyPDFBuilder')} / ${esc(names[slug])}</p><h1>${esc(names[slug])}</h1><p class="intro">${esc(t.intro)}</p><p>Enable JavaScript to use the interactive tool.</p><h2>Supported formats</h2><p>${esc(formats[slug])}</p><h2>How to use ${esc(names[slug])}</h2><ol>${t.steps.map((s)=>`<li>${esc(s)}</li>`).join('')}</ol><h2>What should I check?</h2><p>${esc(t.note)}</p><p>${esc(examples[slug])}</p><h2>Related tools and guides</h2><ul>${related[slug].map((s)=>`<li>${link('/'+s+'/',names[s])}</li>`).join('')}${guideLinks}</ul></main>`;
 };
 const wrap = (body) => `<div class="content-page">${nav}${body}${footer}</div>`;
 const base = fs.readFileSync(path.join(dist,'index.html'),'utf8');
@@ -50,8 +51,8 @@ function meta(html, title, description, url) {
 function writePage(route, html) {
   const dir=path.join(dist,route);
   fs.mkdirSync(dir,{recursive:true});
-  if (!html.includes('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=')) {
-    html=html.replace('</head>', '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9543978037261848" crossorigin="anonymous"></script>\n</head>');
+  if (!html.includes('name="google-adsense-account"')) {
+    html=html.replace('</head>', '<meta name="google-adsense-account" content="ca-pub-9543978037261848">\n</head>');
   }
   fs.writeFileSync(path.join(dir,'index.html'),html);
 }

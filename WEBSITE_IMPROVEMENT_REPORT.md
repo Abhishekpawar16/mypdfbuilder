@@ -35,6 +35,10 @@ Before enabling ads, verify the publisher ID and supply actual ad unit IDs. Conf
 
 ## Verification and readiness
 
+### AdSense verification and placement update
+
+The site now uses the AdSense account meta tag for verification. The global advertising script was removed from tool, navigation and error pages. The optional guide placement loader remains disabled until the operator configures it. Auto ads settings in the AdSense account also need to be checked before enabling ads. Each tool page now includes an example of a practical use or limitation.
+
 - TypeScript and the production Vite build passed. The content generator produced 34 canonical pages.
 - All 16 Playwright cases reported passing: tool routes and history, file selection and drops, image page dimensions, compression options, conversions, language and theme controls, cookie preferences, responsive layouts, menus, and static page metadata. The Windows test runner did not exit after reporting the last case and was stopped manually.
 - The standalone page theme script was added after the browser run; the final production build includes it. Its behavior still needs a separate browser check.

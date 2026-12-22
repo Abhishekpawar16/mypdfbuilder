@@ -3,6 +3,9 @@ import { adSettings } from './ad-settings.js';
 let scriptPromise;
 
 function loadPublisherScript() {
+  if (document.querySelector('script[src^="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+    return Promise.resolve();
+  }
   if (!scriptPromise) {
     scriptPromise = new Promise((resolve, reject) => {
       const script = document.createElement('script');

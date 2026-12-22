@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "images-in-one-pdf",
+    "title": "How to Convert JPG Images into One PDF",
+    "description": "Arrange photos and choose a page layout for a single PDF.",
+    "tool": "jpg-to-pdf",
+    "steps": [
+      "Put the images in the order you want readers to see them. A cover image should come first.",
+      "Choose the images in JPG to PDF. Select A4 or another paper size for printing, or original size to match each image.",
+      "Set margins and convert. Open the PDF and check the first and last pages before sharing."
+    ],
+    "example": "For a photo and two screenshots, use a consistent paper size if the pages will be printed. Original size can produce pages with different dimensions."
+  },
+  {
+    "slug": "merge-pdfs",
+    "title": "How to Merge Multiple PDF Files",
+    "description": "Combine separate documents in a deliberate reading order.",
+    "tool": "merge-pdf",
+    "steps": [
+      "Collect the PDFs and decide which should be first.",
+      "Choose the files in Merge PDF. Use the arrows to move a file and remove duplicates with the trash button.",
+      "Download the merged copy and check the transitions between documents."
+    ],
+    "example": "For an application, put the cover letter before the supporting documents. Keep the originals until you have checked the combined file."
+  },
+  {
+    "slug": "split-pdf-pages",
+    "title": "How to Split PDF Pages",
+    "description": "Extract a page or a range into a separate document.",
+    "tool": "split-pdf",
+    "steps": [
+      "Open the PDF and note its page count.",
+      "In Split PDF enter ranges such as 2-4, 7. Numbers refer to physical pages starting at 1.",
+      "Extract the pages and check the downloaded file. Repeat with another range for a separate output."
+    ],
+    "example": "If a document has a cover, its printed page numbers may start later than the PDF page count. Use the viewer's physical page position."
+  },
+  {
+    "slug": "reduce-pdf-size",
+    "title": "How to Reduce PDF File Size",
+    "description": "Understand what the available PDF optimization can change.",
+    "tool": "compress-pdf",
+    "steps": [
+      "Check the current file size and the upload limit you need to meet.",
+      "Choose the PDF in Compress PDF. Object streams can reduce structural overhead and metadata removal clears common document properties.",
+      "Download the copy and compare sizes. Open it to check the pages."
+    ],
+    "example": "A photo scan may remain large because this tool does not resample images. If it is still too large, return to the original scan and consider a lower scan resolution."
+  },
+  {
+    "slug": "a4-vs-letter",
+    "title": "A4 vs Letter PDF Page Size",
+    "description": "Choose paper dimensions that match the intended printer.",
+    "tool": "text-to-pdf",
+    "steps": [
+      "Check the recipient's requested size. A4 measures 210 × 297 mm.",
+      "US Letter measures 8.5 × 11 inches, about 216 × 279 mm. It is wider and shorter than A4.",
+      "Choose the corresponding size in the editor and check page breaks after changing it."
+    ],
+    "example": "A report laid out on A4 may gain a page on Letter because Letter is shorter. Print settings can also scale a page to fit."
+  },
+  {
+    "slug": "portrait-or-landscape",
+    "title": "Portrait vs Landscape PDF Orientation",
+    "description": "Choose an orientation that suits your content.",
+    "tool": "jpg-to-pdf",
+    "steps": [
+      "Use portrait for tall pages such as letters and many forms.",
+      "Use landscape for wide photos, slides or tables. Select orientation after choosing a standard paper size.",
+      "Review the output for unused space and readable text."
+    ],
+    "example": "A wide screenshot may fit better in landscape because its width can use more of the page. Margins still reduce the available space."
+  },
+  {
+    "slug": "prepare-application-documents",
+    "title": "How to Prepare Documents for Online Applications",
+    "description": "Check format, order and size before submitting files.",
+    "tool": "merge-pdf",
+    "steps": [
+      "Read the application instructions for accepted formats, file size and naming rules.",
+      "Combine related PDFs in the requested order. Use Split PDF if only some pages are needed.",
+      "Check the final file in a viewer, then give it a clear name and compare its size with the limit."
+    ],
+    "example": "If a portal asks for one certificate per upload field, keep them separate. A single merged file is useful only when the portal accepts it."
+  },
+  {
+    "slug": "pdf-wont-open",
+    "title": "Why Some PDF Files Cannot Be Opened",
+    "description": "Work through common causes of unreadable PDF files.",
+    "tool": "split-pdf",
+    "steps": [
+      "Check that the download finished and that the file has a PDF extension.",
+      "Try opening the original in another PDF viewer. A password prompt indicates the document needs a password.",
+      "If the original opens but a copy fails, download or export a fresh copy from the source."
+    ],
+    "example": "Renaming a file to .pdf does not convert its contents. Ask the sender for a new export if the original cannot be opened."
+  },
+  {
+    "slug": "text-documents-to-pdf",
+    "title": "How to Convert Text Documents into PDF",
+    "description": "Format plain text as a printable document.",
+    "tool": "text-to-pdf",
+    "steps": [
+      "Copy your text or choose a TXT file up to 5 MB.",
+      "Choose paper size, margins and a readable font size. Add a header or footer if needed.",
+      "Review the preview, generate the PDF and inspect the downloaded pages."
+    ],
+    "example": "For meeting notes, a header can identify the meeting while page numbers help readers find sections."
+  },
+  {
+    "slug": "image-quality-in-pdfs",
+    "title": "How to Improve Image Quality When Creating PDFs",
+    "description": "Keep images readable when they are placed on PDF pages.",
+    "tool": "jpg-to-pdf",
+    "steps": [
+      "Start with the highest resolution original available. Enlarging a small image cannot restore detail.",
+      "Choose a page size close to the intended print size and adjust margins.",
+      "Convert and inspect the PDF at the intended viewing or printing scale."
+    ],
+    "example": "A 1200-pixel-wide image printed 4 inches wide has about 300 pixels per inch. At 8 inches it has about 150, so fine detail may look softer."
+  }
+]

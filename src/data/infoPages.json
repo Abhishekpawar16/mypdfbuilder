@@ -1,0 +1,120 @@
+[
+  {
+    "slug": "about",
+    "title": "About MyPDFBuilder",
+    "description": "Learn what MyPDFBuilder does and how its browser tools handle everyday document tasks.",
+    "sections": [
+      [
+        "What the platform does",
+        "MyPDFBuilder provides browser tools for creating PDFs, combining documents, extracting pages and converting between common formats. Each tool page describes its inputs and the limitations of its output."
+      ],
+      [
+        "How to use it",
+        "Choose a tool, select a file or enter text, adjust the available settings and download the result. Keep the original and review the output before sharing it."
+      ],
+      [
+        "Contact",
+        "Use the contact page to prepare an email with a question or suggestion."
+      ]
+    ]
+  },
+  {
+    "slug": "contact",
+    "title": "Contact MyPDFBuilder",
+    "description": "Find the contact address and prepare a message about a MyPDFBuilder tool.",
+    "sections": [
+      [
+        "Questions and feedback",
+        "Email support@mypdfbuilder.com with the tool name, the steps you followed and what happened. Avoid including document contents unless they are needed to explain the issue."
+      ],
+      [
+        "Using the contact form",
+        "The contact form on the homepage opens a draft in your email application. Review and send the draft there. Delivery depends on your email setup."
+      ]
+    ]
+  },
+  {
+    "slug": "privacy-policy",
+    "title": "Privacy Policy",
+    "description": "Read how MyPDFBuilder handles document contents, browser preferences and contact messages.",
+    "sections": [
+      [
+        "Document processing",
+        "The conversion tools process selected document contents in your browser. The application does not send those contents to a MyPDFBuilder server. Downloaded copies remain on your device."
+      ],
+      [
+        "Browser storage",
+        "The site stores theme, language and cookie preference choices in localStorage. Text drafts are saved locally only when Auto-Save is enabled. Turn it off or use Clear Saved Data to remove the saved draft."
+      ],
+      [
+        "Hosting and contact",
+        "Hosting services may process routine request information such as IP address, browser details and requested URLs to serve pages. Provider retention periods have not been verified. The contact form opens an email draft that you choose whether to send."
+      ],
+      [
+        "Advertising and choices",
+        "The application does not currently load analytics or advertising scripts. If these services are enabled, this notice and the consent setup need to be updated to describe the providers, purposes and choices. For privacy questions or requests, email support@mypdfbuilder.com. Applicable rights depend on your location."
+      ]
+    ]
+  },
+  {
+    "slug": "terms",
+    "title": "Terms and Conditions",
+    "description": "Understand the responsibilities and limitations when using MyPDFBuilder.",
+    "sections": [
+      [
+        "Use of the tools",
+        "You may use the tools for personal, academic and commercial document tasks. You are responsible for having permission to process the files you select."
+      ],
+      [
+        "Your documents",
+        "Keep a copy of the original and review the downloaded result. Conversion can change formatting, particularly for complex Office documents and scanned pages."
+      ],
+      [
+        "Availability",
+        "The tools are provided as available. Features and limits may change. Avoid relying on a generated file as your only copy of important material."
+      ],
+      [
+        "Liability",
+        "To the extent permitted by applicable law, MyPDFBuilder disclaims liability for losses arising from use of the tools. Contact support@mypdfbuilder.com with questions."
+      ]
+    ]
+  },
+  {
+    "slug": "disclaimer",
+    "title": "Disclaimer",
+    "description": "Review the limitations of PDF conversion and document editing in MyPDFBuilder.",
+    "sections": [
+      [
+        "Conversion results",
+        "PDFs can contain text, images and complex layouts. Text extraction and Office conversion may omit styling, charts or images. Check the result in the application you intend to use."
+      ],
+      [
+        "Document requirements",
+        "Check the receiving organization's format, size and page requirements before submitting a document. The archive metadata tool does not validate PDF/A compliance."
+      ],
+      [
+        "Independence",
+        "MyPDFBuilder is an independent document utility. Product names belong to their respective owners. Educational content provides general information."
+      ]
+    ]
+  },
+  {
+    "slug": "file-processing",
+    "title": "File Processing Information",
+    "description": "Understand where document conversion happens and what happens to local drafts.",
+    "sections": [
+      [
+        "Browser processing",
+        "The conversion tools read selected files in your browser and create downloadable results on your device. The application does not send document contents to a conversion server."
+      ],
+      [
+        "Local drafts",
+        "Text Auto-Save is optional. When enabled, the editor stores a draft in browser storage. Turning Auto-Save off or using Clear Saved Data removes the saved draft."
+      ],
+      [
+        "Downloads",
+        "Your browser manages downloaded files. Removing a file from a tool does not delete the original or a previously downloaded copy."
+      ]
+    ]
+  }
+]

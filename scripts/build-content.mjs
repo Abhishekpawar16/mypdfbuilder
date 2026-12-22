@@ -1,0 +1,82 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const dist = path.resolve('dist');
+const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const tools = readJson('src/data/toolContent.json');
+const guides = readJson('src/data/guides.json');
+const info = readJson('src/data/infoPages.json');
+const formats = readJson('src/data/toolFormats.json');
+const names = {
+  'text-to-pdf':'Text to PDF','jpg-to-pdf':'JPG to PDF','merge-pdf':'Merge PDF',
+  'split-pdf':'Split PDF','compress-pdf':'Compress PDF','pdf-to-jpg':'PDF to JPG',
+  'pdf-to-text':'PDF to Text','html-to-pdf':'HTML to PDF','word-to-pdf':'Word to PDF',
+  'powerpoint-to-pdf':'PowerPoint to PDF','excel-to-pdf':'Excel to PDF',
+  'pdf-to-word':'PDF to Word','pdf-to-powerpoint':'PDF to PowerPoint',
+  'pdf-to-excel':'PDF to Excel','pdf-to-pdfa':'PDF Archive Metadata','edit-pdf':'Edit PDF'
+};
+const related = readJson('src/data/relatedTools.json');
+const esc = (s) => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const link = (url, title) => `<a href="${esc(url)}">${esc(title)}</a>`;
+const nav = `<header><nav aria-label="Site navigation">${link('/','MyPDFBuilder')}${link('/#tools','PDF tools')}${link('/guides/','Guides')}${link('/about/','About')}${link('/contact/','Contact')}</nav></header>`;
+const footer = `<footer><nav aria-label="Footer">${[['/','Home'],['/guides/','Guides'],['/about/','About'],['/contact/','Contact'],['/privacy-policy/','Privacy Policy'],['/terms/','Terms'],['/disclaimer/','Disclaimer'],['/file-processing/','File processing']].map(([u,t])=>link(u,t)).join('')}</nav></footer>`;
+const toolCards = Object.keys(tools).map((slug)=>`<li>${link('/'+slug+'/',names[slug])}<p>${esc(tools[slug].intro)}</p></li>`).join('');
+const guideCards = guides.map((g)=>`<li>${link('/guides/'+g.slug+'/',g.title)}<p>${esc(g.description)}</p></li>`).join('');
+const home = `<main><h1>Free Online PDF Tools</h1><p class="intro">Create, combine and convert documents in your browser. Choose a tool to see its supported formats and available settings.</p><h2>Explore PDF tools</h2><ul class="cards">${toolCards}</ul><h2>How MyPDFBuilder works</h2><ol><li>Choose the tool for your task.</li><li>Select your files and adjust the available settings.</li><li>Download the result and check it before sharing.</li></ol><h2>What to expect</h2><p>The tools work in a modern browser without an account. Selected files are processed on your device. Some conversions extract text and can omit the original layout, so review the result before submitting it.</p><p>${link('/file-processing/','Read about file processing')}</p><h2>Common questions</h2><h3>Can I combine photos?</h3><p>JPG to PDF accepts multiple images. Choose a paper size or original image size, arrange the images and download one PDF.</p><h3>Why is a compressed PDF still large?</h3><p>Object stream optimization can reduce structural overhead. Image-heavy scans may remain large because the tool does not downsample images.</p><h2>Learn about PDF documents</h2><p>Read practical guides on page sizes, image quality and preparing documents.</p>${link('/guides/','Browse PDF guides')}</main>`;
+const toolBody = (slug) => {
+  const t=tools[slug];
+  const guideLinks=guides.filter((g)=>g.tool===slug).map((g)=>`<li>${link('/guides/'+g.slug+'/',g.title)}</li>`).join('');
+  return `<main><p class="crumb">${link('/','MyPDFBuilder')} / ${esc(names[slug])}</p><h1>${esc(names[slug])}</h1><p class="intro">${esc(t.intro)}</p><p>Enable JavaScript to use the interactive tool.</p><h2>Supported formats</h2><p>${esc(formats[slug])}</p><h2>How to use ${esc(names[slug])}</h2><ol>${t.steps.map((s)=>`<li>${esc(s)}</li>`).join('')}</ol><h2>What should I check?</h2><p>${esc(t.note)}</p><h2>Related tools and guides</h2><ul>${related[slug].map((s)=>`<li>${link('/'+s+'/',names[s])}</li>`).join('')}${guideLinks}</ul></main>`;
+};
+const wrap = (body) => `<div class="content-page">${nav}${body}${footer}</div>`;
+const base = fs.readFileSync(path.join(dist,'index.html'),'utf8');
+const replaceRoot = (html, body) => html
+  .replace(/<div id="root">[\s\S]*?<\/div>\s*<noscript>[\s\S]*?<\/noscript>/, `<div id="root">${wrap(body)}</div>`)
+  .replace('</head>','<link rel="stylesheet" href="/content.css" />\n  </head>');
+function meta(html, title, description, url) {
+  const replacements = [
+    [/<title>[\s\S]*?<\/title>/,`<title>${esc(title)}</title>`],
+    [/<meta\s+name="description"[\s\S]*?\/>/,`<meta name="description" content="${esc(description)}" />`],
+    [/<link\s+rel="canonical"[\s\S]*?\/>/,`<link rel="canonical" href="${url}" />`],
+    [/<meta\s+property="og:url"[\s\S]*?\/>/,`<meta property="og:url" content="${url}" />`],
+    [/<meta\s+property="og:title"[\s\S]*?\/>/,`<meta property="og:title" content="${esc(title)}" />`],
+    [/<meta\s+property="og:description"[\s\S]*?\/>/,`<meta property="og:description" content="${esc(description)}" />`],
+    [/<meta\s+name="twitter:url"[\s\S]*?\/>/,`<meta name="twitter:url" content="${url}" />`],
+    [/<meta\s+name="twitter:title"[\s\S]*?\/>/,`<meta name="twitter:title" content="${esc(title)}" />`],
+    [/<meta\s+name="twitter:description"[\s\S]*?\/>/,`<meta name="twitter:description" content="${esc(description)}" />`]
+  ];
+  return replacements.reduce((h,[pattern,value])=>h.replace(pattern,()=>value),html);
+}
+function writePage(route, html) {
+  const dir=path.join(dist,route);
+  fs.mkdirSync(dir,{recursive:true});
+  fs.writeFileSync(path.join(dir,'index.html'),html);
+}
+const origin='https://mypdfbuilder.com';
+fs.writeFileSync(path.join(dist,'index.html'),meta(replaceRoot(base,home),'Free Online PDF Tools | MyPDFBuilder','Create, combine and convert documents with free browser PDF tools. Explore formats, settings and practical PDF guides.',origin+'/'));
+for (const slug of Object.keys(tools)) {
+  const existing=fs.readFileSync(path.join(dist,slug,'index.html'),'utf8');
+  const html=meta(replaceRoot(existing,toolBody(slug)),names[slug]+' | MyPDFBuilder',tools[slug].intro,origin+'/'+slug+'/');
+  writePage(slug,html);
+}
+function staticPage(route,title,description,body,adPage='') {
+  const url=origin+'/'+route+'/';
+  const pageNav = nav.replace('</nav>', '<button type="button" data-theme-toggle>Change theme</button></nav>');
+  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/content-theme.js"></script><title>${esc(title)} | MyPDFBuilder</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/content.css">${adPage ? '<script type="module" src="/ad-loader.js"></script>' : ''}</head><body style="margin:0" ${adPage ? 'data-ad-page="'+adPage+'"' : ''}><div class="content-page">${pageNav}${body}${footer}</div></body></html>`;
+  writePage(route,html);
+}
+staticPage('guides','PDF Guides','Practical guides to PDF conversion, page layout and document preparation.',`<main><p class="crumb">${link('/','MyPDFBuilder')} / Guides</p><h1>PDF Guides</h1><p class="intro">Practical instructions for common PDF tasks and page layout choices.</p><ul class="cards">${guideCards}</ul></main>`);
+for (const g of guides) {
+  const others=guides.filter((item)=>item.slug!==g.slug && item.tool===g.tool);
+  const body=`<main><p class="crumb">${link('/','MyPDFBuilder')} / ${link('/guides/','Guides')} / ${esc(g.title)}</p><h1>${esc(g.title)}</h1><p class="intro">${esc(g.description)}</p><h2>Steps</h2><ol>${g.steps.map((s)=>`<li>${esc(s)}</li>`).join('')}</ol><h2>Example and considerations</h2><p class="note">${esc(g.example)}</p><p><a class="action" href="/${g.tool}/">Open ${esc(names[g.tool])}</a></p><aside hidden data-ad-placement="guide-article-end" aria-label="Advertisement"></aside><h2>Related reading</h2><ul>${others.map((item)=>`<li>${link('/guides/'+item.slug+'/',item.title)}</li>`).join('')}<li>${link('/guides/','All PDF guides')}</li></ul><aside hidden data-ad-placement="guide-footer" aria-label="Advertisement"></aside></main>`;
+  staticPage('guides/'+g.slug,g.title,g.description,body,'guide');
+}
+for (const item of info) {
+  const body=`<main><p class="crumb">${link('/','MyPDFBuilder')} / ${esc(item.title)}</p><h1>${esc(item.title)}</h1><p class="intro">${esc(item.description)}</p>${item.sections.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('')}${item.slug==='contact' ? '<p><a class="action" href="mailto:support@mypdfbuilder.com">Open email draft</a> '+link('/#contact','Use the contact form')+'</p>' : ''}<p>${link('/guides/','Explore PDF guides')}</p></main>`;
+  staticPage(item.slug,item.title,item.description,body);
+}
+const routes=['',...Object.keys(tools), 'guides',...guides.map((g)=>'guides/'+g.slug),...info.map((i)=>i.slug)];
+const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((r)=>`  <url><loc>${origin}/${r ? r+'/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`;
+fs.writeFileSync(path.join(dist,'sitemap.xml'),sitemap);
+if (process.argv.includes('--sync-public')) fs.writeFileSync('public/sitemap.xml',sitemap);
+console.log(`Generated ${routes.length} canonical pages with readable content.`);

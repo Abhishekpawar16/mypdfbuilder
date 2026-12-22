@@ -42,7 +42,7 @@ export type ActivePlatformTool =
 interface PdfToolsSuiteProps {
   activeTool: Exclude<ActivePlatformTool, 'text-to-pdf'>;
   language: string;
-  filePickerInputRef: React.RefObject<HTMLInputElement>;
+  filePickerInputRef: React.Ref<HTMLInputElement>;
   onSendTextToEditor: (extractedText: string) => void;
 }
 
@@ -140,7 +140,8 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
   const [editX, setEditX] = useState(10);
   const [editY, setEditY] = useState(15);
   const [editWatermark, setEditWatermark] = useState('');
-  const [editRotateDeg, setEditRotateDeg] = useState(0);
+  const [editRotations, setEditRotations] = useState<Record<number, number>>({});
+  const editRotateDeg = editRotations[editPage] || 0;
   const [htmlInput, setHtmlInput] = useState(
     '<h1>MyPDFBuilder HTML Report</h1>\n<p>Paste any clean HTML markup here to convert it into a downloadable PDF document directly in your browser.</p>\n<ul><li>100% Client-Side</li><li>Zero Server Uploads</li></ul>'
   );
@@ -593,7 +594,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
             <h3 className="text-lg font-bold">{tr('JPG / PNG to PDF Converter')}</h3>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            {tr('Convert one or more images into a multi-page A4 PDF.')}
+            {tr('Convert one or more images into a multi-page PDF.')}
           </p>
           <input
             type="file" ref={filePickerInputRef}
@@ -614,8 +615,22 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
           {imageFiles.length > 0 && (
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
               {imageFiles.map((item, idx) => (
-                <div key={idx} className="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+                <div key={item.previewUrl} className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
                   <img src={item.previewUrl} alt={item.file.name} className="h-24 w-full object-cover" />
+                  <div className="flex justify-center gap-1 p-1">
+                    {([-1, 1] as const).map((direction) => (
+                      <button key={direction} type="button"
+                        aria-label={`${direction < 0 ? tr('Move earlier') : tr('Move later')} ${item.file.name}`}
+                        disabled={idx + direction < 0 || idx + direction >= imageFiles.length}
+                        onClick={() => setImageFiles((previous) => {
+                          const next = [...previous];
+                          [next[idx], next[idx + direction]] = [next[idx + direction], next[idx]];
+                          return next;
+                        })}
+                        className="rounded p-1 disabled:opacity-30">
+                        {direction < 0 ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />}
+                      </button>
+                    ))}
                   <button
                     type="button"
                     aria-label={`${tr('Remove')} ${item.file.name}`}
@@ -624,10 +639,11 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                       imagePreviewUrls.current.delete(item.previewUrl);
                       setImageFiles((p) => p.filter((_, i) => i !== idx));
                     }}
-                    className="absolute right-1 top-1 rounded-full bg-slate-900/70 p-1 text-white"
+                    className="rounded p-1 text-rose-600"
                   >
                     <Trash2 className="h-3 w-3" />
                   </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -999,6 +1015,8 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                 const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
                 downloadBlob(blob, p2wFile.name.replace(/\.pdf$/i, '') + '.docx');
                 setStatus({ type: 'success', msg: `Converted ${maxP} page(s) to .docx.` });
+              } catch (error) {
+                setStatus({ type: 'error', msg: error instanceof Error ? error.message : 'Could not convert the PDF.' });
               } finally { setBusy(false); }
             }}
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
@@ -1042,6 +1060,8 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                 }
                 XLSX.writeFile(wb, p2xFile.name.replace(/\.pdf$/i, '') + '.xlsx');
                 setStatus({ type: 'success', msg: `Exported ${maxP} sheet(s) to .xlsx.` });
+              } catch (error) {
+                setStatus({ type: 'error', msg: error instanceof Error ? error.message : 'Could not convert the PDF.' });
               } finally { setBusy(false); }
             }}
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
@@ -1091,6 +1111,8 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                 const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
                 downloadBlob(blob, p2pFile.name.replace(/\.pdf$/i, '') + '.pptx');
                 setStatus({ type: 'success', msg: `Generated ${maxP} slide(s) in .pptx.` });
+              } catch (error) {
+                setStatus({ type: 'error', msg: error instanceof Error ? error.message : 'Could not convert the PDF.' });
               } finally { setBusy(false); }
             }}
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
@@ -1143,12 +1165,16 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
             onChange={async (e) => {
               const f = takeSelectedFiles(e.currentTarget)[0];
               if (!f || f.size > 25 * 1024 * 1024) return;
-              const doc = await PDFDocument.load(await f.arrayBuffer());
-              setEditFile(f);
-              setEditTotalPages(doc.getPageCount());
-              setEditPage(1);
-              setEditRotateDeg(0);
-              setStatus({ type: 'success', msg: `Loaded "${f.name}" (${doc.getPageCount()} pages).` });
+              try {
+                const doc = await PDFDocument.load(await f.arrayBuffer());
+                setEditFile(f);
+                setEditTotalPages(doc.getPageCount());
+                setEditPage(1);
+                setEditRotations({});
+                setStatus({ type: 'success', msg: `Loaded "${f.name}" (${doc.getPageCount()} pages).` });
+              } catch {
+                setStatus({ type: 'error', msg: 'Could not read this PDF. Check that it opens in a PDF viewer.' });
+              }
             }}
             className="hidden"
           />
@@ -1160,7 +1186,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                 <div className="flex gap-2">
                   <button type="button" disabled={editPage <= 1} onClick={() => setEditPage((p) => p - 1)} className="rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-40">{tr('Prev')}</button>
                   <button type="button" disabled={editPage >= editTotalPages} onClick={() => setEditPage((p) => p + 1)} className="rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-40">{tr('Next')}</button>
-                  <button type="button" onClick={() => setEditRotateDeg((d) => (d + 90) % 360)} className="rounded-lg border px-3 py-1.5 text-xs font-semibold">Rotate +90° ({editRotateDeg}°)</button>
+                  <button type="button" onClick={() => setEditRotations((previous) => ({ ...previous, [editPage]: ((previous[editPage] || 0) + 90) % 360 }))} className="rounded-lg border px-3 py-1.5 text-xs font-semibold">Rotate +90° ({editRotateDeg}°)</button>
                 </div>
               </div>
               <div>
@@ -1204,7 +1230,10 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                           color: rgb(r, g, b),
                         });
                       }
-                      if (editRotateDeg) pg.setRotation(degrees((pg.getRotation().angle + editRotateDeg) % 360));
+                      for (const [pageNumber, rotation] of Object.entries(editRotations)) {
+                        const page = doc.getPage(Number(pageNumber) - 1);
+                        if (rotation) page.setRotation(degrees((page.getRotation().angle + rotation) % 360));
+                      }
                       if (editWatermark.trim()) {
                         doc.getPages().forEach((p) => {
                           const sz = p.getSize();
@@ -1213,6 +1242,8 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                       }
                       downloadBlob(createPdfBlob(await doc.save()), `edited-${editFile.name}`);
                       setStatus({ type: 'success', msg: `Saved edited-${editFile.name}.` });
+                    } catch (error) {
+                      setStatus({ type: 'error', msg: error instanceof Error ? error.message : 'Could not save the edited PDF.' });
                     } finally { setBusy(false); }
                   }}
                   className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
@@ -1274,4 +1305,3 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
     </div>
   );
 };
-

@@ -1,5 +1,8 @@
 # MyPDFBuilder
 
+![Uploading image.png…]()
+
+
 Browser-based PDF and document tools built with React, TypeScript, Vite, PDF.js, pdf-lib, and jsPDF. Files are processed locally in the browser; the project has no application backend or database.
 
 ## Tools

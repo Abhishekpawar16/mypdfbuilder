@@ -176,6 +176,7 @@ export const TOOLS_SEO: Record<ActivePlatformTool, ToolSeoConfig> = {
 
 export function getToolFromPathname(pathname: string): ActivePlatformTool {
   const clean = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (clean === 'crop-pdf' || clean === 'watermark-pdf') return 'edit-pdf';
   const match = Object.values(TOOLS_SEO).find((t) => t.slug === clean);
   return match ? match.id : 'text-to-pdf';
 }

@@ -21,7 +21,11 @@ const esc = (s) => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').repl
 const link = (url, title) => `<a href="${esc(url)}">${esc(title)}</a>`;
 const nav = `<header><nav aria-label="Site navigation">${link('/','MyPDFBuilder')}${link('/#tools','PDF tools')}${link('/guides/','Guides')}${link('/about/','About')}${link('/contact/','Contact')}</nav></header>`;
 const footer = `<footer><nav aria-label="Footer">${[['/','Home'],['/guides/','Guides'],['/about/','About'],['/contact/','Contact'],['/privacy-policy/','Privacy Policy'],['/terms/','Terms'],['/disclaimer/','Disclaimer'],['/file-processing/','File processing']].map(([u,t])=>link(u,t)).join('')}</nav></footer>`;
-const toolCards = Object.keys(tools).map((slug)=>`<li>${link('/'+slug+'/',names[slug])}<p>${esc(tools[slug].intro)}</p></li>`).join('');
+const editorRoutes = [
+  { slug:'crop-pdf', name:'Crop PDF', intro:'Adjust the visible page boundary with a preview or percentage controls.', steps:['Choose a PDF and open the crop controls.','Select the page and drag the crop handles or enter boundary percentages.','Apply to the current page or all pages and download the edited copy.'] },
+  { slug:'watermark-pdf', name:'Watermark PDF', intro:'Add a text or image watermark with position, color and opacity options.', steps:['Choose a PDF and enter watermark text or select a PNG or JPG image.','Set the font, position, angle and opacity. Use Preview watermark to review the page.','Choose the current page or all pages, then apply edits and download.'] },
+];
+const toolCards = Object.keys(tools).map((slug)=>`<li>${link('/'+slug+'/',names[slug])}<p>${esc(tools[slug].intro)}</p></li>`).join('') + editorRoutes.map((t)=>`<li>${link('/'+t.slug+'/',t.name)}<p>${esc(t.intro)}</p></li>`).join('');
 const guideCards = guides.map((g)=>`<li>${link('/guides/'+g.slug+'/',g.title)}<p>${esc(g.description)}</p></li>`).join('');
 const home = `<main><h1>Free Online PDF Tools</h1><p class="intro">Create, combine and convert documents in your browser. Choose a tool to see its supported formats and available settings.</p><h2>Explore PDF tools</h2><ul class="cards">${toolCards}</ul><h2>How MyPDFBuilder works</h2><ol><li>Choose the tool for your task.</li><li>Select your files and adjust the available settings.</li><li>Download the result and check it before sharing.</li></ol><h2>What to expect</h2><p>The tools work in a modern browser without an account. Selected files are processed on your device. Some conversions extract text and can omit the original layout, so review the result before submitting it.</p><p>${link('/file-processing/','Read about file processing')}</p><h2>Common questions</h2><h3>Can I combine photos?</h3><p>JPG to PDF accepts multiple images. Choose a paper size or original image size, arrange the images and download one PDF.</p><h3>Why is a compressed PDF still large?</h3><p>Object stream optimization can reduce structural overhead. Image-heavy scans may remain large because the tool does not downsample images.</p><h2>Learn about PDF documents</h2><p>Read practical guides on page sizes, image quality and preparing documents.</p>${link('/guides/','Browse PDF guides')}</main>`;
 const toolBody = (slug) => {
@@ -58,10 +62,15 @@ function writePage(route, html) {
 }
 const origin='https://mypdfbuilder.com';
 fs.writeFileSync(path.join(dist,'index.html'),meta(replaceRoot(base,home),'Free Online PDF Tools | MyPDFBuilder','Create, combine and convert documents with free browser PDF tools. Explore formats, settings and practical PDF guides.',origin+'/'));
+writePage('tools',meta(replaceRoot(base,`<main><h1>All PDF Tools</h1><p>Browse the available document tools or choose a tool to open its workspace.</p><ul class="cards">${toolCards}</ul></main>`),'All PDF Tools | MyPDFBuilder','Browse and search MyPDFBuilder tools for organizing, optimizing, converting and editing documents.',origin+'/tools/'));
 for (const slug of Object.keys(tools)) {
   const existing=fs.readFileSync(path.join(dist,slug,'index.html'),'utf8');
   const html=meta(replaceRoot(existing,toolBody(slug)),names[slug]+' | MyPDFBuilder',tools[slug].intro,origin+'/'+slug+'/');
   writePage(slug,html);
+}
+for (const tool of editorRoutes) {
+  const body=`<main><p class="crumb">${link('/','MyPDFBuilder')} / ${esc(tool.name)}</p><h1>${esc(tool.name)}</h1><p class="intro">${esc(tool.intro)}</p><p>Enable JavaScript to use the interactive editor.</p><h2>How to use it</h2><ol>${tool.steps.map((s)=>`<li>${esc(s)}</li>`).join('')}</ol><p>${link('/edit-pdf/','More PDF editing options')}</p></main>`;
+  writePage(tool.slug,meta(replaceRoot(base,body),tool.name+' | MyPDFBuilder',tool.intro,origin+'/'+tool.slug+'/'));
 }
 function staticPage(route,title,description,body,adPage='') {
   const url=origin+'/'+route+'/';
@@ -79,7 +88,7 @@ for (const item of info) {
   const body=`<main><p class="crumb">${link('/','MyPDFBuilder')} / ${esc(item.title)}</p><h1>${esc(item.title)}</h1><p class="intro">${esc(item.description)}</p>${item.sections.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('')}${item.slug==='contact' ? '<p><a class="action" href="mailto:support@mypdfbuilder.com">Open email draft</a> '+link('/#contact','Use the contact form')+'</p>' : ''}<p>${link('/guides/','Explore PDF guides')}</p></main>`;
   staticPage(item.slug,item.title,item.description,body);
 }
-const routes=['',...Object.keys(tools), 'guides',...guides.map((g)=>'guides/'+g.slug),...info.map((i)=>i.slug)];
+const routes=['','tools',...Object.keys(tools), ...editorRoutes.map((t)=>t.slug), 'guides',...guides.map((g)=>'guides/'+g.slug),...info.map((i)=>i.slug)];
 const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((r)=>`  <url><loc>${origin}/${r ? r+'/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(dist,'sitemap.xml'),sitemap);
 if (process.argv.includes('--sync-public')) fs.writeFileSync('public/sitemap.xml',sitemap);

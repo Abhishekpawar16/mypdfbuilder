@@ -318,12 +318,14 @@ test('drag and drop routes supported files to the active tool and rejects mismat
 test('language selection updates page copy and mobile appearance control works', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/compress-pdf/');
-  await page.locator('select[aria-label="Select language"]').selectOption('es');
+  await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
+  await page.getByRole('combobox', { name: 'Select language' }).selectOption('es');
   await expect(page.locator('#generator h2').first()).toHaveText('Comprimir PDF');
   await expect(page.getByRole('heading', { name: 'Comprimir y optimizar PDF' })).toBeVisible();
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Preguntas frecuentes/i })).toBeVisible();
 
+  await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
   const appearance = page.getByRole('button', { name: /Switch to (light|dark) mode|Cambiar al modo (claro|oscuro)/i });
   await expect(appearance).toBeVisible();
   const initiallyDark = await page.locator('html').evaluate((el) => el.classList.contains('dark'));
@@ -487,7 +489,7 @@ test('menus close with Escape and outside clicks, and invalid selections are rep
 test('published pages contain readable content and unique canonical metadata without JavaScript', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
-  expect(urls).toHaveLength(34);
+  expect(urls).toHaveLength(37);
   const titles = new Set();
   for (const url of urls) {
     const response = await request.get(url);

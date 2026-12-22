@@ -4,6 +4,7 @@ import JSZip from 'jszip';
 import type * as XLSX from 'xlsx';
 import { translate } from '../data/i18n';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import { CropPreview, FULL_CROP, type CropRect } from './CropPreview';
 import {
   Presentation,
   ShieldCheck,
@@ -134,12 +135,24 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
   const [editFile, setEditFile] = useState<File | null>(null);
   const [editPage, setEditPage] = useState(1);
   const [editTotalPages, setEditTotalPages] = useState(0);
-  const [editTextInput, setEditTextInput] = useState('Approved');
+  const [editTextInput, setEditTextInput] = useState('');
   const [editTextSize, setEditTextSize] = useState(18);
   const [editTextColor, setEditTextColor] = useState('#4F46E5');
   const [editX, setEditX] = useState(10);
   const [editY, setEditY] = useState(15);
   const [editWatermark, setEditWatermark] = useState('');
+  const [watermarkImage, setWatermarkImage] = useState<File | null>(null);
+  const [watermarkSize, setWatermarkSize] = useState(36);
+  const [watermarkOpacity, setWatermarkOpacity] = useState(28);
+  const [watermarkAngle, setWatermarkAngle] = useState(35);
+  const [watermarkColor, setWatermarkColor] = useState('#9999a6');
+  const [watermarkFont, setWatermarkFont] = useState<'Helvetica' | 'Times' | 'Courier'>('Helvetica');
+  const [watermarkPosition, setWatermarkPosition] = useState<'center' | 'top' | 'bottom'>('center');
+  const [watermarkPages, setWatermarkPages] = useState<'all' | 'current'>('all');
+  const [watermarkPreview, setWatermarkPreview] = useState(false);
+  const [cropOpen, setCropOpen] = useState(false);
+  const [crop, setCrop] = useState<CropRect>(FULL_CROP);
+  const [cropPages, setCropPages] = useState<'current' | 'all'>('current');
   const [editRotations, setEditRotations] = useState<Record<number, number>>({});
   const editRotateDeg = editRotations[editPage] || 0;
   const [htmlInput, setHtmlInput] = useState(
@@ -1171,6 +1184,10 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                 setEditTotalPages(doc.getPageCount());
                 setEditPage(1);
                 setEditRotations({});
+                setCrop(FULL_CROP);
+                setCropOpen(window.location.pathname.replace(/\/$/, '') === '/crop-pdf');
+                setWatermarkPreview(false);
+                setWatermarkImage(null);
                 setStatus({ type: 'success', msg: `Loaded "${f.name}" (${doc.getPageCount()} pages).` });
               } catch {
                 setStatus({ type: 'error', msg: 'Could not read this PDF. Check that it opens in a PDF viewer.' });
@@ -1203,8 +1220,37 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold">{tr('Optional Watermark (All Pages)')}</label>
+                <label className="mb-1 block text-xs font-semibold">{tr('Optional Watermark')}</label>
                 <input type="text" value={editWatermark} onChange={(e) => setEditWatermark(e.target.value)} placeholder="e.g. CONFIDENTIAL" className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950" />
+                <label className="mt-2 block text-xs">Image watermark (PNG or JPG)
+                  <input type="file" accept="image/png,image/jpeg" className="mt-1 block w-full text-xs" onChange={(e) => setWatermarkImage(e.target.files?.[0] || null)} />
+                </label>
+                <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                  <label>Size <input type="number" min="8" max="144" value={watermarkSize} onChange={(e) => setWatermarkSize(Math.max(8, Math.min(144, Number(e.target.value))))} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>
+                  <label>Opacity % <input type="number" min="1" max="100" value={watermarkOpacity} onChange={(e) => setWatermarkOpacity(Math.max(1, Math.min(100, Number(e.target.value))))} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>
+                  <label>Angle <input type="number" min="-180" max="180" value={watermarkAngle} onChange={(e) => setWatermarkAngle(Math.max(-180, Math.min(180, Number(e.target.value))))} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>
+                  <label>Text color <input type="color" value={watermarkColor} onChange={(e) => setWatermarkColor(e.target.value)} /></label>
+                  <label>Font <select value={watermarkFont} onChange={(e) => setWatermarkFont(e.target.value as typeof watermarkFont)} className="rounded border dark:bg-slate-950"><option>Helvetica</option><option>Times</option><option>Courier</option></select></label>
+                  <label>Position <select value={watermarkPosition} onChange={(e) => setWatermarkPosition(e.target.value as typeof watermarkPosition)} className="rounded border dark:bg-slate-950"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+                  <label>Pages <select value={watermarkPages} onChange={(e) => setWatermarkPages(e.target.value as 'all' | 'current')} className="rounded border dark:bg-slate-950"><option value="all">All</option><option value="current">Current</option></select></label>
+                </div>
+                <button type="button" aria-expanded={watermarkPreview} onClick={() => setWatermarkPreview(!watermarkPreview)} className="mt-2 rounded border px-3 py-1 text-xs font-semibold">Preview watermark</button>
+                {watermarkPreview && <div className="mt-3 rounded-xl bg-slate-100 p-3 dark:bg-slate-900"><CropPreview file={editFile} page={editPage} crop={FULL_CROP} onChange={setCrop} showCrop={false} watermark={{ text: editWatermark, color: watermarkColor, opacity: watermarkOpacity, angle: watermarkAngle, size: watermarkSize, image: watermarkImage, font: watermarkFont, position: watermarkPosition }}/></div>}
+              </div>
+              <div className="sm:col-span-2">
+                <button type="button" aria-expanded={cropOpen} onClick={() => setCropOpen(!cropOpen)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold dark:border-slate-700">Crop page</button>
+                {cropOpen && <div className="mt-3 space-y-3 rounded-xl bg-slate-100 p-3 dark:bg-slate-900">
+                  <p className="text-xs">Drag the corners to set the visible page area. Cropping changes the page boundary.</p>
+                  <CropPreview file={editFile} page={editPage} crop={crop} onChange={setCrop} />
+                  <div className="flex flex-wrap items-center gap-3 text-sm">
+                    <label>Apply crop to <select value={cropPages} onChange={(e) => setCropPages(e.target.value as 'current' | 'all')} className="rounded border dark:bg-slate-950"><option value="current">Current page</option><option value="all">All pages</option></select></label>
+                    <button type="button" onClick={() => setCrop(FULL_CROP)} className="rounded border px-3 py-1">Reset crop</button>
+                  </div>
+                  <div className="flex flex-wrap gap-2 text-xs">{(['left','top','right','bottom'] as const).map((side) => <label key={side}>{side} % <input type="number" min="0" max="100" value={Math.round(crop[side]*100)} onChange={(e) => {
+                    const n = Number(e.target.value)/100;
+                    setCrop((r) => ({ ...r, [side]: side === 'left' ? Math.max(0, Math.min(r.right-.05,n)) : side === 'top' ? Math.max(0, Math.min(r.bottom-.05,n)) : side === 'right' ? Math.min(1, Math.max(r.left+.05,n)) : Math.min(1, Math.max(r.top+.05,n)) }));
+                  }} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>)}</div>
+                </div>}
               </div>
               <div className="sm:col-span-2 flex flex-wrap gap-3">
                 <button
@@ -1234,10 +1280,24 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                         const page = doc.getPage(Number(pageNumber) - 1);
                         if (rotation) page.setRotation(degrees((page.getRotation().angle + rotation) % 360));
                       }
-                      if (editWatermark.trim()) {
-                        doc.getPages().forEach((p) => {
+                      if (cropOpen) {
+                        doc.getPages().forEach((p, index) => {
+                          if (cropPages === 'current' && index !== editPage - 1) return;
+                          const box = p.getCropBox();
+                          p.setCropBox(box.x + crop.left * box.width, box.y + (1-crop.bottom) * box.height, (crop.right-crop.left)*box.width, (crop.bottom-crop.top)*box.height);
+                        });
+                      }
+                      if (editWatermark.trim() || watermarkImage) {
+                        const watermarkFace = await doc.embedFont(watermarkFont === 'Times' ? StandardFonts.TimesRomanBold : watermarkFont === 'Courier' ? StandardFonts.CourierBold : StandardFonts.HelveticaBold);
+                        const image = watermarkImage ? (watermarkImage.type === 'image/png' ? await doc.embedPng(await watermarkImage.arrayBuffer()) : await doc.embedJpg(await watermarkImage.arrayBuffer())) : null;
+                        const color = watermarkColor.slice(1);
+                        const ink = rgb(parseInt(color.slice(0,2),16)/255, parseInt(color.slice(2,4),16)/255, parseInt(color.slice(4,6),16)/255);
+                        doc.getPages().forEach((p, index) => {
+                          if (watermarkPages === 'current' && index !== editPage - 1) return;
                           const sz = p.getSize();
-                          p.drawText(editWatermark.trim(), { x: sz.width * 0.2, y: sz.height * 0.45, size: 36, font, color: rgb(0.6, 0.6, 0.65), opacity: 0.28, rotate: degrees(35) });
+                          const y = sz.height * (watermarkPosition === 'top' ? .85 : watermarkPosition === 'bottom' ? .15 : .45);
+                          if (editWatermark.trim()) p.drawText(editWatermark.trim(), { x: sz.width * 0.2, y, size: watermarkSize, font: watermarkFace, color: ink, opacity: watermarkOpacity/100, rotate: degrees(watermarkAngle) });
+                          if (image) { const width = sz.width * .4; p.drawImage(image, { x: sz.width*.2, y: y - sz.height*.05, width, height: width*image.height/image.width, opacity: watermarkOpacity/100, rotate: degrees(watermarkAngle) }); }
                         });
                       }
                       downloadBlob(createPdfBlob(await doc.save()), `edited-${editFile.name}`);

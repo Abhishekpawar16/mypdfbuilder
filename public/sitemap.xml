@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mypdfbuilder.com/</loc></url>
+  <url><loc>https://mypdfbuilder.com/tools/</loc></url>
   <url><loc>https://mypdfbuilder.com/text-to-pdf/</loc></url>
   <url><loc>https://mypdfbuilder.com/jpg-to-pdf/</loc></url>
   <url><loc>https://mypdfbuilder.com/merge-pdf/</loc></url>
@@ -17,6 +18,8 @@
   <url><loc>https://mypdfbuilder.com/pdf-to-excel/</loc></url>
   <url><loc>https://mypdfbuilder.com/pdf-to-pdfa/</loc></url>
   <url><loc>https://mypdfbuilder.com/edit-pdf/</loc></url>
+  <url><loc>https://mypdfbuilder.com/crop-pdf/</loc></url>
+  <url><loc>https://mypdfbuilder.com/watermark-pdf/</loc></url>
   <url><loc>https://mypdfbuilder.com/guides/</loc></url>
   <url><loc>https://mypdfbuilder.com/guides/images-in-one-pdf/</loc></url>
   <url><loc>https://mypdfbuilder.com/guides/merge-pdfs/</loc></url>

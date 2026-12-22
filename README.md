@@ -1,43 +1,228 @@
 # MyPDFBuilder
 
-![Uploading image.png…]()
+**Free, browser-based PDF and document tools.**
 
+Create, convert, organize, and edit PDFs directly in your browser. No installation or account required.
 
-Browser-based PDF and document tools built with React, TypeScript, Vite, PDF.js, pdf-lib, and jsPDF. Files are processed locally in the browser; the project has no application backend or database.
+🌐 [Visit MyPDFBuilder.com](https://mypdfbuilder.com/)
 
-## Tools
+## ✨ Features
 
-Text to PDF, image to PDF, merge, split, compress, edit and rotate, PDF to JPG/text/Word/PowerPoint/Excel, Word/PowerPoint/Excel to PDF, HTML to PDF, and PDF metadata editing.
+- **18 PDF tools** for everyday document tasks
+- **15 languages** with persistent language preferences
+- **Light and dark modes**
+- **Responsive design** for desktop, tablet, and mobile
+- **Drag-and-drop** file selection
+- **Local document processing** in the browser
+- **No account required**
+- **Organized tool navigation** by category
 
-## Local development
+## 🛠️ Available Tools
+
+### Organize PDF
+
+| Tool | Description |
+|---|---|
+| Merge PDF | Combine multiple PDFs in your preferred order. |
+| Split PDF | Extract selected pages using page ranges. |
+
+### Optimize PDF
+
+| Tool | Description |
+|---|---|
+| Compress PDF | Optimize PDF structure and optionally remove metadata. |
+
+### Convert to PDF
+
+| Tool | Description |
+|---|---|
+| Text to PDF | Create formatted PDFs from text or TXT files. |
+| JPG to PDF | Convert images into PDF pages with configurable dimensions. |
+| Word to PDF | Create PDFs from Word document text. |
+| PowerPoint to PDF | Convert supported presentation content into PDF. |
+| Excel to PDF | Convert spreadsheet content into PDF. |
+| HTML to PDF | Create PDFs from HTML content. |
+
+### Convert from PDF
+
+| Tool | Description |
+|---|---|
+| PDF to JPG | Export PDF pages as JPEG images. |
+| PDF to Text | Extract selectable text from PDFs. |
+| PDF to Word | Export PDF text to a Word document. |
+| PDF to PowerPoint | Export PDF content to a presentation. |
+| PDF to Excel | Export extracted content to a spreadsheet. |
+
+### Edit and Manage PDF
+
+| Tool | Description |
+|---|---|
+| Edit PDF | Add annotations and rotate pages. |
+| Crop PDF | Adjust visible page boundaries. |
+| Watermark PDF | Add text or image watermarks. |
+| PDF Archive Metadata | Update PDF archive metadata. |
+
+Conversion fidelity depends on the source document. Text-based Office conversions may omit images, charts, or complex formatting. Archive metadata editing does not certify PDF/A compliance.
+
+## 🌍 Supported Languages
+
+English, Spanish, French, German, Hindi, Portuguese, Chinese, Arabic, Japanese, Korean, Russian, Italian, Turkish, Indonesian, and Bengali.
+
+Language preferences persist across pages. Arabic supports right-to-left layout.
+
+## 🧰 Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React | User interface |
+| TypeScript | Application development |
+| Vite | Development server and production builds |
+| Tailwind CSS | Responsive styling |
+| PDF.js | PDF rendering and text extraction |
+| pdf-lib | PDF manipulation |
+| jsPDF | PDF generation |
+| Lucide React | Interface icons |
+| Playwright | Browser testing |
+| Cloudflare Workers | Production hosting |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 22 or newer
+- npm
+
+### Installation
 
 ```bash
+git clone https://github.com/Abhishekpawar16/mypdfbuilder.git
+cd mypdfbuilder
 npm ci
+```
+
+### Development
+
+```bash
 npm run dev
+```
+
+Open the local URL displayed by Vite.
+
+### Production Build
+
+```bash
 npm run build
+```
+
+The production output is generated in `dist/`.
+
+### Preview the Build
+
+```bash
 npm run preview
 ```
 
-The production build is written to `dist/` and includes dedicated landing pages for the tool routes. No environment variables are required.
+## 🧪 Testing
 
-## End-to-end tests
-
-Install Playwright's Chromium browser once, then run the browser regression suite:
+Install Playwright's Chromium browser once.
 
 ```bash
 npx playwright install chromium
+```
+
+Run the end-to-end tests.
+
+```bash
 npm run test:e2e
 ```
 
-The suite covers direct tool routes, file selection and downloads, tool history, cookie preferences, policy links, and responsive widths.
+The test suite covers
 
-## Cloudflare Pages
+- Tool navigation and browser history
+- File selection and PDF downloads
+- PDF page dimensions and conversion settings
+- Language selection and persistence
+- Desktop and mobile layouts
+- Cookie preferences and policy links
 
-- Repository root: `/`
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Production branch: `main` after the reviewed site changes are merged
+## ☁️ Deployment
 
-The project uses `public/_headers` for Cloudflare Pages security headers. See [DEPLOYMENT_AND_SEO_GUIDE.md](DEPLOYMENT_AND_SEO_GUIDE.md) for domain, redirect, Search Console, and AdSense setup.
+The production site runs on Cloudflare Workers with static assets.
 
-AdSense is not active. The ad component remains disabled until the site is approved and real ad-unit IDs and applicable consent settings are configured.
+| Setting | Value |
+|---|---|
+| Repository | `Abhishekpawar16/mypdfbuilder` |
+| Production branch | `main` |
+| Development branch | `dev` |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
+
+### Deployment Workflow
+
+1. Develop and test changes on `dev`.
+2. Open a pull request from `dev` to `main`.
+3. Review the changes and build results.
+4. Merge the pull request to deploy production.
+
+See [Deployment and SEO Guide](DEPLOYMENT_AND_SEO_GUIDE.md) for additional configuration details.
+
+## 📁 Project Structure
+
+```text
+mypdfbuilder/
+├── public/             # Static assets and translation catalogs
+├── scripts/            # Page generation and localization scripts
+├── src/
+│   ├── components/     # React components and PDF tools
+│   ├── data/           # Tool content and translations
+│   ├── types/          # TypeScript definitions
+│   ├── utils/          # PDF utilities
+│   ├── App.tsx         # Main application
+│   └── index.css       # Global styles
+├── tests/
+│   └── e2e/           # Playwright tests
+├── package.json
+├── vite.config.ts
+└── wrangler.jsonc
+```
+
+## 📄 Privacy
+
+Document processing takes place in the user's browser. The application has no document-processing backend or database.
+
+Optional text drafts can be saved locally in browser storage.
+
+Read the [Privacy Policy](https://mypdfbuilder.com/privacy-policy/) for more information.
+
+## 🔎 SEO and Content
+
+The production build generates dedicated tool pages, PDF guides, and a sitemap.
+
+- Canonical URLs
+- Page titles and descriptions
+- Readable content for search engines
+- Dedicated tool landing pages
+- PDF guides and help pages
+
+## 💰 AdSense
+
+AdSense serving remains disabled until the required account approval, ad configuration, and applicable consent arrangements are in place.
+
+## 🔗 Links
+
+- [Live Website](https://mypdfbuilder.com/)
+- [All PDF Tools](https://mypdfbuilder.com/tools/)
+- [PDF Guides](https://mypdfbuilder.com/guides/)
+- [Report an Issue](https://github.com/Abhishekpawar16/mypdfbuilder/issues)
+- [Contact](https://mypdfbuilder.com/contact/)
+
+## 👤 Maintainer
+
+**Abhishek Pawar**
+
+[GitHub](https://github.com/Abhishekpawar16)
+
+---
+
+Made for simpler PDF workflows.

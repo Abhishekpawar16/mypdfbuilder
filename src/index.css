@@ -15,6 +15,10 @@
 
 .mpb-mobile-grid, .mpb-mobile-preferences { display: none; }
 
+@media (min-width: 768px) and (max-width: 1279px) {
+  .mpb-mobile-grid { display: flex; }
+}
+
 @media (max-width: 767px) {
   .mpb-header > div:first-child { min-height: 64px; }
   .mpb-header .mpb-brand { margin-left: 42px; gap: 8px; }

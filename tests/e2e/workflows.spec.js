@@ -325,7 +325,7 @@ test('language selection updates page copy and mobile appearance control works',
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Preguntas frecuentes/i })).toBeVisible();
 
-  await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
+  await page.locator('#mobile-menu-trigger').click();
   const appearance = page.getByRole('button', { name: /Switch to (light|dark) mode|Cambiar al modo (claro|oscuro)/i });
   await expect(appearance).toBeVisible();
   const initiallyDark = await page.locator('html').evaluate((el) => el.classList.contains('dark'));

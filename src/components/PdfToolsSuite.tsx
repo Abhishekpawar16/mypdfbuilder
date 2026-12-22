@@ -1,8 +1,10 @@
+import { T } from './SiteTranslation';
 import React, { useEffect, useRef, useState } from 'react';
 import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib';
 import JSZip from 'jszip';
 import type * as XLSX from 'xlsx';
 import { translate } from '../data/i18n';
+import { translateStatus } from '../data/statusTranslations';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { CropPreview, FULL_CROP, type CropRect } from './CropPreview';
 import {
@@ -430,7 +432,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
               : 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-200'
           }`}
         >
-          {tr(status.msg)}
+          {translateStatus(language, status.msg)}
         </div>
       )}
 
@@ -545,7 +547,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                   type="text"
                   value={splitRange}
                   onChange={(e) => setSplitRange(e.target.value)}
-                  placeholder="e.g. 1-3, 5"
+                  placeholder={tr("e.g. 1-3, 5")}
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
                 />
               </div>
@@ -670,9 +672,9 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                 onChange={(e) => setImgPageSize(e.target.value as typeof imgPageSize)}
                 className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-normal dark:border-slate-700 dark:bg-slate-950"
               >
-                <option value="a4">A4</option>
-                <option value="letter">Letter</option>
-                <option value="legal">Legal</option>
+                <option value="a4">{tr("A4")}</option>
+                <option value="letter">{tr("Letter")}</option>
+                <option value="legal">{tr("Legal")}</option>
                 <option value="original">{tr('Original image size')}</option>
                 <option value="custom">{tr('Custom size')}</option>
               </select>
@@ -706,10 +708,10 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
             <label className="flex flex-col gap-1 text-xs font-semibold">
               {tr('Margins (mm)')}
               <select aria-label={tr('Margins (mm)')} value={imgMargin} onChange={(e) => setImgMargin(Number(e.target.value))} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-normal dark:border-slate-700 dark:bg-slate-950">
-                <option value={0}>0 mm</option>
-                <option value={5}>5 mm</option>
-                <option value={10}>10 mm</option>
-                <option value={20}>20 mm</option>
+                <option value={0}>{tr("0 mm")}</option>
+                <option value={5}>{tr("5 mm")}</option>
+                <option value={10}>{tr("10 mm")}</option>
+                <option value={20}>{tr("20 mm")}</option>
               </select>
             </label>
             <button
@@ -754,7 +756,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                     download={`page-${pg.page}.jpg`}
                     className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white"
                   >
-                    <Download className="h-3.5 w-3.5" /> Download Page {pg.page}
+                    <Download className="h-3.5 w-3.5" />{" "}<T text={"Download Page"} />{" "}{pg.page}
                   </a>
                 </div>
               ))}
@@ -887,7 +889,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
 
       {activeTool === 'powerpoint-to-pdf' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5"><Presentation className="h-5 w-5 text-orange-600" /><h3 className="text-lg font-bold">{tr('PowerPoint to PDF')} (.pptx)</h3></div>
+          <div className="flex items-center gap-2.5"><Presentation className="h-5 w-5 text-orange-600" /><h3 className="text-lg font-bold">{tr('PowerPoint to PDF')}{" "}<T text={"(.pptx)"} /></h3></div>
           <p className="text-sm text-slate-600 dark:text-slate-400">{tr('Upload a .pptx presentation to convert slides into a 16:9 landscape PDF locally.')}</p>
           <input
             type="file" ref={filePickerInputRef}
@@ -945,7 +947,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
 
       {activeTool === 'excel-to-pdf' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5"><Table className="h-5 w-5 text-emerald-600" /><h3 className="text-lg font-bold">{tr('Excel to PDF')} (.xlsx / .xls / .csv)</h3></div>
+          <div className="flex items-center gap-2.5"><Table className="h-5 w-5 text-emerald-600" /><h3 className="text-lg font-bold">{tr('Excel to PDF')}{" "}<T text={"(.xlsx / .xls / .csv)"} /></h3></div>
           <p className="text-sm text-slate-600 dark:text-slate-400">{tr('Upload an Excel workbook or CSV file to render its sheets into a landscape A4 PDF locally.')}</p>
           <input
             type="file" ref={filePickerInputRef}
@@ -998,7 +1000,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
 
       {activeTool === 'pdf-to-word' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5"><FileText className="h-5 w-5 text-blue-600" /><h3 className="text-lg font-bold">{tr('PDF to Word')} (.docx)</h3></div>
+          <div className="flex items-center gap-2.5"><FileText className="h-5 w-5 text-blue-600" /><h3 className="text-lg font-bold">{tr('PDF to Word')}{" "}<T text={"(.docx)"} /></h3></div>
           <p className="text-sm text-slate-600 dark:text-slate-400">{tr('Your files stay on your device and are processed in your browser.')}</p>
           <input type="file" ref={filePickerInputRef} accept=".pdf,application/pdf" onChange={(e) => { const f = takeSelectedFiles(e.currentTarget)[0]; if (f && f.size <= 25 * 1024 * 1024) setP2wFile(f); }} className="hidden" />
           {p2wFile && <p className="text-sm text-slate-500">{p2wFile.name} ({formatBytes(p2wFile.size)})</p>}
@@ -1034,14 +1036,13 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
             }}
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
-            <Download className="h-4 w-4" /> Convert PDF to Word (.docx)
-          </button>
+            <Download className="h-4 w-4" />{" "}<T text={"Convert PDF to Word (.docx)"} /></button>
         </div>
       )}
 
       {activeTool === 'pdf-to-excel' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5"><Table className="h-5 w-5 text-emerald-600" /><h3 className="text-lg font-bold">{tr('PDF to Excel')} (.xlsx)</h3></div>
+          <div className="flex items-center gap-2.5"><Table className="h-5 w-5 text-emerald-600" /><h3 className="text-lg font-bold">{tr('PDF to Excel')}{" "}<T text={"(.xlsx)"} /></h3></div>
           <p className="text-sm text-slate-600 dark:text-slate-400">{tr('Your files stay on your device and are processed in your browser.')}</p>
           <input type="file" ref={filePickerInputRef} accept=".pdf,application/pdf" onChange={(e) => { const f = takeSelectedFiles(e.currentTarget)[0]; if (f && f.size <= 25 * 1024 * 1024) setP2xFile(f); }} className="hidden" />
           {p2xFile && <p className="text-sm text-slate-500">{p2xFile.name} ({formatBytes(p2xFile.size)})</p>}
@@ -1079,14 +1080,13 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
             }}
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
-            <Download className="h-4 w-4" /> Convert PDF to Excel (.xlsx)
-          </button>
+            <Download className="h-4 w-4" />{" "}<T text={"Convert PDF to Excel (.xlsx)"} /></button>
         </div>
       )}
 
       {activeTool === 'pdf-to-powerpoint' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5"><Presentation className="h-5 w-5 text-orange-600" /><h3 className="text-lg font-bold">{tr('PDF to PowerPoint')} (.pptx)</h3></div>
+          <div className="flex items-center gap-2.5"><Presentation className="h-5 w-5 text-orange-600" /><h3 className="text-lg font-bold">{tr('PDF to PowerPoint')}{" "}<T text={"(.pptx)"} /></h3></div>
           <p className="text-sm text-slate-600 dark:text-slate-400">{tr('Your files stay on your device and are processed in your browser.')}</p>
           <input type="file" ref={filePickerInputRef} accept=".pdf,application/pdf" onChange={(e) => { const f = takeSelectedFiles(e.currentTarget)[0]; if (f && f.size <= 25 * 1024 * 1024) setP2pFile(f); }} className="hidden" />
           {p2pFile && <p className="text-sm text-slate-500">{p2pFile.name} ({formatBytes(p2pFile.size)})</p>}
@@ -1130,8 +1130,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
             }}
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
-            <Download className="h-4 w-4" /> Convert PDF to PowerPoint (.pptx)
-          </button>
+            <Download className="h-4 w-4" />{" "}<T text={"Convert PDF to PowerPoint (.pptx)"} /></button>
         </div>
       )}
 
@@ -1163,8 +1162,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
             }}
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
-            <Download className="h-4 w-4" /> Download Metadata-Updated PDF
-          </button>
+            <Download className="h-4 w-4" />{" "}<T text={"Download Metadata-Updated PDF"} /></button>
         </div>
       )}
 
@@ -1203,7 +1201,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                 <div className="flex gap-2">
                   <button type="button" disabled={editPage <= 1} onClick={() => setEditPage((p) => p - 1)} className="rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-40">{tr('Prev')}</button>
                   <button type="button" disabled={editPage >= editTotalPages} onClick={() => setEditPage((p) => p + 1)} className="rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-40">{tr('Next')}</button>
-                  <button type="button" onClick={() => setEditRotations((previous) => ({ ...previous, [editPage]: ((previous[editPage] || 0) + 90) % 360 }))} className="rounded-lg border px-3 py-1.5 text-xs font-semibold">Rotate +90° ({editRotateDeg}°)</button>
+                  <button type="button" onClick={() => setEditRotations((previous) => ({ ...previous, [editPage]: ((previous[editPage] || 0) + 90) % 360 }))} className="rounded-lg border px-3 py-1.5 text-xs font-semibold"><T text={"Rotate +90° ("} />{editRotateDeg}°)</button>
                 </div>
               </div>
               <div>
@@ -1221,32 +1219,31 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold">{tr('Optional Watermark')}</label>
-                <input type="text" value={editWatermark} onChange={(e) => setEditWatermark(e.target.value)} placeholder="e.g. CONFIDENTIAL" className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950" />
-                <label className="mt-2 block text-xs">Image watermark (PNG or JPG)
-                  <input type="file" accept="image/png,image/jpeg" className="mt-1 block w-full text-xs" onChange={(e) => setWatermarkImage(e.target.files?.[0] || null)} />
+                <input type="text" value={editWatermark} onChange={(e) => setEditWatermark(e.target.value)} placeholder={tr("e.g. CONFIDENTIAL")} className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950" />
+                <label className="mt-2 block text-xs"><T text={"Image watermark (PNG or JPG)"} /><input type="file" accept="image/png,image/jpeg" className="mt-1 block w-full text-xs" onChange={(e) => setWatermarkImage(e.target.files?.[0] || null)} />
                 </label>
                 <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                  <label>Size <input type="number" min="8" max="144" value={watermarkSize} onChange={(e) => setWatermarkSize(Math.max(8, Math.min(144, Number(e.target.value))))} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>
-                  <label>Opacity % <input type="number" min="1" max="100" value={watermarkOpacity} onChange={(e) => setWatermarkOpacity(Math.max(1, Math.min(100, Number(e.target.value))))} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>
-                  <label>Angle <input type="number" min="-180" max="180" value={watermarkAngle} onChange={(e) => setWatermarkAngle(Math.max(-180, Math.min(180, Number(e.target.value))))} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>
-                  <label>Text color <input type="color" value={watermarkColor} onChange={(e) => setWatermarkColor(e.target.value)} /></label>
-                  <label>Font <select value={watermarkFont} onChange={(e) => setWatermarkFont(e.target.value as typeof watermarkFont)} className="rounded border dark:bg-slate-950"><option>Helvetica</option><option>Times</option><option>Courier</option></select></label>
-                  <label>Position <select value={watermarkPosition} onChange={(e) => setWatermarkPosition(e.target.value as typeof watermarkPosition)} className="rounded border dark:bg-slate-950"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
-                  <label>Pages <select value={watermarkPages} onChange={(e) => setWatermarkPages(e.target.value as 'all' | 'current')} className="rounded border dark:bg-slate-950"><option value="all">All</option><option value="current">Current</option></select></label>
+                  <label><T text={"Size"} />{" "}<input type="number" min="8" max="144" value={watermarkSize} onChange={(e) => setWatermarkSize(Math.max(8, Math.min(144, Number(e.target.value))))} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>
+                  <label><T text={"Opacity %"} />{" "}<input type="number" min="1" max="100" value={watermarkOpacity} onChange={(e) => setWatermarkOpacity(Math.max(1, Math.min(100, Number(e.target.value))))} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>
+                  <label><T text={"Angle"} />{" "}<input type="number" min="-180" max="180" value={watermarkAngle} onChange={(e) => setWatermarkAngle(Math.max(-180, Math.min(180, Number(e.target.value))))} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>
+                  <label><T text={"Text color"} />{" "}<input type="color" value={watermarkColor} onChange={(e) => setWatermarkColor(e.target.value)} /></label>
+                  <label><T text={"Font"} />{" "}<select value={watermarkFont} onChange={(e) => setWatermarkFont(e.target.value as typeof watermarkFont)} className="rounded border dark:bg-slate-950"><option>{tr("Helvetica")}</option><option>{tr("Times")}</option><option>{tr("Courier")}</option></select></label>
+                  <label><T text={"Position"} />{" "}<select value={watermarkPosition} onChange={(e) => setWatermarkPosition(e.target.value as typeof watermarkPosition)} className="rounded border dark:bg-slate-950"><option value="center">{tr("Center")}</option><option value="top">{tr("Top")}</option><option value="bottom">{tr("Bottom")}</option></select></label>
+                  <label><T text={"Pages"} />{" "}<select value={watermarkPages} onChange={(e) => setWatermarkPages(e.target.value as 'all' | 'current')} className="rounded border dark:bg-slate-950"><option value="all">{tr("All")}</option><option value="current">{tr("Current")}</option></select></label>
                 </div>
-                <button type="button" aria-expanded={watermarkPreview} onClick={() => setWatermarkPreview(!watermarkPreview)} className="mt-2 rounded border px-3 py-1 text-xs font-semibold">Preview watermark</button>
+                <button type="button" aria-expanded={watermarkPreview} onClick={() => setWatermarkPreview(!watermarkPreview)} className="mt-2 rounded border px-3 py-1 text-xs font-semibold"><T text={"Preview watermark"} /></button>
                 {watermarkPreview && <div className="mt-3 rounded-xl bg-slate-100 p-3 dark:bg-slate-900"><CropPreview file={editFile} page={editPage} crop={FULL_CROP} onChange={setCrop} showCrop={false} watermark={{ text: editWatermark, color: watermarkColor, opacity: watermarkOpacity, angle: watermarkAngle, size: watermarkSize, image: watermarkImage, font: watermarkFont, position: watermarkPosition }}/></div>}
               </div>
               <div className="sm:col-span-2">
-                <button type="button" aria-expanded={cropOpen} onClick={() => setCropOpen(!cropOpen)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold dark:border-slate-700">Crop page</button>
+                <button type="button" aria-expanded={cropOpen} onClick={() => setCropOpen(!cropOpen)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold dark:border-slate-700"><T text={"Crop page"} /></button>
                 {cropOpen && <div className="mt-3 space-y-3 rounded-xl bg-slate-100 p-3 dark:bg-slate-900">
-                  <p className="text-xs">Drag the corners to set the visible page area. Cropping changes the page boundary.</p>
+                  <p className="text-xs"><T text={"Drag the corners to set the visible page area. Cropping changes the page boundary."} /></p>
                   <CropPreview file={editFile} page={editPage} crop={crop} onChange={setCrop} />
                   <div className="flex flex-wrap items-center gap-3 text-sm">
-                    <label>Apply crop to <select value={cropPages} onChange={(e) => setCropPages(e.target.value as 'current' | 'all')} className="rounded border dark:bg-slate-950"><option value="current">Current page</option><option value="all">All pages</option></select></label>
-                    <button type="button" onClick={() => setCrop(FULL_CROP)} className="rounded border px-3 py-1">Reset crop</button>
+                    <label><T text={"Apply crop to"} />{" "}<select value={cropPages} onChange={(e) => setCropPages(e.target.value as 'current' | 'all')} className="rounded border dark:bg-slate-950"><option value="current">{tr("Current page")}</option><option value="all">{tr("All pages")}</option></select></label>
+                    <button type="button" onClick={() => setCrop(FULL_CROP)} className="rounded border px-3 py-1"><T text={"Reset crop"} /></button>
                   </div>
-                  <div className="flex flex-wrap gap-2 text-xs">{(['left','top','right','bottom'] as const).map((side) => <label key={side}>{side} % <input type="number" min="0" max="100" value={Math.round(crop[side]*100)} onChange={(e) => {
+                  <div className="flex flex-wrap gap-2 text-xs">{(['left','top','right','bottom'] as const).map((side) => <label key={side}>{tr(side)} % <input type="number" min="0" max="100" value={Math.round(crop[side]*100)} onChange={(e) => {
                     const n = Number(e.target.value)/100;
                     setCrop((r) => ({ ...r, [side]: side === 'left' ? Math.max(0, Math.min(r.right-.05,n)) : side === 'top' ? Math.max(0, Math.min(r.bottom-.05,n)) : side === 'right' ? Math.min(1, Math.max(r.left+.05,n)) : Math.min(1, Math.max(r.top+.05,n)) }));
                   }} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>)}</div>
@@ -1308,8 +1305,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                   }}
                   className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
                 >
-                  <Download className="h-4 w-4" /> Apply Edits &amp; Download PDF
-                </button>
+                  <Download className="h-4 w-4" />{" "}<T text={"Apply Edits & Download PDF"} /></button>
               </div>
             </div>
           )}

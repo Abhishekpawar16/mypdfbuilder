@@ -300,12 +300,30 @@ const extra: Record<string, Partial<Record<Language, string>>> = {
 
 export type TranslationKey = keyof typeof en;
 
+const catalogs: Record<string, Record<string, string>> = {};
+const pendingCatalogs: Record<string, Promise<void>> = {};
+
+export function loadTranslations(language: string): Promise<void> {
+  if (language === 'en' || !SUPPORTED_LANGUAGES.includes(language as Language) || catalogs[language]) return Promise.resolve();
+  if (!pendingCatalogs[language]) {
+    pendingCatalogs[language] = fetch(`/locales/${language}.json`)
+      .then(response => { if (!response.ok) throw new Error('Translation catalog unavailable'); return response.json(); })
+      .then((catalog: Record<string, string>) => { catalogs[language] = catalog; })
+      .catch(() => { delete pendingCatalogs[language]; });
+  }
+  return pendingCatalogs[language];
+}
+
 export function translate(language: string, phrase: TranslationKey | string): string {
   if (language === 'en') return phrase;
   const dictionary = dictionaries[SUPPORTED_LANGUAGES.includes(language as Language) ? language as Language : 'en'];
-  return dictionary?.[phrase as TranslationKey] ?? extra[phrase]?.[language as Language] ?? phrase;
+  return dictionary?.[phrase as TranslationKey] ?? extra[phrase]?.[language as Language] ?? catalogs[language]?.[phrase] ?? phrase;
 }
 
 export function translateToolName(language: string, englishName: string): string {
   return translate(language, englishName);
+}
+
+export function translateTemplate(language: string, template: string, values: Record<string, string | number>): string {
+  return translate(language, template).replace(/\{(\w+)\}/g, (match, key: string) => String(values[key] ?? match));
 }

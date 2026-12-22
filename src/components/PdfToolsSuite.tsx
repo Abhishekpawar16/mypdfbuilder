@@ -7,6 +7,8 @@ import { translate } from '../data/i18n';
 import { translateStatus } from '../data/statusTranslations';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { CropPreview, FULL_CROP, type CropRect } from './CropPreview';
+import { PdfTextEditor, type TextAnnotation } from './PdfTextEditor';
+import { drawEditorText } from '../utils/pdfEditorText';
 import {
   Presentation,
   ShieldCheck,
@@ -137,11 +139,8 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
   const [editFile, setEditFile] = useState<File | null>(null);
   const [editPage, setEditPage] = useState(1);
   const [editTotalPages, setEditTotalPages] = useState(0);
-  const [editTextInput, setEditTextInput] = useState('');
-  const [editTextSize, setEditTextSize] = useState(18);
-  const [editTextColor, setEditTextColor] = useState('#4F46E5');
-  const [editX, setEditX] = useState(10);
-  const [editY, setEditY] = useState(15);
+  const [editAnnotations, setEditAnnotations] = useState<TextAnnotation[]>([]);
+  const [editRevision, setEditRevision] = useState(0);
   const [editWatermark, setEditWatermark] = useState('');
   const [watermarkImage, setWatermarkImage] = useState<File | null>(null);
   const [watermarkSize, setWatermarkSize] = useState(36);
@@ -153,8 +152,17 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
   const [watermarkPages, setWatermarkPages] = useState<'all' | 'current'>('all');
   const [watermarkPreview, setWatermarkPreview] = useState(false);
   const [cropOpen, setCropOpen] = useState(false);
-  const [crop, setCrop] = useState<CropRect>(FULL_CROP);
+  const [cropByPage, setCropByPage] = useState<Record<number, CropRect>>({});
   const [cropPages, setCropPages] = useState<'current' | 'all'>('current');
+  const crop = cropByPage[editPage] || FULL_CROP;
+  const setCrop = (update: React.SetStateAction<CropRect>) => {
+    setCropByPage(previous => {
+      const current = previous[editPage] || FULL_CROP;
+      const next = typeof update === 'function' ? update(current) : update;
+      if (cropPages === 'current') return { ...previous, [editPage]: next };
+      return Object.fromEntries(Array.from({ length: editTotalPages }, (_, index) => [index + 1, next]));
+    });
+  };
   const [editRotations, setEditRotations] = useState<Record<number, number>>({});
   const editRotateDeg = editRotations[editPage] || 0;
   const [htmlInput, setHtmlInput] = useState(
@@ -1175,14 +1183,21 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
             accept=".pdf,application/pdf"
             onChange={async (e) => {
               const f = takeSelectedFiles(e.currentTarget)[0];
-              if (!f || f.size > 25 * 1024 * 1024) return;
+              if (!f) return;
+              if (f.size > 25 * 1024 * 1024) {
+                setStatus({ type: 'error', msg: 'Please choose a PDF smaller than 25 MB.' });
+                return;
+              }
               try {
                 const doc = await PDFDocument.load(await f.arrayBuffer());
                 setEditFile(f);
                 setEditTotalPages(doc.getPageCount());
                 setEditPage(1);
                 setEditRotations({});
-                setCrop(FULL_CROP);
+                setEditAnnotations([]);
+                setEditRevision(value => value + 1);
+                setCropByPage({});
+                setCropPages('current');
                 setCropOpen(window.location.pathname.replace(/\/$/, '') === '/crop-pdf');
                 setWatermarkPreview(false);
                 setWatermarkImage(null);
@@ -1204,19 +1219,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                   <button type="button" onClick={() => setEditRotations((previous) => ({ ...previous, [editPage]: ((previous[editPage] || 0) + 90) % 360 }))} className="rounded-lg border px-3 py-1.5 text-xs font-semibold"><T text={"Rotate +90° ("} />{editRotateDeg}°)</button>
                 </div>
               </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold">{tr('Add Text on Page')} {editPage}</label>
-                <input type="text" value={editTextInput} onChange={(e) => setEditTextInput(e.target.value)} className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950" />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold">{tr('Position X% / Y% & Size')}</label>
-                <div className="flex gap-2">
-                  <input type="number" min={0} max={95} value={editX} onChange={(e) => setEditX(Number(e.target.value))} className="w-20 rounded-lg border px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-950" />
-                  <input type="number" min={0} max={95} value={editY} onChange={(e) => setEditY(Number(e.target.value))} className="w-20 rounded-lg border px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-950" />
-                  <input type="number" min={8} max={72} value={editTextSize} onChange={(e) => setEditTextSize(Number(e.target.value))} className="w-20 rounded-lg border px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-950" />
-                  <input type="color" value={editTextColor} onChange={(e) => setEditTextColor(e.target.value)} className="h-7 w-9 cursor-pointer" />
-                </div>
-              </div>
+              <PdfTextEditor key={editRevision} file={editFile} page={editPage} rotation={editRotateDeg} annotations={editAnnotations} onChange={setEditAnnotations} />
               <div>
                 <label className="mb-1 block text-xs font-semibold">{tr('Optional Watermark')}</label>
                 <input type="text" value={editWatermark} onChange={(e) => setEditWatermark(e.target.value)} placeholder={tr("e.g. CONFIDENTIAL")} className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950" />
@@ -1227,7 +1230,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                   <label><T text={"Opacity %"} />{" "}<input type="number" min="1" max="100" value={watermarkOpacity} onChange={(e) => setWatermarkOpacity(Math.max(1, Math.min(100, Number(e.target.value))))} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>
                   <label><T text={"Angle"} />{" "}<input type="number" min="-180" max="180" value={watermarkAngle} onChange={(e) => setWatermarkAngle(Math.max(-180, Math.min(180, Number(e.target.value))))} className="w-16 rounded border px-1 dark:bg-slate-950" /></label>
                   <label><T text={"Text color"} />{" "}<input type="color" value={watermarkColor} onChange={(e) => setWatermarkColor(e.target.value)} /></label>
-                  <label><T text={"Font"} />{" "}<select value={watermarkFont} onChange={(e) => setWatermarkFont(e.target.value as typeof watermarkFont)} className="rounded border dark:bg-slate-950"><option>{tr("Helvetica")}</option><option>{tr("Times")}</option><option>{tr("Courier")}</option></select></label>
+                  <label><T text={"Font"} />{" "}<select value={watermarkFont} onChange={(e) => setWatermarkFont(e.target.value as typeof watermarkFont)} className="rounded border dark:bg-slate-950">{(['Helvetica', 'Times', 'Courier'] as const).map(font => <option key={font} value={font}>{tr(font)}</option>)}</select></label>
                   <label><T text={"Position"} />{" "}<select value={watermarkPosition} onChange={(e) => setWatermarkPosition(e.target.value as typeof watermarkPosition)} className="rounded border dark:bg-slate-950"><option value="center">{tr("Center")}</option><option value="top">{tr("Top")}</option><option value="bottom">{tr("Bottom")}</option></select></label>
                   <label><T text={"Pages"} />{" "}<select value={watermarkPages} onChange={(e) => setWatermarkPages(e.target.value as 'all' | 'current')} className="rounded border dark:bg-slate-950"><option value="all">{tr("All")}</option><option value="current">{tr("Current")}</option></select></label>
                 </div>
@@ -1240,7 +1243,11 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                   <p className="text-xs"><T text={"Drag the corners to set the visible page area. Cropping changes the page boundary."} /></p>
                   <CropPreview file={editFile} page={editPage} crop={crop} onChange={setCrop} />
                   <div className="flex flex-wrap items-center gap-3 text-sm">
-                    <label><T text={"Apply crop to"} />{" "}<select value={cropPages} onChange={(e) => setCropPages(e.target.value as 'current' | 'all')} className="rounded border dark:bg-slate-950"><option value="current">{tr("Current page")}</option><option value="all">{tr("All pages")}</option></select></label>
+                    <label><T text={"Apply crop to"} />{" "}<select value={cropPages} onChange={(e) => {
+                      const mode = e.target.value as 'current' | 'all';
+                      if (mode === 'all') setCropByPage(Object.fromEntries(Array.from({ length: editTotalPages }, (_, index) => [index + 1, crop])));
+                      setCropPages(mode);
+                    }} className="rounded border dark:bg-slate-950"><option value="current">{tr("Current page")}</option><option value="all">{tr("All pages")}</option></select></label>
                     <button type="button" onClick={() => setCrop(FULL_CROP)} className="rounded border px-3 py-1"><T text={"Reset crop"} /></button>
                   </div>
                   <div className="flex flex-wrap gap-2 text-xs">{(['left','top','right','bottom'] as const).map((side) => <label key={side}>{tr(side)} % <input type="number" min="0" max="100" value={Math.round(crop[side]*100)} onChange={(e) => {
@@ -1257,29 +1264,18 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                     setBusy(true);
                     try {
                       const doc = await PDFDocument.load(await editFile.arrayBuffer());
-                      const font = await doc.embedFont(StandardFonts.HelveticaBold);
-                      const hex = editTextColor.replace('#', '');
-                      const r = (parseInt(hex.slice(0, 2), 16) || 79) / 255;
-                      const g = (parseInt(hex.slice(2, 4), 16) || 70) / 255;
-                      const b = (parseInt(hex.slice(4, 6), 16) || 229) / 255;
-                      const pg = doc.getPage(editPage - 1);
-                      const { width, height } = pg.getSize();
-                      if (editTextInput.trim()) {
-                        pg.drawText(editTextInput.trim(), {
-                          x: (Math.min(95, Math.max(0, editX)) / 100) * width,
-                          y: height - (Math.min(95, Math.max(5, editY)) / 100) * height,
-                          size: editTextSize,
-                          font,
-                          color: rgb(r, g, b),
-                        });
+                      const font = await doc.embedFont(StandardFonts.Helvetica);
+                      for (const annotation of editAnnotations) {
+                        await drawEditorText(doc, font, annotation);
                       }
                       for (const [pageNumber, rotation] of Object.entries(editRotations)) {
                         const page = doc.getPage(Number(pageNumber) - 1);
                         if (rotation) page.setRotation(degrees((page.getRotation().angle + rotation) % 360));
                       }
-                      if (cropOpen) {
+                      {
                         doc.getPages().forEach((p, index) => {
-                          if (cropPages === 'current' && index !== editPage - 1) return;
+                          const crop = cropByPage[index + 1];
+                          if (!crop || (crop.left === 0 && crop.top === 0 && crop.right === 1 && crop.bottom === 1)) return;
                           const box = p.getCropBox();
                           p.setCropBox(box.x + crop.left * box.width, box.y + (1-crop.bottom) * box.height, (crop.right-crop.left)*box.width, (crop.bottom-crop.top)*box.height);
                         });

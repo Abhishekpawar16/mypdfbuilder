@@ -1,3 +1,5 @@
+import { translateEditor } from './editorTranslations';
+
 export const SUPPORTED_LANGUAGES = ['en', 'es', 'fr', 'de', 'hi', 'pt', 'zh', 'ar', 'ja', 'ko', 'ru', 'it', 'tr', 'id', 'bn'] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 
@@ -317,7 +319,7 @@ export function loadTranslations(language: string): Promise<void> {
 export function translate(language: string, phrase: TranslationKey | string): string {
   if (language === 'en') return phrase;
   const dictionary = dictionaries[SUPPORTED_LANGUAGES.includes(language as Language) ? language as Language : 'en'];
-  return dictionary?.[phrase as TranslationKey] ?? extra[phrase]?.[language as Language] ?? catalogs[language]?.[phrase] ?? phrase;
+  return translateEditor(language, phrase) ?? dictionary?.[phrase as TranslationKey] ?? extra[phrase]?.[language as Language] ?? catalogs[language]?.[phrase] ?? phrase;
 }
 
 export function translateToolName(language: string, englishName: string): string {

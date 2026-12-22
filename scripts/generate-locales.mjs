@@ -44,7 +44,11 @@ if (fs.existsSync('dist')) for (const file of htmlFiles('dist')) {
   for (const match of html.matchAll(/(?:aria-label|placeholder|title|content)="([^"]+)"/g)) add(decode(match[1]));
 }
 const source = fs.readFileSync('src/data/i18n.ts','utf8');
-const js = ts.transpileModule(source, {compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const compilerOptions = {module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022};
+const editorSource = fs.readFileSync('src/data/editorTranslations.ts', 'utf8');
+const editorJs = ts.transpileModule(editorSource, {compilerOptions}).outputText;
+const editorUrl = 'data:text/javascript;base64,' + Buffer.from(editorJs).toString('base64');
+const js = ts.transpileModule(source, {compilerOptions}).outputText.replace('./editorTranslations', editorUrl);
 const {translate} = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
 const all = [...phrases].filter(Boolean).sort();
 console.log('Website phrases:', all.length);

@@ -1,0 +1,18 @@
+{
+  "text-to-pdf": "For a two-page letter, use a larger margin to leave room for printing. Check the preview after changing the type size because longer lines may wrap onto another page.",
+  "jpg-to-pdf": "For a printed handout with a portrait photo and a wide screenshot, choose a fixed paper size for consistent pages. The screenshot may leave space above and below it when fitted without cropping.",
+  "merge-pdf": "For an application packet, put the cover letter first, then the resume and supporting documents. Check the boundary between each file in the downloaded PDF.",
+  "split-pdf": "To keep pages 2, 3, 4 and 7 from a ten-page file, enter 2-4, 7. If the first page is an unnumbered cover, count it as page 1 in the range.",
+  "compress-pdf": "If a 12 MB scan barely shrinks, its images may account for most of the size. Compare the downloaded size with the original before replacing your copy.",
+  "pdf-to-jpg": "When sharing a single diagram from a multi-page document, check which downloaded image corresponds to the page containing the diagram. The image includes the entire page.",
+  "pdf-to-text": "For a searchable report, the exported text can be copied into a notes document. A scanned page may yield no text because it contains an image of the words.",
+  "html-to-pdf": "For a short HTML handout, use headings and paragraphs and check the resulting page breaks. Complex web layouts may render differently in the PDF.",
+  "word-to-pdf": "For a letter with a simple heading and paragraphs, review the text in the output. Tables, images and precise Word formatting may not be preserved by text extraction.",
+  "powerpoint-to-pdf": "For a deck with charts, compare the downloaded pages with the original slides. Text extraction can omit visual elements and does not preserve the slide design.",
+  "excel-to-pdf": "For a workbook with several sheets, check the output for each sheet's data. Wide tables may need a separate print layout in your spreadsheet application for a precise fit.",
+  "pdf-to-word": "For a text based memo, use the Word output as a starting point for editing. Check paragraphs and headings against the PDF because layout can change.",
+  "pdf-to-powerpoint": "For a slide deck exported as PDF, page images can preserve the visible appearance. Text in an image cannot be edited as a native slide text box.",
+  "pdf-to-excel": "For a report containing a table, check the resulting rows and columns against the original. A PDF may store text in reading order without explicit table cells.",
+  "pdf-to-pdfa": "For an archive submission, review the document metadata and confirm the receiving organization’s requirements. Metadata alone does not establish PDF/A conformance.",
+  "edit-pdf": "For a landscape page scanned sideways, select that page and rotate it until the text is upright. Check neighboring pages before downloading the edited copy."
+}

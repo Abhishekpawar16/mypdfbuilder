@@ -2,6 +2,7 @@ import TOOL_CONTENT from '../data/toolContent.json';
 import GUIDES from '../data/guides.json';
 import RELATED from '../data/relatedTools.json';
 import FORMATS from '../data/toolFormats.json';
+import EXAMPLES from '../data/toolExamples.json';
 import { TOOLS_SEO } from '../data/toolsSeo';
 import type { ActivePlatformTool } from './PdfToolsSuite';
 
@@ -21,6 +22,7 @@ export function ToolArticle({ tool }: { tool: ActivePlatformTool }) {
       <section>
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">What to check</h2>
         <p className="mt-2 leading-relaxed">{content.note}</p>
+        <p className="mt-2 leading-relaxed">{EXAMPLES[tool]}</p>
       </section>
       <section>
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">Related tools and guides</h2>

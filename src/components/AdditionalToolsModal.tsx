@@ -1,3 +1,4 @@
+import { T } from './SiteTranslation';
 import React, { useMemo, useState } from 'react';
 import { Calculator, CaseSensitive, Check, FileText, Hash, Sparkles, X } from 'lucide-react';
 import { translate } from '../data/i18n';
@@ -99,7 +100,7 @@ export const AdditionalToolsModal: React.FC<AdditionalToolsModalProps> = ({
                     <th className="px-4 py-3">{tr('Format')}</th>
                     <th className="px-4 py-3">{tr('Millimeters')}</th>
                     <th className="px-4 py-3">{tr('Inches')}</th>
-                    <th className="px-4 py-3">300 DPI</th>
+                    <th className="px-4 py-3"><T text={"300 DPI"} /></th>
                     <th className="px-4 py-3">{tr('Common Use')}</th>
                   </tr>
                 </thead>

@@ -1,3 +1,4 @@
+import { T } from './components/SiteTranslation';
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlignCenter,
@@ -43,6 +44,9 @@ import {
 } from 'lucide-react';
 import { ToolArticle } from './components/ToolArticle';
 import { ToolDirectory } from './components/ToolDirectory';
+import { AllToolsMenu } from './components/AllToolsMenu';
+import { TranslationProvider, useLanguageCatalog } from './components/SiteTranslation';
+import { translateStatus } from './data/statusTranslations';
 import TOOL_CONTENT from './data/toolContent.json';
 import TOOL_FORMATS from './data/toolFormats.json';
 import GUIDES from './data/guides.json';
@@ -121,6 +125,7 @@ export default function App() {
     }
   });
   const t = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
+  useLanguageCatalog(lang);
   const tr = (phrase: string) => translate(lang, phrase);
 
   useEffect(() => {
@@ -165,7 +170,7 @@ export default function App() {
 
   useEffect(() => {
     const title = isDirectory ? 'All PDF Tools | MyPDFBuilder' : isHome ? 'Free Online PDF Tools | MyPDFBuilder' : `${activeToolName} | MyPDFBuilder`;
-    const description = isHome ? 'Create, combine and convert documents with free browser PDF tools. Explore formats, settings and practical PDF guides.' : lang === 'en' ? TOOL_CONTENT[activePlatformTool].intro : localizedHeroDescription;
+    const description = isHome ? 'Create, combine and convert documents with free browser PDF tools. Explore formats, settings and practical PDF guides.' : tr(TOOL_CONTENT[activePlatformTool].intro);
     document.title = title;
     const descMeta = document.querySelector('meta[name="description"]');
     if (descMeta) descMeta.setAttribute('content', description);
@@ -195,6 +200,8 @@ export default function App() {
   const [allToolsDropdownOpen, setAllToolsDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const desktopNavRef = useRef<HTMLElement>(null);
+  const allToolsMenuRef = useRef<HTMLElement>(null);
+  const allToolsTriggerRef = useRef('all-tools-trigger');
   const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const closeMenus = () => {
@@ -204,14 +211,14 @@ export default function App() {
     };
     const onPointer = (event: PointerEvent) => {
       if (!headerRef.current?.contains(event.target as Node)) setMobileMenuOpen(false);
-      if (!desktopNavRef.current?.contains(event.target as Node)) {
+      if (!desktopNavRef.current?.contains(event.target as Node) && !allToolsMenuRef.current?.contains(event.target as Node) && !(event.target as Element).closest('#mobile-tools-trigger')) {
         setConvertDropdownOpen(false);
         setAllToolsDropdownOpen(false);
       }
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
-      const trigger = convertDropdownOpen ? 'convert-menu-trigger' : allToolsDropdownOpen ? 'all-tools-trigger' : mobileMenuOpen ? 'mobile-menu-trigger' : null;
+      const trigger = convertDropdownOpen ? 'convert-menu-trigger' : allToolsDropdownOpen ? allToolsTriggerRef.current : mobileMenuOpen ? 'mobile-menu-trigger' : null;
       if (trigger) {
         closeMenus();
         document.getElementById(trigger)?.focus();
@@ -573,7 +580,7 @@ export default function App() {
   };
 
   return (
-    <div id="home" className="min-h-screen bg-white text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+    <TranslationProvider language={lang}><div id="home" className="min-h-screen bg-white text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
       {/* iLovePDF-inspired Sticky Header with Mega Dropdowns */}
       <header ref={headerRef} className="mpb-header sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6 lg:px-8">
@@ -605,17 +612,16 @@ export default function App() {
                   <rect x="25" y="44" width="14" height="2.2" rx="1.1" fill="#4F46E5"/><rect x="25" y="48.5" width="10" height="2.2" rx="1.1" fill="#38BDF8"/>
                 </g>
               </svg>
-              <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-                MyPDF<span className="text-indigo-600 dark:text-indigo-400">Builder</span>
+              <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white"><T text={"MyPDF"} /><span className="text-indigo-600 dark:text-indigo-400"><T text={"Builder"} /></span>
               </span>
             </a>
 
-            <nav ref={desktopNavRef} aria-label="Primary Navigation" className="hidden items-center gap-5 xl:flex lg:gap-6">
-              <a href="/tools/" className="whitespace-nowrap text-sm font-bold text-slate-800 hover:text-indigo-600 dark:text-slate-100">All Tools</a>
-              <a href="/tools/?category=organize" className="whitespace-nowrap text-sm font-semibold hover:text-indigo-600">Organize PDF</a>
-              <a href="/tools/?category=optimize" className="whitespace-nowrap text-sm font-semibold hover:text-indigo-600">Optimize PDF</a>
-              <a href="/tools/?category=edit" className="whitespace-nowrap text-sm font-semibold hover:text-indigo-600">Edit PDF</a>
-              <a href="/guides/" className="whitespace-nowrap text-sm font-semibold hover:text-indigo-600">Guides</a>
+            <nav ref={desktopNavRef} aria-label={tr("Primary Navigation")} className="hidden items-center gap-5 xl:flex lg:gap-6">
+              <a href="/tools/" className="whitespace-nowrap text-sm font-bold text-slate-800 hover:text-indigo-600 dark:text-slate-100"><T text={"All Tools"} /></a>
+              <a href="/tools/?category=organize" className="whitespace-nowrap text-sm font-semibold hover:text-indigo-600"><T text={"Organize PDF"} /></a>
+              <a href="/tools/?category=optimize" className="whitespace-nowrap text-sm font-semibold hover:text-indigo-600"><T text={"Optimize PDF"} /></a>
+              <a href="/tools/?category=edit" className="whitespace-nowrap text-sm font-semibold hover:text-indigo-600"><T text={"Edit PDF"} /></a>
+              <a href="/guides/" className="whitespace-nowrap text-sm font-semibold hover:text-indigo-600"><T text={"Guides"} /></a>
 
             {/* CONVERT PDF Two-Column Mega Dropdown */}
             <div className="relative">
@@ -661,39 +667,20 @@ export default function App() {
               )}
             </div>
 
-            {/* ALL PDF TOOLS Dropdown */}
-            <div className="relative">
-              <button
-                type="button"
-                id="all-tools-trigger"
-                aria-expanded={allToolsDropdownOpen}
-                onClick={() => {
-                  setAllToolsDropdownOpen((o) => !o);
-                  setConvertDropdownOpen(false);
-                }}
-                className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-slate-700 hover:text-indigo-600 dark:text-slate-200"
-              >
-                {tr('All PDF Tools')} <ChevronDown className={`h-3.5 w-3.5 transition-transform ${allToolsDropdownOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {allToolsDropdownOpen && (
-                <div className="custom-scrollbar absolute right-0 top-full z-50 mt-3 max-h-[75vh] w-72 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-                  {PLATFORM_TABS.map(({ id, label, icon: Icon }) => (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => selectPlatformTool(id)}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
-                    >
-                      <Icon className="h-4 w-4 text-indigo-600" /> {tr(label)}
-                    </button>
-                  ))}
-                  <div className="my-1.5 border-t border-slate-100 dark:border-slate-800" />
-                  <a href="/#how-it-works" onClick={() => setAllToolsDropdownOpen(false)} className="block rounded-xl px-3 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100">{tr('How MyPDFBuilder works')}</a>
-                  <a href="/#faq" onClick={() => setAllToolsDropdownOpen(false)} className="block rounded-xl px-3 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100">{t.faq}</a>
-                  <a href="/#contact" onClick={() => setAllToolsDropdownOpen(false)} className="block rounded-xl px-3 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100">{t.contact}</a>
-                </div>
-              )}
-            </div>
+            <button
+              type="button"
+              id="all-tools-trigger"
+              aria-expanded={allToolsDropdownOpen}
+              aria-controls="all-tools-menu"
+              onClick={() => {
+                allToolsTriggerRef.current = 'all-tools-trigger';
+                setAllToolsDropdownOpen(open => !open);
+                setConvertDropdownOpen(false);
+              }}
+              className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-slate-700 hover:text-indigo-600 dark:text-slate-200"
+            >
+              {tr('All PDF Tools')} <ChevronDown className={`h-3.5 w-3.5 transition-transform ${allToolsDropdownOpen ? 'rotate-180' : ''}`} />
+            </button>
           </nav>
 
                     </div>
@@ -709,17 +696,17 @@ export default function App() {
               <option value="es">ES</option>
               <option value="fr">FR</option>
               <option value="de">DE</option>
-              <option value="hi">हिन्दी</option>
+              <option value="hi">HI</option>
               <option value="pt">PT</option>
-              <option value="zh">中文</option>
-              <option value="ar">العربية</option>
-              <option value="ja">日本語</option>
-              <option value="ko">한국어</option>
-              <option value="ru">Русский</option>
-              <option value="it">Italiano</option>
-              <option value="tr">Türkçe</option>
-              <option value="id">Indonesia</option>
-              <option value="bn">বাংলা</option>
+              <option value="zh">ZH</option>
+              <option value="ar">AR</option>
+              <option value="ja">JA</option>
+              <option value="ko">KO</option>
+              <option value="ru">RU</option>
+              <option value="it">IT</option>
+              <option value="tr">TR</option>
+              <option value="id">ID</option>
+              <option value="bn">BN</option>
             </select>
             <button
               type="button"
@@ -733,32 +720,36 @@ export default function App() {
             <a
               href="/tools/"
               className="hidden rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 xl:inline-flex"
-            >
-              Explore tools
-            </a>
+            ><T text={"Explore tools"} /></a>
 
             <button
               type="button"
               id="mobile-menu-trigger"
               aria-expanded={mobileMenuOpen}
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle navigation menu"
+              onClick={() => { setMobileMenuOpen(open => !open); setAllToolsDropdownOpen(false); }}
+              aria-label={tr("Toggle navigation menu")}
               className="rounded-xl border border-slate-200 p-2 text-slate-600 xl:hidden dark:border-slate-800 dark:text-slate-300"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
-            <a href="/tools/" aria-label="Browse all PDF tools" className="mpb-mobile-grid rounded-xl p-2 text-slate-700 dark:text-slate-200"><Grid3X3 className="h-6 w-6"/></a>
+            <button type="button" id="mobile-tools-trigger" aria-label={tr('All PDF Tools')} aria-expanded={allToolsDropdownOpen} aria-controls="all-tools-menu" onClick={() => {
+              allToolsTriggerRef.current = 'mobile-tools-trigger';
+              setMobileMenuOpen(false);
+              setConvertDropdownOpen(false);
+              setAllToolsDropdownOpen(open => !open);
+            }} className="mpb-mobile-grid rounded-xl p-2 text-slate-700 dark:text-slate-200"><Grid3X3 className="h-6 w-6"/></button>
           </div>
         </div>
 
+        {allToolsDropdownOpen && <AllToolsMenu tabs={PLATFORM_TABS} tr={tr} onSelect={selectPlatformTool} menuRef={allToolsMenuRef} />}
         {mobileMenuOpen && (
           <div className="custom-scrollbar max-h-[70vh] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 xl:hidden dark:border-slate-800 dark:bg-slate-950">
             <div className="mpb-mobile-preferences mb-4 items-center gap-3">
-              <label className="text-sm font-semibold">Language <select aria-label={tr('Select language')} value={lang} onChange={(e) => setLang(e.target.value)} className="ml-1 rounded-lg border border-slate-300 bg-white px-2 py-1 dark:bg-slate-900">{Object.entries({ en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', hi: 'हिन्दी', pt: 'Português', zh: '中文', ar: 'العربية', ja: '日本語', ko: '한국어', ru: 'Русский', it: 'Italiano', tr: 'Türkçe', id: 'Indonesia', bn: 'বাংলা' }).map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></label>
-              <button type="button" aria-label={darkMode ? tr('Switch to light mode') : tr('Switch to dark mode')} onClick={() => setDarkMode((value) => !value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold dark:border-slate-700">{darkMode ? 'Light mode' : 'Dark mode'}</button>
+              <label className="text-sm font-semibold"><T text={"Language"} />{" "}<select aria-label={tr('Select language')} value={lang} onChange={(e) => setLang(e.target.value)} className="ml-1 rounded-lg border border-slate-300 bg-white px-2 py-1 dark:bg-slate-900">{Object.entries({ en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', hi: 'हिन्दी', pt: 'Português', zh: '中文', ar: 'العربية', ja: '日本語', ko: '한국어', ru: 'Русский', it: 'Italiano', tr: 'Türkçe', id: 'Indonesia', bn: 'বাংলা' }).map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></label>
+              <button type="button" aria-label={darkMode ? tr('Switch to light mode') : tr('Switch to dark mode')} onClick={() => setDarkMode((value) => !value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold dark:border-slate-700">{darkMode ? <T text={"Light mode"} /> : <T text={"Dark mode"} />}</button>
             </div>
             <div className="mb-3 flex flex-wrap gap-3 text-sm font-semibold text-indigo-600 dark:text-indigo-400">
-              <a href="/tools/">All Tools</a><a href="/tools/?category=organize">Organize</a><a href="/tools/?category=convert">Convert</a><a href="/guides/">Guides</a>
+              <a href="/tools/"><T text={"All Tools"} /></a><a href="/tools/?category=organize"><T text={"Organize"} /></a><a href="/tools/?category=convert"><T text={"Convert"} /></a><a href="/guides/"><T text={"Guides"} /></a>
             </div>
             <div className="grid grid-cols-2 gap-2">
               {PLATFORM_TABS.map(({ id, label }) => (
@@ -780,11 +771,11 @@ export default function App() {
         {isHome && <ToolDirectory tabs={PLATFORM_TABS} directory={isDirectory} tr={tr} />}
         {!isHome && <section className="mx-auto max-w-7xl px-4 pb-6 pt-8 sm:px-6 lg:px-8">
             <>
-              <nav aria-label="Breadcrumb" className="mb-2 text-xs text-slate-500 dark:text-slate-400">
-                <a href="/" className="hover:text-indigo-600">MyPDFBuilder</a> &rsaquo; {activeToolName}
+              <nav aria-label={tr("Breadcrumb")} className="mb-2 text-xs text-slate-500 dark:text-slate-400">
+                <a href="/" className="hover:text-indigo-600"><T text={"MyPDFBuilder"} /></a>{" "}{"›"}{" "}{activeToolName}
               </nav>
-              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{lang === 'en' ? activeSeo.h1 : activeToolName}</h1>
-              <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">{editorRoute === 'crop-pdf' ? 'Adjust the visible page boundary using a preview or percentage controls.' : editorRoute === 'watermark-pdf' ? 'Place a text or image watermark on selected PDF pages.' : lang === 'en' ? TOOL_CONTENT[activePlatformTool].intro : localizedHeroDescription}</p>
+              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{tr(activeSeo.h1)}</h1>
+              <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">{editorRoute === 'crop-pdf' ? <T text={"Adjust the visible page boundary using a preview or percentage controls."} /> : editorRoute === 'watermark-pdf' ? <T text={"Place a text or image watermark on selected PDF pages."} /> : tr(TOOL_CONTENT[activePlatformTool].intro)}</p>
             </>
         </section>}
 
@@ -822,7 +813,7 @@ export default function App() {
                     <span>{t.choose}</span>
                   </button>
                   <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{tr('Or drag and drop files here')}</p>
-                  <p className="mt-3 text-xs font-semibold text-slate-600 dark:text-slate-300">{TOOL_FORMATS[activePlatformTool]}</p>
+                  <p className="mt-3 text-xs font-semibold text-slate-600 dark:text-slate-300">{tr(TOOL_FORMATS[activePlatformTool])}</p>
                 </div>
               </div>
             </div>
@@ -838,7 +829,7 @@ export default function App() {
                     : 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-200'
                 }`}
               >
-                <span>{tr(statusBanner.message)}</span>
+                <span>{translateStatus(lang, statusBanner.message)}</span>
                 <button type="button" onClick={() => setStatusBanner(null)} aria-label={tr('Dismiss notification')} className="ml-4 rounded p-1 hover:bg-black/5">
                   <X className="h-4 w-4" />
                 </button>
@@ -970,14 +961,14 @@ export default function App() {
                           <div>
                             <label htmlFor="font-family" className="mb-1 block text-xs font-semibold">{tr('Font Family')}</label>
                             <select id="font-family" value={settings.fontFamily} onChange={(e) => updateSetting('fontFamily', e.target.value as FontFamilyOption)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950">
-                              <option value="Helvetica">Helvetica</option>
-                              <option value="Arial">Arial</option>
-                              <option value="Times New Roman">Times New Roman</option>
-                              <option value="Courier">Courier</option>
+                              <option value="Helvetica">{tr("Helvetica")}</option>
+                              <option value="Arial">{tr("Arial")}</option>
+                              <option value="Times New Roman">{tr("Times New Roman")}</option>
+                              <option value="Courier">{tr("Courier")}</option>
                             </select>
                           </div>
                           <div>
-                            <label htmlFor="font-size" className="mb-1 block text-xs font-semibold">{tr('Font Size')} ({settings.fontSize} pt)</label>
+                            <label htmlFor="font-size" className="mb-1 block text-xs font-semibold">{tr('Font Size')} ({settings.fontSize}{" "}<T text={"pt)"} /></label>
                             <input id="font-size" type="range" min={8} max={24} step={1} value={settings.fontSize} onChange={(e) => updateSetting('fontSize', Number(e.target.value))} className="mt-2 w-full accent-indigo-600" />
                           </div>
                         </div>
@@ -1003,10 +994,10 @@ export default function App() {
                           <div>
                             <label htmlFor="page-size" className="mb-1 block text-xs font-semibold">{tr('Page Size')}</label>
                             <select id="page-size" value={settings.pageSize} onChange={(e) => updateSetting('pageSize', e.target.value as PageSizeOption)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950">
-                              <option value="A4">A4 (210×297 mm)</option>
-                              <option value="A3">A3 (297×420 mm)</option>
-                              <option value="Letter">Letter (8.5×11 in)</option>
-                              <option value="Legal">Legal (8.5×14 in)</option>
+                              <option value="A4">{tr("A4 (210×297 mm)")}</option>
+                              <option value="A3">{tr("A3 (297×420 mm)")}</option>
+                              <option value="Letter">{tr("Letter (8.5×11 in)")}</option>
+                              <option value="Legal">{tr("Legal (8.5×14 in)")}</option>
                             </select>
                           </div>
                           <div>
@@ -1022,9 +1013,9 @@ export default function App() {
                           <div>
                             <label htmlFor="margins" className="mb-1 block text-xs font-semibold">{tr('Page Margins')}</label>
                             <select id="margins" value={settings.margins} onChange={(e) => updateSetting('margins', e.target.value as MarginOption)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950">
-                              <option value="normal">{tr('Normal')} (20 mm)</option>
-                              <option value="narrow">{tr('Narrow')} (12 mm)</option>
-                              <option value="wide">{tr('Wide')} (30 mm)</option>
+                              <option value="normal">{tr('Normal')}{" "}{tr("(20 mm)")}</option>
+                              <option value="narrow">{tr('Narrow')}{" "}{tr("(12 mm)")}</option>
+                              <option value="wide">{tr('Wide')}{" "}{tr("(30 mm)")}</option>
                             </select>
                           </div>
                           <div>
@@ -1080,7 +1071,7 @@ export default function App() {
                             <label htmlFor="page-numbering" className="mb-1 block text-xs font-semibold">{tr('Page Numbering')}</label>
                             <select id="page-numbering" value={settings.pageNumbering} onChange={(e) => updateSetting('pageNumbering', e.target.value as PageNumberOption)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950">
                               <option value="page-of">{tr('Page 1 of N')}</option>
-                              <option value="slash">1 / N</option>
+                              <option value="slash">{tr("1 / N")}</option>
                               <option value="none">{tr('None')}</option>
                             </select>
                           </div>
@@ -1128,7 +1119,7 @@ export default function App() {
         {!isHome && <ToolArticle tool={activePlatformTool} />}
 
         {isHome && !isDirectory && <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
-          <h2 className="mb-4 text-2xl font-bold">More document utilities</h2>
+          <h2 className="mb-4 text-2xl font-bold"><T text={"More document utilities"} /></h2>
           <div className="flex flex-wrap gap-2">
             {([['word-counter','Word Counter'],['char-counter','Character Counter'],['page-calculator','PDF Page Size Calculator'],['text-formatter','Text Formatter']] as const).map(([id, label]) =>
               <button key={id} type="button" onClick={() => setActiveToolModal(id)} className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold hover:border-indigo-500 dark:border-slate-700">{tr(label)}</button>)}
@@ -1183,8 +1174,8 @@ export default function App() {
 
         {isHome && !isDirectory && <section className="bg-indigo-50/70 py-12 dark:bg-slate-900/50">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="mb-5 flex items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Learning center</p><h2 className="mt-1 text-2xl font-extrabold">Practical PDF guides</h2></div><a href="/guides/" className="font-semibold text-indigo-600 dark:text-indigo-400">All guides →</a></div>
-            <div className="grid gap-4 md:grid-cols-3">{GUIDES.slice(0, 3).map((guide) => <a key={guide.slug} href={`/guides/${guide.slug}/`} className="rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-900"><BookOpen className="mb-3 h-5 w-5 text-indigo-600"/><h3 className="font-bold">{guide.title}</h3><p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{guide.description}</p></a>)}</div>
+            <div className="mb-5 flex items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400"><T text={"Learning center"} /></p><h2 className="mt-1 text-2xl font-extrabold"><T text={"Practical PDF guides"} /></h2></div><a href="/guides/" className="font-semibold text-indigo-600 dark:text-indigo-400"><T text={"All guides →"} /></a></div>
+            <div className="grid gap-4 md:grid-cols-3">{GUIDES.slice(0, 3).map((guide) => <a key={guide.slug} href={`/guides/${guide.slug}/`} className="rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-900"><BookOpen className="mb-3 h-5 w-5 text-indigo-600"/><h3 className="font-bold">{tr(guide.title)}</h3><p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{tr(guide.description)}</p></a>)}</div>
           </div>
         </section>}
         {/* FAQ */}
@@ -1215,7 +1206,7 @@ export default function App() {
                 <h2 className="text-2xl font-bold">{t.contact}</h2>
               </div>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                {tr('Questions or feedback? This form opens your email application; messages are not sent to a website server. You can also email')} <a href="mailto:support@mypdfbuilder.com" className="font-semibold text-indigo-600 underline">support@mypdfbuilder.com</a>.
+                {tr('Questions or feedback? This form opens your email application; messages are not sent to a website server. You can also email')} <a href="mailto:support@mypdfbuilder.com" className="font-semibold text-indigo-600 underline"><T text={"support@mypdfbuilder.com"} /></a>.
               </p>
               {contactStatus && (
                 <div role={contactStatus.type === 'error' ? 'alert' : 'status'} aria-live={contactStatus.type === 'error' ? 'assertive' : 'polite'} className={`mt-4 rounded-xl border px-4 py-3 text-sm ${contactStatus.type === 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-rose-200 bg-rose-50 text-rose-800'}`}>
@@ -1225,7 +1216,7 @@ export default function App() {
               <form onSubmit={handleContactSubmit} className="mt-5 space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label htmlFor="contact-name" className="text-sm font-medium">{tr('Name')}<input id="contact-name" type="text" autoComplete="name" required maxLength={100} placeholder={tr('Your name')} value={contactForm.name} onChange={(e) => setContactForm((p) => ({ ...p, name: e.target.value }))} className="mt-1 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950" /></label>
-                  <label htmlFor="contact-email" className="text-sm font-medium">{tr('Email')}<input id="contact-email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" value={contactForm.email} onChange={(e) => setContactForm((p) => ({ ...p, email: e.target.value }))} className="mt-1 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950" /></label>
+                  <label htmlFor="contact-email" className="text-sm font-medium">{tr('Email')}<input id="contact-email" type="email" autoComplete="email" required maxLength={254} placeholder={tr("you@example.com")} value={contactForm.email} onChange={(e) => setContactForm((p) => ({ ...p, email: e.target.value }))} className="mt-1 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950" /></label>
                 </div>
                 <label htmlFor="contact-subject" className="block text-sm font-medium">{tr('Subject')}<input id="contact-subject" type="text" maxLength={150} placeholder={tr('Subject (optional)')} value={contactForm.subject} onChange={(e) => setContactForm((p) => ({ ...p, subject: e.target.value }))} className="mt-1 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950" /></label>
                 <label htmlFor="contact-message" className="block text-sm font-medium">{tr('Message')}<textarea id="contact-message" rows={4} required maxLength={10000} placeholder={tr('Write your message...')} value={contactForm.message} onChange={(e) => setContactForm((p) => ({ ...p, message: e.target.value }))} className="mt-1 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950" /></label>
@@ -1269,19 +1260,19 @@ export default function App() {
                   <rect x="25" y="44" width="14" height="2.2" rx="1.1" fill="#4F46E5"/><rect x="25" y="48.5" width="10" height="2.2" rx="1.1" fill="#38BDF8"/>
                 </g>
               </svg>
-                <span className="text-base font-extrabold">MyPDF<span className="text-indigo-600">Builder</span></span>
+                <span className="text-base font-extrabold"><T text={"MyPDF"} /><span className="text-indigo-600"><T text={"Builder"} /></span></span>
               </div>
-              <p className="mt-3 max-w-xs text-xs leading-relaxed text-slate-500">mypdfbuilder.com — {tr('Free, privacy-first browser PDF suite to convert, merge, split, compress, and extract PDFs.')}</p>
+              <p className="mt-3 max-w-xs text-xs leading-relaxed text-slate-500"><T text={"mypdfbuilder.com —"} />{" "}{tr('Free, privacy-first browser PDF suite to convert, merge, split, compress, and extract PDFs.')}</p>
             </div>
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider">{tr('Navigation')}</h3>
               <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
                 <li><a href="/" className="hover:text-indigo-600">{tr('Home')}</a></li>
-                <li><a href="/tools/" className="hover:text-indigo-600">All PDF tools</a></li>
-                <li><a href="/tools/?category=organize" className="hover:text-indigo-600">Organize PDF</a></li>
-                <li><a href="/tools/?category=optimize" className="hover:text-indigo-600">Optimize PDF</a></li>
-                <li><a href="/tools/?category=convert" className="hover:text-indigo-600">Convert PDF</a></li>
-                <li><a href="/tools/?category=edit" className="hover:text-indigo-600">Edit PDF</a></li>
+                <li><a href="/tools/" className="hover:text-indigo-600"><T text={"All PDF tools"} /></a></li>
+                <li><a href="/tools/?category=organize" className="hover:text-indigo-600"><T text={"Organize PDF"} /></a></li>
+                <li><a href="/tools/?category=optimize" className="hover:text-indigo-600"><T text={"Optimize PDF"} /></a></li>
+                <li><a href="/tools/?category=convert" className="hover:text-indigo-600"><T text={"Convert PDF"} /></a></li>
+                <li><a href="/tools/?category=edit" className="hover:text-indigo-600"><T text={"Edit PDF"} /></a></li>
                 <li><a href="/about/" className="hover:text-indigo-600">{tr('About')}</a></li>
                 <li><a href="/contact/" className="hover:text-indigo-600">{tr('Contact')}</a></li>
                 <li><a href="/guides/" className="hover:text-indigo-600">{tr('PDF guides')}</a></li>
@@ -1300,7 +1291,7 @@ export default function App() {
             </div>
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-6 text-xs text-slate-500 dark:border-slate-800">
-            <p>&copy; {new Date().getFullYear()} MyPDFBuilder (mypdfbuilder.com). {tr('All rights reserved.')}</p>
+            <p><T text={"&copy;"} />{" "}{new Date().getFullYear()}{" "}<T text={"MyPDFBuilder (mypdfbuilder.com)."} />{" "}{tr('All rights reserved.')}</p>
             <p className="flex items-center gap-1.5"><Globe className="h-3.5 w-3.5" /> {tr('100% Client-Side Browser Processing')}</p>
           </div>
         </div>
@@ -1319,6 +1310,6 @@ export default function App() {
         }}
       />
       <CookieConsent language={lang} onOpenCookiePolicy={() => setLegalDoc('cookies')} />
-    </div>
+    </div></TranslationProvider>
   );
 }

@@ -50,6 +50,9 @@ function meta(html, title, description, url) {
 function writePage(route, html) {
   const dir=path.join(dist,route);
   fs.mkdirSync(dir,{recursive:true});
+  if (!html.includes('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=')) {
+    html=html.replace('</head>', '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9543978037261848" crossorigin="anonymous"></script>\n</head>');
+  }
   fs.writeFileSync(path.join(dir,'index.html'),html);
 }
 const origin='https://mypdfbuilder.com';

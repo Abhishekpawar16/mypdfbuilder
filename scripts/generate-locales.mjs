@@ -27,7 +27,7 @@ function data(value, key = '') {
   else if (Array.isArray(value)) value.forEach(v => data(v, key));
   else if (value && typeof value === 'object') Object.entries(value).forEach(([k,v]) => data(v,k));
 }
-for (const file of ['toolContent','toolFormats','toolExamples','guides','infoPages']) data(JSON.parse(fs.readFileSync('src/data/' + file + '.json','utf8')));
+for (const file of ['toolContent','toolFormats','toolExamples','guides','infoPages','siteFaq','toolQuestions']) data(JSON.parse(fs.readFileSync('src/data/' + file + '.json','utf8')));
 ['Using {name}','Organize PDF','Optimize PDF','Convert to PDF','Convert from PDF','Edit PDF','PDF utilities','Crop PDF','Watermark PDF','All Tools','Convert PDF','Search PDF tools','What would you like to do today?','Clear search','Tool categories','View all tools','Explore PDF tools','Find a tool by task or browse by category.','Tool directory','tools','left','top','right','bottom','slides','sheet(s)','pages'].forEach(add);
 function decode(s) {
   return s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp|#39);/gi, (_, n) => {

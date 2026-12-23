@@ -1,0 +1,34 @@
+{
+  "text-to-pdf": [
+    {"question":"Can I convert a TXT file to PDF?","answer":"Choose a plain text file or paste its contents into the editor. Set the paper size and margins, review the preview, then generate the PDF."},
+    {"question":"How do I keep a long letter on fewer pages?","answer":"Try a smaller font or narrower margins and check the preview after each change. Line wrapping and page breaks depend on the text and selected paper size."}
+  ],
+  "merge-pdf": [
+    {"question":"Can I change the order of PDFs before merging?","answer":"Yes. Add at least two PDFs, then use the file controls to move each document into position. Pages inside each file keep their original order."},
+    {"question":"Can I merge only some pages from a PDF?","answer":"Use Split PDF to extract the pages you need first. Then add the extracted file and your other PDFs to Merge PDF."}
+  ],
+  "compress-pdf": [
+    {"question":"Can I compress a PDF to exactly 1 MB?","answer":"This tool optimizes PDF structure and can remove metadata. It does not offer a target-size setting. Download the result and check its size against your limit."},
+    {"question":"Why is my scanned PDF still large?","answer":"Scans often store each page as an image. This tool does not downsample images, so structural optimization may have little effect on the file size."}
+  ],
+  "jpg-to-pdf": [
+    {"question":"Can I put PNG and JPG images in the same PDF?","answer":"Yes. Select multiple supported images and arrange them in the desired order. Each image becomes a page in the downloaded PDF."},
+    {"question":"How do I make an A4 PDF from photos?","answer":"Choose A4, select portrait or landscape and set the margin. Images fit inside the page without cropping. Original image size can produce different page dimensions."}
+  ],
+  "pdf-to-word": [
+    {"question":"Will the Word file preserve the PDF layout?","answer":"The converter extracts text into a DOCX file. Complex columns, images and formatting may change or be omitted. Check the result in Word before sharing."},
+    {"question":"Can I convert a scanned PDF to editable Word text?","answer":"The converter reads selectable text. A scanned page may contain only an image of the words, so it may need optical character recognition before conversion."}
+  ],
+  "split-pdf": [
+    {"question":"How do I extract pages 2 through 4 and page 7?","answer":"Enter 2-4, 7 in the page range field and download the extracted PDF. Count the cover as page 1 even if the printed page numbers start later."},
+    {"question":"Does Split PDF create a separate file for every page?","answer":"The tool downloads one PDF containing the selected pages. To create separate files, repeat the extraction with a different page or range."}
+  ],
+  "word-to-pdf": [
+    {"question":"Which Word file format can I convert?","answer":"Choose a DOCX file. The converter extracts its text for the PDF. Review the output if your document contains tables, images or detailed formatting."},
+    {"question":"Why does my PDF look different from my Word document?","answer":"Text extraction can omit styling and visual elements. For an exact print layout, compare the result with a PDF exported directly from your word processor."}
+  ],
+  "edit-pdf": [
+    {"question":"Can I add text to a PDF page?","answer":"Select a page in the editor, enter your text and place it on the preview. You can update, move or remove the annotation before downloading."},
+    {"question":"Can I change text that is already in a PDF?","answer":"The editor adds text overlays and can rotate, crop or watermark pages. It does not directly rewrite the original text in the PDF."}
+  ]
+}

@@ -162,15 +162,15 @@ export default function App() {
   const isDirectory = /^\/tools\/?$/.test(currentPath);
   const isHome = currentPath === '/' || isDirectory;
   const editorRoute = currentPath.replace(/^\/+|\/+$/g, '');
-  const activeSeo = editorRoute === 'crop-pdf' ? { ...TOOLS_SEO['edit-pdf'], slug: 'crop-pdf', name: 'Crop PDF', h1: 'Crop PDF Pages' }
-    : editorRoute === 'watermark-pdf' ? { ...TOOLS_SEO['edit-pdf'], slug: 'watermark-pdf', name: 'Watermark PDF', h1: 'Add a Watermark to PDF' }
+  const activeSeo = editorRoute === 'crop-pdf' ? { ...TOOLS_SEO['edit-pdf'], slug: 'crop-pdf', name: 'Crop PDF', h1: 'Crop PDF Pages', seoTitle: 'Crop PDF Pages | MyPDFBuilder', seoDescription: 'Adjust the visible page boundary with a preview or percentage controls.' }
+    : editorRoute === 'watermark-pdf' ? { ...TOOLS_SEO['edit-pdf'], slug: 'watermark-pdf', name: 'Watermark PDF', h1: 'Add a Watermark to PDF', seoTitle: 'Watermark PDF Online | MyPDFBuilder', seoDescription: 'Add a text or image watermark with position, color and opacity options.' }
     : TOOLS_SEO[activePlatformTool];
   const activeToolName = tr(activeSeo.name);
   const localizedHeroDescription = tr('Choose a file or drag & drop it here.');
 
   useEffect(() => {
-    const title = isDirectory ? 'All PDF Tools | MyPDFBuilder' : isHome ? 'Free Online PDF Tools | MyPDFBuilder' : `${activeToolName} | MyPDFBuilder`;
-    const description = isHome ? 'Create, combine and convert documents with free browser PDF tools. Explore formats, settings and practical PDF guides.' : tr(TOOL_CONTENT[activePlatformTool].intro);
+    const title = isDirectory ? 'All PDF Tools | MyPDFBuilder' : isHome ? 'MyPDFBuilder – Free Online Client-Side PDF Tools & Text to PDF Converter' : activeSeo.seoTitle;
+    const description = isHome ? 'Create, combine and convert documents with free browser PDF tools. Explore formats, settings and practical PDF guides.' : activeSeo.seoDescription;
     document.title = title;
     const descMeta = document.querySelector('meta[name="description"]');
     if (descMeta) descMeta.setAttribute('content', description);
@@ -1181,6 +1181,7 @@ export default function App() {
         {/* FAQ */}
         {isHome && !isDirectory && <section id="faq" className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
           <h2 className="text-center text-2xl font-bold sm:text-3xl">{t.faq}</h2>
+          <p className="mt-3 text-center"><a href="/faq/" className="font-semibold text-indigo-600 dark:text-indigo-400">{tr('Frequently Asked Questions')}</a></p>
           <div className="mt-8 space-y-3">
             {HOME_FAQ.map((item, idx) => {
               const isOpen = openFaqIdx === idx;
@@ -1231,7 +1232,7 @@ export default function App() {
 
       <footer className="border-t border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <div className="flex items-center gap-2">
                 <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-8 w-8 shrink-0 drop-shadow-sm">
@@ -1274,9 +1275,17 @@ export default function App() {
                 <li><a href="/tools/?category=convert" className="hover:text-indigo-600"><T text={"Convert PDF"} /></a></li>
                 <li><a href="/tools/?category=edit" className="hover:text-indigo-600"><T text={"Edit PDF"} /></a></li>
                 <li><a href="/about/" className="hover:text-indigo-600">{tr('About')}</a></li>
+                <li><a href="/faq/" className="hover:text-indigo-600">{tr('Frequently Asked Questions')}</a></li>
                 <li><a href="/contact/" className="hover:text-indigo-600">{tr('Contact')}</a></li>
                 <li><a href="/guides/" className="hover:text-indigo-600">{tr('PDF guides')}</a></li>
                 <li><a href="/file-processing/" className="hover:text-indigo-600">{tr('File processing information')}</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider">{tr('Explore PDF tools')}</h3>
+              <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                {([['merge-pdf','Merge PDF'],['split-pdf','Split PDF'],['jpg-to-pdf','JPG to PDF'],['compress-pdf','Compress PDF'],['text-to-pdf','Text to PDF']] as const).map(([slug, label]) =>
+                  <li key={slug}><a href={`/${slug}/`} className="hover:text-indigo-600">{tr(label)}</a></li>)}
               </ul>
             </div>
             <div>

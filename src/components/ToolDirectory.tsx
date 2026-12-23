@@ -76,7 +76,7 @@ export function ToolDirectory({ tabs, directory = false, tr }: { tabs: Tab[]; di
       <div className="mpb-hero-inner mx-auto grid max-w-7xl items-center gap-6 px-5 py-10 md:grid-cols-[1.6fr_1fr] md:px-8 lg:py-14">
         <div>
           <p className="mpb-hero-kicker mb-3 text-xs font-bold uppercase tracking-[.2em] text-indigo-200"><T text={"MyPDFBuilder · PDF workspace"} /></p>
-          <h1 className="mpb-hero-title max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl"><T text={"Everything You Need to Work with PDFs"} /></h1>
+          <h1 className="mpb-hero-title max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">MyPDFBuilder – <T text={"Everything You Need to Work with PDFs"} /></h1>
           <p className="mpb-hero-description mt-3 max-w-xl text-base leading-relaxed text-indigo-100 sm:text-lg"><T text={"Convert, organize and edit documents with straightforward tools in one workspace."} /></p>
           <div className="mt-5">{search}</div>
           <div className="mpb-hero-shortcuts mt-5 flex flex-wrap items-center gap-2 text-sm text-indigo-100"><span><T text={"Popular"} /></span>{['Merge PDF','Compress PDF','JPG to PDF'].map((label) => <button key={label} type="button" onClick={() => { setQuery(label); setCategory('All Tools'); document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth' }); }} className="rounded-full border border-indigo-300/50 px-3 py-1.5 hover:bg-white/15">{tr(label)}</button>)}</div>

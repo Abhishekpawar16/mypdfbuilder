@@ -489,7 +489,7 @@ test('menus close with Escape and outside clicks, and invalid selections are rep
 test('published pages contain readable content and unique canonical metadata without JavaScript', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
-  expect(urls).toHaveLength(37);
+  expect(urls).toHaveLength(38);
   const titles = new Set();
   for (const url of urls) {
     const response = await request.get(url);

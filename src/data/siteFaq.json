@@ -1,0 +1,10 @@
+[
+  {"question":"Where are my documents processed?","answer":"The conversion tools read selected files in your browser and create downloads on your device. Optional text Auto-Save stores a draft in browser storage."},
+  {"question":"Can I combine several files?","answer":"Merge PDF combines two or more PDFs in the order shown. JPG to PDF also accepts multiple images and places each on a page."},
+  {"question":"Why does my converted document look different?","answer":"Office conversions that extract text can omit images, charts and styling. Review the downloaded file in your intended viewer before sharing."},
+  {"question":"Why is my compressed PDF still large?","answer":"The compression tool can rewrite PDF objects and remove metadata. Image-heavy scans may remain large because the tool does not downsample images."},
+  {"question":"Do I need an account?","answer":"The tools can be used without creating an account. Your browser manages the downloaded files."},
+  {"question":"How do I convert text to PDF?","answer":"Open Text to PDF, type or paste text or select a TXT file, adjust the page layout, then download the PDF."},
+  {"question":"Can I extract specific PDF pages?","answer":"Open Split PDF, select a PDF and enter the page ranges you want to extract. Download the resulting PDF and check its pages."},
+  {"question":"Can I edit text already in a PDF?","answer":"The PDF Editor lets you add text overlays, rotate pages and add watermarks. It does not directly rewrite existing text in the original PDF."}
+]

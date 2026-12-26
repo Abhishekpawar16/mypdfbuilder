@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mypdfbuilder.com/</loc></url>
   <url><loc>https://mypdfbuilder.com/tools/</loc></url>
-  <url><loc>https://mypdfbuilder.com/faq/</loc></url>
   <url><loc>https://mypdfbuilder.com/text-to-pdf/</loc></url>
   <url><loc>https://mypdfbuilder.com/jpg-to-pdf/</loc></url>
   <url><loc>https://mypdfbuilder.com/merge-pdf/</loc></url>
@@ -21,6 +20,28 @@
   <url><loc>https://mypdfbuilder.com/edit-pdf/</loc></url>
   <url><loc>https://mypdfbuilder.com/crop-pdf/</loc></url>
   <url><loc>https://mypdfbuilder.com/watermark-pdf/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/compress-video/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/video-to-webm/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/extract-audio/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/audio-to-wav/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/compress-audio/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/mp3-to-wav/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/m4a-to-wav/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/ogg-to-wav/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/flac-to-wav/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/aac-to-wav/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/mp4-to-webm/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/mov-to-webm/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/mkv-to-webm/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/audio-trimmer/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/video-trimmer/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/merge-wav-audio/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/audio-metadata/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/video-metadata/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/srt-to-vtt/</loc></url>
+  <url><loc>https://mypdfbuilder.com/audio-video-tools/vtt-to-srt/</loc></url>
+  <url><loc>https://mypdfbuilder.com/faq/</loc></url>
   <url><loc>https://mypdfbuilder.com/guides/</loc></url>
   <url><loc>https://mypdfbuilder.com/guides/images-in-one-pdf/</loc></url>
   <url><loc>https://mypdfbuilder.com/guides/merge-pdfs/</loc></url>

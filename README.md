@@ -64,6 +64,12 @@ Create, convert, organize, and edit PDFs directly in your browser. No installati
 
 Conversion fidelity depends on the source document. Text-based Office conversions may omit images, charts, or complex formatting. Archive metadata editing does not certify PDF/A compliance.
 
+## Audio & Video tools
+
+The `/audio-video-tools/` section (also available at `/media/`) has 20 routes backed by shared browser processing: audio-to-WAV presets, WAV compression, audio and video trimming, ordered WAV merging, basic audio/video file details, SRT/WebVTT conversion, video-to-WebM conversion/compression, and audio extraction. Video conversion and compression use the browser's media decoder, canvas capture, and `MediaRecorder` to create WebM files.
+
+Input codecs depend on browser support; the tool pages show supported inputs and limits. Processing and previews stay in the browser, and the application does not upload media. MP3 encoding, speech transcription, subtitle extraction, and subtitle generation are not available because this release has no MP3 encoder, media-container parser, or speech recognition engine configured. SRT and WebVTT text files can be converted between those two formats.
+
 ## 🌍 Supported Languages
 
 English, Spanish, French, German, Hindi, Portuguese, Chinese, Arabic, Japanese, Korean, Russian, Italian, Turkish, Indonesian, and Bengali.
@@ -141,6 +147,7 @@ The test suite covers
 - Tool navigation and browser history
 - File selection and PDF downloads
 - PDF page dimensions and conversion settings
+- Audio & Video routes, categories, filtering, WAV processing, trimming, merging, subtitle conversion, and WebM processing
 - Language selection and persistence
 - Desktop and mobile layouts
 - Cookie preferences and policy links

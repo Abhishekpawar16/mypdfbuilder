@@ -6,7 +6,7 @@
     "sections": [
       [
         "What the platform does",
-        "MyPDFBuilder provides browser tools for creating PDFs, combining documents, extracting pages and converting between common formats. Each tool page describes its inputs and the limitations of its output."
+        "MyPDFBuilder provides browser tools for creating PDFs, combining documents, extracting pages and converting between common formats. The Audio & Video section also offers browser-supported WebM and WAV processing. Each tool page describes its inputs and the limitations of its output."
       ],
       [
         "How to use it",
@@ -41,6 +41,10 @@
       [
         "Document processing",
         "The conversion tools process selected document contents in your browser. The application does not send those contents to a MyPDFBuilder server. Downloaded copies remain on your device."
+      ],
+      [
+        "Audio and video processing",
+        "Audio and video tools use browser-provided media decoding and recording on your device. Selected media is not uploaded to a MyPDFBuilder conversion server. Codec support varies by browser, and each tool displays its input size and duration limits."
       ],
       [
         "Browser storage",
@@ -105,7 +109,7 @@
     "sections": [
       [
         "Browser processing",
-        "The conversion tools read selected files in your browser and create downloadable results on your device. The application does not send document contents to a conversion server."
+        "PDF and document tools read selected files in your browser and create downloadable results on your device. Audio and video tools also process selected media locally using browser-provided media support. The application does not send file contents to a conversion server."
       ],
       [
         "Local drafts",

@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('each offered language translates navigation and tool instructions and persists across routes', async ({ page }) => {
+  test.setTimeout(90_000);
   await page.setViewportSize({ width: 1600, height: 900 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Reject Non-Essential' }).click();

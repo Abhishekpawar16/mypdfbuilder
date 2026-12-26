@@ -116,6 +116,35 @@ test('audio conversion creates a valid PCM WAV output with the selected settings
   expect(bytes.length).toBeGreaterThan(44);
 });
 
+test('each dedicated audio-to-WAV converter creates a valid PCM WAV output', async ({ page }) => {
+  const source = await fs.readFile(wavPath);
+  const routes = [
+    ['audio-to-wav', 'Audio Converter to WAV', 'tone.wav'],
+    ['mp3-to-wav', 'MP3 to WAV', 'tone.mp3'],
+    ['m4a-to-wav', 'M4A to WAV', 'tone.m4a'],
+    ['ogg-to-wav', 'OGG to WAV', 'tone.ogg'],
+    ['flac-to-wav', 'FLAC to WAV', 'tone.flac'],
+    ['aac-to-wav', 'AAC to WAV', 'tone.aac'],
+  ];
+  for (const [slug, heading, filename] of routes) {
+    await page.goto(`/audio-video-tools/${slug}/`);
+    await expect(page.getByRole('heading', { name: heading, level: 1 })).toBeVisible();
+    await page.locator('[data-testid="av-file-input"]').setInputFiles({ name: filename, mimeType: 'audio/wav', buffer: source });
+    await page.getByRole('button', { name: 'Convert to WAV' }).click();
+    await expect(page.getByText('File ready')).toBeVisible();
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download file' }).click();
+    const download = await downloadPromise;
+    const outputPath = path.join(fixtures, `${slug}-${download.suggestedFilename()}`);
+    await download.saveAs(outputPath);
+    const bytes = await fs.readFile(outputPath);
+    expect(bytes.toString('ascii', 0, 4), slug).toBe('RIFF');
+    expect(bytes.toString('ascii', 8, 12), slug).toBe('WAVE');
+    expect(bytes.readUInt32LE(24), slug).toBe(22050);
+    expect(bytes.length, slug).toBeGreaterThan(44);
+  }
+});
+
 test('WAV compression produces a smaller WAV with selected channel and bit depth', async ({ page }) => {
   await page.goto('/audio-video-tools/compress-audio/');
   await page.locator('[data-testid="av-file-input"]').setInputFiles(wavPath);
@@ -215,9 +244,11 @@ test('video conversion records a real WebM output in the browser', async ({ page
     const canvas = document.createElement('canvas');
     canvas.width = 160; canvas.height = 120;
     const context = canvas.getContext('2d');
-    const stream = canvas.captureStream(0);
-    const mimeType = ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm'].find((value) => MediaRecorder.isTypeSupported(value));
     if (!context) return { reason: 'Canvas 2D unavailable' };
+    context.fillStyle = '#147d64';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    const stream = canvas.captureStream(24);
+    const mimeType = ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm'].find((value) => MediaRecorder.isTypeSupported(value));
     if (!mimeType) return { reason: 'No WebM mime type', mediaRecorder: typeof MediaRecorder, supported: ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm'].map((value) => [value, MediaRecorder.isTypeSupported(value)]) };
     const recorder = new MediaRecorder(stream, { mimeType });
     const chunks = [];
@@ -227,13 +258,13 @@ test('video conversion records a real WebM output in the browser', async ({ page
       recorder.onstop = resolve;
     });
     recorder.start(250);
-    const track = stream.getVideoTracks()[0];
     for (let frame = 0; frame < 36; frame += 1) {
       context.fillStyle = `hsl(${Math.floor(performance.now() / 10) % 360} 70% 50%)`;
       context.fillRect(0, 0, canvas.width, canvas.height);
-      track.requestFrame();
       await new Promise((resolve) => setTimeout(resolve, 40));
     }
+    recorder.requestData();
+    await new Promise((resolve) => setTimeout(resolve, 350));
     recorder.stop();
     await stopped;
     stream.getTracks().forEach((track) => track.stop());
@@ -256,6 +287,35 @@ test('video conversion records a real WebM output in the browser', async ({ page
   const output = await fs.readFile(outputPath);
   expect(output.subarray(0, 4)).toEqual(Buffer.from([0x1a, 0x45, 0xdf, 0xa3]));
   expect(output.length).toBeGreaterThan(100);
+
+  for (const [slug, filename, label] of [
+    ['compress-video', 'short-test.webm', 'Compress video'],
+    ['mp4-to-webm', 'short-test.mp4', 'Convert to WebM'],
+    ['mov-to-webm', 'short-test.mov', 'Convert to WebM'],
+    ['mkv-to-webm', 'short-test.mkv', 'Convert to WebM'],
+  ]) {
+    await page.goto(`/audio-video-tools/${slug}/`);
+    await page.locator('[data-testid="av-file-input"]').setInputFiles({ name: filename, mimeType: encoded.mimeType, buffer: Buffer.from(encoded.base64, 'base64') });
+    await expect.poll(() => page.locator('[data-testid="av-video-preview"]').evaluate((video) => video.readyState)).toBeGreaterThanOrEqual(2);
+    await page.getByRole('button', { name: label }).click();
+    await expect(page.getByText('File ready')).toBeVisible({ timeout: 20_000 });
+    const routeDownloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download file' }).click();
+    const routeDownload = await routeDownloadPromise;
+    const routePath = path.join(fixtures, `${slug}-${routeDownload.suggestedFilename()}`);
+    await routeDownload.saveAs(routePath);
+    const routeOutput = await fs.readFile(routePath);
+    expect(routeOutput.subarray(0, 4), slug).toEqual(Buffer.from([0x1a, 0x45, 0xdf, 0xa3]));
+    expect(routeOutput.length, slug).toBeGreaterThan(100);
+  }
+
+  await page.goto('/audio-video-tools/video-metadata/');
+  await page.locator('[data-testid="av-file-input"]').setInputFiles({ name: 'short-test.webm', mimeType: encoded.mimeType, buffer: Buffer.from(encoded.base64, 'base64') });
+  await expect.poll(() => page.locator('[data-testid="av-video-preview"]').evaluate((video) => video.readyState)).toBeGreaterThanOrEqual(2);
+  await expect(page.getByText('File size', { exact: true })).toBeVisible();
+  await expect(page.getByText('Media type', { exact: true })).toBeVisible();
+  await expect(page.getByText('Duration', { exact: true })).toBeVisible();
+  await expect(page.getByText('Video dimensions', { exact: true })).toBeVisible();
 
   await page.goto('/audio-video-tools/video-trimmer/');
   await page.locator('[data-testid="av-file-input"]').setInputFiles({ name: 'short-test.webm', mimeType: encoded.mimeType, buffer: Buffer.from(encoded.base64, 'base64') });

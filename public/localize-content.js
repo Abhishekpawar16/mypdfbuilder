@@ -1,6 +1,6 @@
 const key = 'mypdfbuilder_lang_v1';
 const languages = new Set(['en','es','fr','de','hi','pt','zh','ar','ja','ko','ru','it','tr','id','bn']);
-const select = document.getElementById('site-language');
+const selects = [...document.querySelectorAll('#site-language, [data-site-language]')];
 const originals = new WeakMap();
 const attributes = new WeakMap();
 const catalogs = new Map();
@@ -20,7 +20,7 @@ const description = document.querySelector('meta[name="description"]')?.content;
 async function applyLanguage(language) {
   const current = ++revision;
   if (!languages.has(language)) language = 'en';
-  select.value = language;
+  for (const select of selects) select.value = language;
   document.documentElement.lang = language;
   document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   let catalog = {};
@@ -53,7 +53,7 @@ async function applyLanguage(language) {
 let initial = 'en';
 try { initial = localStorage.getItem(key) || 'en'; } catch {}
 void applyLanguage(initial);
-select.addEventListener('change', () => {
+for (const select of selects) select.addEventListener('change', () => {
   try { localStorage.setItem(key, select.value); } catch {}
   void applyLanguage(select.value);
 });

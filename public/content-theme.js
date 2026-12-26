@@ -8,7 +8,10 @@
   const apply = () => {
     document.documentElement.classList.toggle('dark', dark);
     const button = document.querySelector('[data-theme-toggle]');
-    if (button) button.textContent = dark ? 'Light mode' : 'Dark mode';
+    if (button) {
+      button.textContent = dark ? '☀' : '☾';
+      button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
   };
   apply();
   document.addEventListener('DOMContentLoaded', () => {

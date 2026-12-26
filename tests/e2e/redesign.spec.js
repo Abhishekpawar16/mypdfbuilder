@@ -54,7 +54,7 @@ test('mobile navigation and theme remain usable', async ({ page }) => {
   await page.goto('/');
   if (process.env.PREVIEW_SCREENSHOTS) { await page.getByRole('button', { name: 'Reject Non-Essential' }).click(); await page.screenshot({ path: `${process.env.PREVIEW_SCREENSHOTS}/mypdfbuilder-mobile-preview.png` }); }
   await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
-  await expect(page.getByRole('link', { name: 'All Tools', exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'PDF Tools', exact: true }).first()).toBeVisible();
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
   const theme = page.getByRole('button', { name: /Switch to (light|dark) mode/ });

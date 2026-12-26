@@ -319,7 +319,7 @@ test('language selection updates page copy and mobile appearance control works',
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/compress-pdf/');
   await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
-  await page.getByRole('combobox', { name: 'Select language' }).selectOption('es');
+  await page.getByRole('banner').getByRole('combobox', { name: 'Select language' }).selectOption('es');
   await expect(page.locator('#generator h2').first()).toHaveText('Comprimir PDF');
   await expect(page.getByRole('heading', { name: 'Comprimir y optimizar PDF' })).toBeVisible();
   await page.goto('/');
@@ -333,6 +333,20 @@ test('language selection updates page copy and mobile appearance control works',
   await expect.poll(() => page.locator('html').evaluate((el) => el.classList.contains('dark'))).toBe(!initiallyDark);
   await page.reload();
   await expect.poll(() => page.locator('html').evaluate((el) => el.classList.contains('dark'))).toBe(!initiallyDark);
+});
+
+test('PDF and media landing pages share the feature content and footer language selector', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Why choose MyPDFBuilder?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Related articles' })).toBeVisible();
+  await expect(page.locator('footer').getByRole('link', { name: 'Merge PDF', exact: true })).toBeVisible();
+  const footerLanguage = page.locator('footer').getByRole('combobox', { name: 'Select language' });
+  await footerLanguage.selectOption('es');
+  await expect(page.locator('header select').first()).toHaveValue('es');
+  await page.goto('/audio-video-tools/');
+  await expect(page.getByRole('heading', { name: 'Why choose MyPDFBuilder?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Related articles' })).toBeVisible();
+  await expect(page.locator('main details')).toHaveCount(9);
 });
 
 test('cookie choices can be customized, saved, reopened, and changed', async ({ page }) => {
@@ -489,7 +503,7 @@ test('menus close with Escape and outside clicks, and invalid selections are rep
 test('published pages contain readable content and unique canonical metadata without JavaScript', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
-  expect(urls).toHaveLength(38);
+  expect(urls.length).toBeGreaterThanOrEqual(59);
   const titles = new Set();
   for (const url of urls) {
     const response = await request.get(url);

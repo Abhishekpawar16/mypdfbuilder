@@ -9,6 +9,7 @@ const guides = readJson('src/data/guides.json');
 const info = readJson('src/data/infoPages.json');
 const siteFaq = readJson('src/data/siteFaq.json');
 const toolQuestions = readJson('src/data/toolQuestions.json');
+const audioVideoTools = readJson('src/data/audioVideoTools.json');
 const formats = readJson('src/data/toolFormats.json');
 const examples = readJson('src/data/toolExamples.json');
 const names = {
@@ -22,26 +23,45 @@ const names = {
 const related = readJson('src/data/relatedTools.json');
 const esc = (s) => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const link = (url, title) => `<a href="${esc(url)}">${esc(title)}</a>`;
-const nav = `<header><nav aria-label="Site navigation">${link('/','MyPDFBuilder')}${link('/#tools','PDF tools')}${link('/merge-pdf/','Merge PDF')}${link('/split-pdf/','Split PDF')}${link('/compress-pdf/','Compress PDF')}${link('/jpg-to-pdf/','JPG to PDF')}${link('/guides/','Guides')}${link('/about/','About')}${link('/contact/','Contact')}</nav></header>`;
-const footer = `<footer><nav aria-label="Footer">${[['/','Home'],['/guides/','Guides'],['/about/','About'],['/faq/','Frequently Asked Questions'],['/contact/','Contact'],['/privacy-policy/','Privacy Policy'],['/terms/','Terms'],['/disclaimer/','Disclaimer'],['/file-processing/','File processing']].map(([u,t])=>link(u,t)).join('')}</nav></footer>`;
+const nav = `<header><nav aria-label="Site navigation">${link('/','MyPDFBuilder')}${link('/tools/','PDF Tools')}${link('/tools/?category=edit','Edit PDF')}${link('/tools/?category=convert','Convert PDF')}${link('/audio-video-tools/','Media tools')}${link('/guides/','Guides')}${link('/faq/','FAQ')}</nav></header>`;
+const footer = `<footer class="site-footer"><div class="site-footer__grid"><section><h2>Tools</h2><nav aria-label="PDF tools">${[['/tools/','All PDF tools'],['/merge-pdf/','Merge PDF'],['/split-pdf/','Split PDF'],['/compress-pdf/','Compress PDF'],['/jpg-to-pdf/','JPG to PDF'],['/audio-video-tools/','Audio & Video tools']].map(([u,t])=>link(u,t)).join('')}</nav></section><section><h2>Guides</h2><nav aria-label="Guides">${[['/guides/','All guides'],['/guides/images-in-one-pdf/','Images in one PDF'],['/guides/merge-pdfs/','Merge PDFs'],['/guides/reduce-pdf-size/','Reduce PDF size']].map(([u,t])=>link(u,t)).join('')}</nav></section><section><h2>Company</h2><nav aria-label="Company">${[['/about/','About'],['/faq/','Frequently Asked Questions'],['/contact/','Contact'],['/file-processing/','File processing information']].map(([u,t])=>link(u,t)).join('')}</nav></section><section><h2>Legal</h2><nav aria-label="Legal">${[['/privacy-policy/','Privacy Policy'],['/terms/','Terms'],['/disclaimer/','Disclaimer']].map(([u,t])=>link(u,t)).join('')}</nav></section></div><p class="site-footer__note">MyPDFBuilder — browser tools for PDF, audio and video tasks. Selected files are processed locally in your browser.</p></footer>`;
 const editorRoutes = [
   { slug:'crop-pdf', name:'Crop PDF', intro:'Adjust the visible page boundary with a preview or percentage controls.', steps:['Choose a PDF and open the crop controls.','Select the page and drag the crop handles or enter boundary percentages.','Apply to the current page or all pages and download the edited copy.'] },
   { slug:'watermark-pdf', name:'Watermark PDF', intro:'Add a text or image watermark with position, color and opacity options.', steps:['Choose a PDF and enter watermark text or select a PNG or JPG image.','Set the font, position, angle and opacity. Use Preview watermark to review the page.','Choose the current page or all pages, then apply edits and download.'] },
 ];
 const toolCards = Object.keys(tools).map((slug)=>`<li>${link('/'+slug+'/',names[slug])}<p>${esc(tools[slug].intro)}</p></li>`).join('') + editorRoutes.map((t)=>`<li>${link('/'+t.slug+'/',t.name)}<p>${esc(t.intro)}</p></li>`).join('');
 const guideCards = guides.map((g)=>`<li>${link('/guides/'+g.slug+'/',g.title)}<p>${esc(g.description)}</p></li>`).join('');
-const home = `<main><h1>MyPDFBuilder – Everything You Need to Work with PDFs</h1><p class="intro">Create, combine and convert documents in your browser. Choose a tool to see its supported formats and available settings.</p><h2>Explore PDF tools</h2><ul class="cards">${toolCards}</ul><h2>How MyPDFBuilder works</h2><ol><li>Choose the tool for your task.</li><li>Select your files and adjust the available settings.</li><li>Download the result and check it before sharing.</li></ol><h2>What to expect</h2><p>The tools work in a modern browser without an account. Selected files are processed on your device. Some conversions extract text and can omit the original layout, so review the result before submitting it.</p><p>${link('/file-processing/','Read about file processing')}</p><h2>Common questions</h2><h3>Can I combine photos?</h3><p>JPG to PDF accepts multiple images. Choose a paper size or original image size, arrange the images and download one PDF.</p><h3>Why is a compressed PDF still large?</h3><p>Object stream optimization can reduce structural overhead. Image-heavy scans may remain large because the tool does not downsample images.</p><h2>Learn about PDF documents</h2><p>Read practical guides on page sizes, image quality and preparing documents.</p>${link('/guides/','Browse PDF guides')}<h2>About MyPDFBuilder</h2><p>${link('/about/','About the project')} · ${link('/privacy-policy/','Privacy policy')} · ${link('/faq/','Frequently asked questions')}</p></main>`;
+const home = `<main><h1>MyPDFBuilder – Everything You Need to Work with PDFs</h1><p class="intro">Create, combine and convert documents in your browser. Choose a tool to see its supported formats and available settings.</p><p>${link('/audio-video-tools/','Explore Audio & Video Tools')}</p><h2>Explore PDF tools</h2><ul class="cards">${toolCards}</ul><h2>How MyPDFBuilder works</h2><ol><li>Choose the tool for your task.</li><li>Select your files and adjust the available settings.</li><li>Download the result and check it before sharing.</li></ol><h2>What to expect</h2><p>The tools work in a modern browser without an account. Selected files are processed on your device. Some conversions extract text and can omit the original layout, so review the result before submitting it.</p><p>${link('/file-processing/','Read about file processing')}</p><h2>Common questions</h2><h3>Can I combine photos?</h3><p>JPG to PDF accepts multiple images. Choose a paper size or original image size, arrange the images and download one PDF.</p><h3>Why is a compressed PDF still large?</h3><p>Object stream optimization can reduce structural overhead. Image-heavy scans may remain large because the tool does not downsample images.</p><h2>Learn about PDF documents</h2><p>Read practical guides on page sizes, image quality and preparing documents.</p>${link('/guides/','Browse PDF guides')}<h2>About MyPDFBuilder</h2><p>${link('/about/','About the project')} · ${link('/privacy-policy/','Privacy policy')} · ${link('/faq/','Frequently asked questions')}</p></main>`;
 const toolBody = (slug) => {
   const t=tools[slug];
   const questions=(toolQuestions[slug] || []).map(({question,answer})=>`<dt>${esc(question)}</dt><dd>${esc(answer)}</dd>`).join('');
   const guideLinks=guides.filter((g)=>g.tool===slug).map((g)=>`<li>${link('/guides/'+g.slug+'/',g.title)}</li>`).join('');
 return `<main><p class="crumb">${link('/','MyPDFBuilder')} / ${esc(names[slug])}</p><h1>${esc(toolSeo[slug].h1)}</h1><p class="intro">${esc(t.intro)}</p><p>Enable JavaScript to use the interactive tool.</p><h2>Supported formats</h2><p>${esc(formats[slug])}</p><h2>How to use ${esc(names[slug])}</h2><ol>${t.steps.map((s)=>`<li>${esc(s)}</li>`).join('')}</ol><h2>What should I check?</h2><p>${esc(t.note)}</p><p>${esc(examples[slug])}</p>${questions ? `<h2>Frequently Asked Questions</h2><dl>${questions}</dl>` : ''}<h2>Related tools and guides</h2><ul>${related[slug].map((s)=>`<li>${link('/'+s+'/',names[s])}</li>`).join('')}${guideLinks}</ul></main>`;
 };
-const wrap = (body) => `<div class="content-page">${nav}${body}${footer}</div>`;
+const wrap = (body, modifier = '') => `<div class="content-page${modifier ? ' '+modifier : ''}">${nav}${body}${footer}</div>`;
 const base = fs.readFileSync(path.join(dist,'index.html'),'utf8');
-const replaceRoot = (html, body) => html
-  .replace(/<div id="root">[\s\S]*?<\/div>\s*<noscript>[\s\S]*?<\/noscript>/, `<div id="root">${wrap(body)}</div>`)
-  .replace('</head>','<link rel="stylesheet" href="/content.css" />\n  </head>');
+const replaceRoot = (html, body, modifier = '') => {
+  const rootStart = html.indexOf('<div id="root">');
+  if (rootStart < 0) throw new Error('Could not find the application root in generated HTML.');
+  const divTags = /<\/?div\b[^>]*>/gi;
+  divTags.lastIndex = rootStart;
+  let depth = 0;
+  let rootEnd = -1;
+  for (let match = divTags.exec(html); match; match = divTags.exec(html)) {
+    if (match[0].startsWith('</')) depth -= 1;
+    else if (!match[0].endsWith('/>')) depth += 1;
+    if (depth === 0) {
+      rootEnd = divTags.lastIndex;
+      break;
+    }
+  }
+  if (rootEnd < 0) throw new Error('Could not find the end of the application root in generated HTML.');
+  let tail = html.slice(rootEnd).replace(/^\s*<noscript>[\s\S]*?<\/noscript>/i, '');
+  const replaced = `${html.slice(0, rootStart)}<div id="root">${wrap(body,modifier)}</div>${tail}`;
+  return replaced.includes('href="/content.css"')
+    ? replaced
+    : replaced.replace('</head>','<link rel="stylesheet" href="/content.css" />\n  </head>');
+};
 function meta(html, title, description, url) {
   const replacements = [
     [/<title>[\s\S]*?<\/title>/,`<title>${esc(title)}</title>`],
@@ -76,6 +96,84 @@ for (const tool of editorRoutes) {
   const body=`<main><p class="crumb">${link('/','MyPDFBuilder')} / ${esc(tool.name)}</p><h1>${esc(tool.name)}</h1><p class="intro">${esc(tool.intro)}</p><p>Enable JavaScript to use the interactive editor.</p><h2>How to use it</h2><ol>${tool.steps.map((s)=>`<li>${esc(s)}</li>`).join('')}</ol><p>${link('/edit-pdf/','More PDF editing options')}</p></main>`;
   writePage(tool.slug,meta(replaceRoot(base,body),tool.name+' | MyPDFBuilder',tool.intro,origin+'/'+tool.slug+'/'));
 }
+const audioVideoMarks = {
+  'compress-video':'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m9 10 3 2-3 2zM3 9h2m-2 6h2m14-6h2m-2 6h2"/></svg>',
+  'video-to-webm':'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m10 10 4 2-4 2zM7 3h10m-3-2 3 2-3 2"/></svg>',
+  'extract-audio':'<svg viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"/></svg>',
+  'audio-to-wav':'<svg viewBox="0 0 24 24"><path d="M2 12h2l2-6 4 12 4-14 4 12 2-4h2"/></svg>',
+  'compress-audio':'<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg>',
+  'mp3-to-wav':'<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  'm4a-to-wav':'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15v3m3-5v5m3-7v7"/></svg>',
+  'ogg-to-wav':'<svg viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m4-13v16m4-13v10m4-7v4"/></svg>',
+  'flac-to-wav':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>',
+  'aac-to-wav':'<svg viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"/><path d="M2 4h2m16 16h2"/></svg>',
+  'mp4-to-webm':'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3zM7 2h10"/></svg>',
+  'mov-to-webm':'<svg viewBox="0 0 24 24"><path d="M3 6h18l-2 4H1zM3 6v13h18V6M6 6l2 4m3-4 2 4m3-4 2 4"/></svg>',
+  'mkv-to-webm':'<svg viewBox="0 0 24 24"><path d="M4 3h12l4 4v14H4zM16 3v5h4M8 13h8m-8 4h5"/></svg>',
+  'audio-trimmer':'<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.1 8.1 12.8 12.8M8.1 15.9 20.9 3.1"/></svg>',
+  'video-trimmer':'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m10 10 4 2-4 2zM2 3l4 4m16 14-4-4"/></svg>',
+  'merge-wav-audio':'<svg viewBox="0 0 24 24"><path d="M3 7h7l3 5h8M3 17h7l3-5m3-3 3 3-3 3"/></svg>',
+  'audio-metadata':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10h.01"/></svg>',
+  'video-metadata':'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h3"/></svg>',
+  'srt-to-vtt':'<svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7 9h10M7 12h7M7 15h9"/></svg>',
+  'vtt-to-srt':'<svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7 9h10M7 12h7M7 15h9M12 2v3m0 14v3"/></svg>',
+};
+const audioVideoCards = audioVideoTools.map((tool)=>`<li class="av-tool-card"><span class="av-tool-mark av-tool-mark--${esc(tool.slug)}" aria-hidden="true">${audioVideoMarks[tool.slug] || audioVideoMarks['video-to-webm']}</span><div class="av-tool-card__content">${link('/audio-video-tools/'+tool.slug+'/',tool.name)}<p>${esc(tool.description)}</p><p class="av-tool-card__io"><strong>Input:</strong> ${esc(tool.inputLabel)} <span aria-hidden="true">→</span> <strong>Output:</strong> ${esc(tool.outputLabel)}</p></div></li>`).join('');
+const audioVideoRelatedGuides = guides.slice(0,3).map((guide)=>`<li>${link('/guides/'+guide.slug+'/',guide.title)}<p>${esc(guide.description)}</p></li>`).join('');
+const audioVideoHeroMarks = audioVideoTools.slice(0,4).map((tool)=>`<span class="av-tool-mark av-tool-mark--${esc(tool.slug)}">${audioVideoMarks[tool.slug] || audioVideoMarks['video-to-webm']}</span>`).join('');
+function audioVideoSchema(tool) {
+  const pageUrl=origin+'/audio-video-tools/'+(tool ? tool.slug+'/' : '');
+  const graph=[{
+    '@type':'WebPage', name:tool ? tool.name : 'Audio & Video Tools', url:pageUrl,
+    description:tool ? tool.seoDescription : 'Convert, compress and extract compatible audio and video files locally in your browser.',
+    breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:'MyPDFBuilder',item:origin+'/'},
+      {'@type':'ListItem',position:2,name:'Audio & Video Tools',item:origin+'/audio-video-tools/'},
+      ...(tool ? [{'@type':'ListItem',position:3,name:tool.name,item:pageUrl}] : []),
+    ]},
+  }];
+  if (tool) graph.push({'@type':'WebApplication',name:tool.name+' | MyPDFBuilder',url:pageUrl,description:tool.seoDescription,applicationCategory:'MultimediaApplication',operatingSystem:'Any',browserRequirements:'A modern browser with compatible media codecs',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}});
+  return JSON.stringify({'@context':'https://schema.org','@graph':graph});
+}
+function audioVideoPage(route,title,description,body,tool=null) {
+  if (!tool) body=body.replace('</main>',`<section class="av-info"><h2>Related articles</h2><p>Step-by-step guides for common document and file tasks.</p><ul class="cards">${audioVideoRelatedGuides}</ul></section></main>`);
+  const html=meta(replaceRoot(base,body,'av-page'),title,description,origin+'/'+route+'/')
+    .replace('</head>',`<script type="application/ld+json">${audioVideoSchema(tool)}</script>\n</head>`);
+  writePage(route,html);
+}
+audioVideoPage('audio-video-tools','Audio & Video Tools | MyPDFBuilder','Convert, compress, trim and inspect compatible audio and video files in your browser. See supported formats and per-tool limits.',`<main class="av-main"><section class="av-hero"><p class="crumb">${link('/','MyPDFBuilder')} / Audio &amp; Video Tools</p><p class="av-kicker">Browser-powered media tools</p><h1>Free Online Audio &amp; Video Tools<span>Convert, trim and manage media</span></h1><p class="intro">Convert, compress, trim, extract and inspect media with browser-based tools.</p><p class="av-privacy">Files are processed on your device. Browser codec support varies by device and file format.</p><div class="av-stats"><span><strong>100%</strong> local processing</span><span><strong>0</strong> uploads</span><span><strong>${audioVideoTools.length}</strong> tools</span></div><a class="action av-action" href="#tools">Explore tools <span aria-hidden="true">→</span></a><div class="av-hero-orbit" aria-hidden="true">${audioVideoHeroMarks}</div></section><section id="tools" class="av-directory"><div class="av-section-head"><div><p class="av-kicker">Audio · Video · Compression</p><h2>Choose a media tool</h2></div><p class="av-count">${audioVideoTools.length} available</p></div><ul class="cards av-cards">${audioVideoCards}</ul><div class="av-note"><strong>Transcription and subtitles</strong><p>SRT and WebVTT conversion is available. Speech-to-text and automatic subtitles need a transcription engine that is not configured.</p></div></section><section class="av-info"><h2>Private processing on your device</h2><p>Audio and video files are not uploaded to MyPDFBuilder or stored on a conversion server. Each tool shows its supported inputs, file-size limits and duration limits. Browser codec support varies, so a format that plays on one device may not convert on another.</p><h2>Questions</h2><h3>Can every video be converted to WebM?</h3><p>No. Input decoding and WebM recording depend on your browser's codecs. The tool shows a clear error if the selected format cannot be processed.</p><h3>Does Audio Converter create MP3 files?</h3><p>Audio conversion currently creates PCM WAV. MP3 encoding is not included.</p><h3>Does this page transcribe audio or create SRT captions?</h3><p>No. A speech recognition engine is not configured, so transcription and subtitle generation are not advertised as available tools.</p><p>${link('/privacy-policy/','Read the Privacy Policy')} · ${link('/file-processing/','Read File Processing Information')}</p></section></main>`);
+for (const tool of audioVideoTools) {
+  const steps=tool.mode==='video-webm'
+    ? ['Select a browser-playable video file under 100 MB and ten minutes.','Choose output resolution and quality.','Play through local conversion, compare the output size and download the WebM file.']
+    : tool.mode==='extract-audio'
+      ? ['Select a playable video under 100 MB and ten minutes.','Start local playback capture. The video must contain an audio track and your browser must support audio-only recording.','Preview and download the audio-only result.']
+      : tool.mode==='audio-compress'
+        ? ['Select a PCM WAV file under 50 MB and five minutes.','Choose a sample rate, channel count and bit depth.','Compare the actual output size and download the WAV copy.']
+        : tool.mode==='audio-trim'
+          ? ['Select an audio file your browser can decode.','Set the start and end time and optional WAV output settings.','Review the selected segment and download its PCM WAV output.']
+          : tool.mode==='video-trim'
+            ? ['Select a playable video under 100 MB and ten minutes.','Set the start and end time and choose WebM output quality.','Record and preview the selected segment, then download the WebM file.']
+            : tool.mode==='audio-merge'
+              ? ['Choose two to ten PCM WAV files under the combined size limit.','Reorder or remove files to set the final sequence.','Join the audio and download one WAV file.']
+              : tool.mode==='audio-info' || tool.mode==='video-info'
+                ? ['Choose a supported media file.','Review the file and playback details exposed by your browser.','Remove the file from the tool when you are finished.']
+                : tool.mode==='subtitle-convert'
+                  ? ['Choose a valid SRT or WebVTT subtitle file.','Convert its cue timestamps and text to the other subtitle format.','Download the converted subtitle file.']
+                  : ['Select a browser-decodable audio file under 50 MB and five minutes.','Choose the WAV sample rate, channel count and bit depth.','Preview the PCM WAV result and download it.'];
+  const body=`<main><p class="crumb">${link('/','MyPDFBuilder')} / ${link('/audio-video-tools/','Audio &amp; Video Tools')} / ${esc(tool.name)}</p><h1>${esc(tool.name)}</h1><p class="intro">${esc(tool.description)}</p><p>Enable JavaScript to use the local processing interface. Your selected media is processed in your browser.</p><h2>Supported formats</h2><p>${esc(tool.formats)}</p><p>Maximum input: ${tool.maxBytes/(1024*1024)} MB. Maximum duration: ${tool.maxDuration/60} minutes. Browser codec support can vary.</p><h2>How to use ${esc(tool.name)}</h2><ol>${steps.map((step)=>`<li>${esc(step)}</li>`).join('')}</ol><h2>Privacy and compatibility</h2><p>Files are not uploaded. Source decoding and output recording are handled by your browser, so the same file may work on one browser and fail on another. Review the result before sharing it.</p><h2>Related Audio &amp; Video tools</h2><ul>${audioVideoTools.filter((other)=>other.slug!==tool.slug && (other.category===tool.category || other.category==='Compression')).slice(0,4).map((other)=>`<li>${link('/audio-video-tools/'+other.slug+'/',other.name)}</li>`).join('')}</ul><p>${link('/privacy-policy/','Privacy Policy')} · ${link('/file-processing/','File Processing Information')}</p></main>`;
+  audioVideoPage('audio-video-tools/'+tool.slug,tool.seoTitle,tool.seoDescription,body,tool);
+}
+for (const route of ['audio-video-tools', ...audioVideoTools.map((tool)=>'audio-video-tools/'+tool.slug)]) {
+  const source=path.join(dist,route,'index.html');
+  const alias=path.join(dist,route.replace(/^audio-video-tools/,'media'),'index.html');
+  fs.mkdirSync(path.dirname(alias),{recursive:true});
+  fs.copyFileSync(source,alias);
+}
+const audioVideoPreviewPath = path.join(dist,'audio-video-tools','preview.html');
+const audioVideoLanding = fs.readFileSync(path.join(dist,'audio-video-tools','index.html'),'utf8')
+  .replace('href="/content.css"','href="../content.css"')
+  .replace('href="/favicon.svg"','href="../favicon.svg"');
+fs.writeFileSync(audioVideoPreviewPath,audioVideoLanding);
 function staticPage(route,title,description,body,adPage='') {
   const url=origin+'/'+route+'/';
   const pageNav = nav.replace('</nav>', '<button type="button" data-theme-toggle>Change theme</button><select id="site-language" aria-label="Select language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="hi">हिन्दी</option><option value="pt">Português</option><option value="zh">中文</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="id">Indonesia</option><option value="bn">বাংলা</option></select></nav>');
@@ -93,7 +191,7 @@ for (const item of info) {
   const body=`<main><p class="crumb">${link('/','MyPDFBuilder')} / ${esc(item.title)}</p><h1>${esc(item.title)}</h1><p class="intro">${esc(item.description)}</p>${item.sections.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('')}${item.slug==='contact' ? '<p><a class="action" href="mailto:support@mypdfbuilder.com">Open email draft</a> '+link('/#contact','Use the contact form')+'</p>' : ''}<p>${link('/guides/','Explore PDF guides')}</p></main>`;
   staticPage(item.slug,item.title,item.description,body);
 }
-const routes=['','tools',...Object.keys(tools), ...editorRoutes.map((t)=>t.slug), 'faq', 'guides',...guides.map((g)=>'guides/'+g.slug),...info.map((i)=>i.slug)];
+const routes=['','tools',...Object.keys(tools), ...editorRoutes.map((t)=>t.slug), 'audio-video-tools',...audioVideoTools.map((tool)=>'audio-video-tools/'+tool.slug), 'faq', 'guides',...guides.map((g)=>'guides/'+g.slug),...info.map((i)=>i.slug)];
 const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((r)=>`  <url><loc>${origin}/${r ? r+'/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(dist,'sitemap.xml'),sitemap);
 if (process.argv.includes('--sync-public')) fs.writeFileSync('public/sitemap.xml',sitemap);

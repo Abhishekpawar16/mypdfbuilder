@@ -15,15 +15,11 @@ import {
   FileImage,
   FileText,
   FileUp,
-  Globe,
-  Grid3X3,
   Italic,
   Layers,
   Plus,
   Mail,
-  Menu,
   Minimize2,
-  Moon,
   Presentation,
   ShieldCheck,
   Table,
@@ -32,7 +28,6 @@ import {
   RotateCcw,
   Scissors,
   Sliders,
-  Sun,
   Sparkles,
   Trash2,
   Undo2,
@@ -41,7 +36,7 @@ import {
 import { ToolArticle } from './components/ToolArticle';
 import { ToolDirectory } from './components/ToolDirectory';
 import { AudioVideoTools } from './components/AudioVideoTools';
-import { RelatedGuides, SharedFeatureGrid, SharedTrustStrip } from './components/SharedLandingSections';
+import { RelatedGuides } from './components/SharedLandingSections';
 import { AllToolsMenu } from './components/AllToolsMenu';
 import { TranslationProvider, useLanguageCatalog } from './components/SiteTranslation';
 import { translateStatus } from './data/statusTranslations';
@@ -53,6 +48,9 @@ import { CookieConsent } from './components/CookieConsent';
 import { LegalDocType, LegalModal } from './components/LegalModal';
 import { PdfPreview } from './components/PdfPreview';
 import type { ActivePlatformTool } from './components/PdfToolsSuite';
+import { Home } from './components/Home';
+import { SiteHeader } from './components/SiteHeader';
+import { SiteFooter } from './components/SiteFooter';
 import { HOME_FAQ, SAMPLE_DOCUMENT_TEXT } from './data/seoContent';
 import { translate } from './data/i18n';
 import { TOOLS_SEO, getToolFromPathname } from './data/toolsSeo';
@@ -590,180 +588,35 @@ export default function App() {
   };
 
   return (
-    <TranslationProvider language={lang}><div id="home" className="min-h-screen bg-white text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+    <TranslationProvider language={lang}><div id="home" data-product={isAudioVideoPage ? 'media' : 'pdf'} className="min-h-screen bg-white text-ink transition-colors dark:bg-slate-950 dark:text-slate-100">
       {/* iLovePDF-inspired Sticky Header with Mega Dropdowns */}
-      <header ref={headerRef} className="mpb-header sticky top-0 z-40 border-t-[3px] border-t-slate-700 border-b border-b-indigo-100 bg-white/95 backdrop-blur-md dark:border-t-slate-600 dark:border-b-slate-800 dark:bg-slate-950/95">
-        <div className="mx-auto flex max-w-[1520px] items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-6 lg:px-8 2xl:px-0">
-          <div className="flex min-w-0 items-center gap-4 xl:gap-6">
-            <a href="/" aria-label="MyPDFBuilder" className="mpb-brand flex shrink-0 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-              <img src="/favicon.svg" alt="" width="48" height="48" className="h-12 w-12 shrink-0 drop-shadow-sm" />
-              <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white 2xl:text-2xl"><T text={"MyPDF"} /><span className="text-indigo-600 dark:text-indigo-400"><T text={"Builder"} /></span>
-              </span>
-            </a>
-
-            <nav ref={desktopNavRef} aria-label={tr("Primary Navigation")} className="hidden items-center gap-3 xl:flex 2xl:gap-4">
-              <a href="/tools/" className="whitespace-nowrap text-sm font-bold text-slate-800 hover:text-indigo-600 dark:text-slate-100 2xl:text-base">{tr('All Tools')}</a>
-              <a href="/tools/?category=organize" className="whitespace-nowrap text-sm font-semibold hover:text-indigo-600 2xl:text-base">{tr('Organize PDF')}</a>
-              <a href="/tools/?category=optimize" className="whitespace-nowrap text-sm font-semibold hover:text-indigo-600 2xl:text-base">{tr('Optimize PDF')}</a>
-              <a href="/tools/?category=edit" className="whitespace-nowrap text-sm font-semibold hover:text-indigo-600 2xl:text-base"><T text={"Edit PDF"} /></a>
-              <a href="/guides/" className="whitespace-nowrap text-sm font-semibold hover:text-indigo-600 2xl:text-base"><T text={"Guides"} /></a>
-              <a href="/audio-video-tools/" aria-current={isAudioVideoPage ? 'page' : undefined} className={`whitespace-nowrap text-sm font-semibold transition-colors hover:text-indigo-600 2xl:text-base ${isAudioVideoPage ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-700 dark:text-slate-200'}`}>{tr('Audio & Video')}</a>
-
-            {/* CONVERT PDF Two-Column Mega Dropdown */}
-            <div className="relative">
-              <button
-                type="button"
-                id="convert-menu-trigger"
-                aria-expanded={convertDropdownOpen}
-                onClick={() => {
-                  setConvertDropdownOpen((o) => !o);
-                  setAllToolsDropdownOpen(false);
-                }}
-                className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400 2xl:text-base"
-              >
-                {tr('Convert PDF')} <ChevronDown className={`h-3.5 w-3.5 transition-transform ${convertDropdownOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {convertDropdownOpen && (
-                <div className="custom-scrollbar absolute left-0 top-full z-50 mt-3 max-h-[75vh] w-[480px] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-                  <div className="grid grid-cols-2 gap-6">
-                    <div>
-                      <div className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">{tr('Convert to PDF')}</div>
-                      <ul className="space-y-1.5 text-sm">
-                        <li><button type="button" onClick={() => selectPlatformTool('text-to-pdf')} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 font-semibold text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50"><FileText className="h-4 w-4" /> {tr('Text to PDF')}</button></li>
-                        <li><button type="button" onClick={() => selectPlatformTool('jpg-to-pdf')} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-slate-100 dark:hover:bg-slate-800"><FileImage className="h-4 w-4 text-amber-500" /> {tr('JPG to PDF')}</button></li>
-                        <li><button type="button" onClick={() => selectPlatformTool('html-to-pdf')} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-slate-100 dark:hover:bg-slate-800"><FileCode2 className="h-4 w-4 text-orange-500" /> {tr('HTML to PDF')}</button></li>
-                        <li><button type="button" onClick={() => selectPlatformTool('word-to-pdf')} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-slate-100 dark:hover:bg-slate-800"><FileText className="h-4 w-4 text-blue-600" /> {tr('Word to PDF')}</button></li>
-                        <li><button type="button" onClick={() => selectPlatformTool('powerpoint-to-pdf')} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-slate-100 dark:hover:bg-slate-800"><Presentation className="h-4 w-4 text-orange-600" /> {tr('PowerPoint to PDF')}</button></li>
-                        <li><button type="button" onClick={() => selectPlatformTool('excel-to-pdf')} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-slate-100 dark:hover:bg-slate-800"><Table className="h-4 w-4 text-emerald-600" /> {tr('Excel to PDF')}</button></li>
-                      </ul>
-                    </div>
-                    <div>
-                      <div className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">{tr('Convert from PDF')}</div>
-                      <ul className="space-y-1.5 text-sm">
-                        <li><button type="button" onClick={() => selectPlatformTool('pdf-to-jpg')} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-slate-100 dark:hover:bg-slate-800"><FileImage className="h-4 w-4 text-amber-500" /> {tr('PDF to JPG')}</button></li>
-                        <li><button type="button" onClick={() => selectPlatformTool('pdf-to-text')} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-slate-100 dark:hover:bg-slate-800"><BookOpen className="h-4 w-4 text-indigo-500" /> {tr('PDF to Text')}</button></li>
-                        <li><button type="button" onClick={() => selectPlatformTool('pdf-to-word')} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-slate-100 dark:hover:bg-slate-800"><FileText className="h-4 w-4 text-blue-600" /> {tr('PDF to Word')}</button></li>
-                        <li><button type="button" onClick={() => selectPlatformTool('pdf-to-powerpoint')} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-slate-100 dark:hover:bg-slate-800"><Presentation className="h-4 w-4 text-orange-600" /> {tr('PDF to PowerPoint')}</button></li>
-                        <li><button type="button" onClick={() => selectPlatformTool('pdf-to-excel')} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-slate-100 dark:hover:bg-slate-800"><Table className="h-4 w-4 text-emerald-600" /> {tr('PDF to Excel')}</button></li>
-                        <li><button type="button" onClick={() => selectPlatformTool('pdf-to-pdfa')} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-slate-100 dark:hover:bg-slate-800"><ShieldCheck className="h-4 w-4 text-indigo-600" /> {tr('PDF Archive Metadata')}</button></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <button
-              type="button"
-              id="all-tools-trigger"
-              aria-expanded={allToolsDropdownOpen}
-              aria-controls="all-tools-menu"
-              onClick={() => {
-                allToolsTriggerRef.current = 'all-tools-trigger';
-                setAllToolsDropdownOpen(open => !open);
-                setConvertDropdownOpen(false);
-              }}
-              className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-bold uppercase tracking-wide text-slate-700 hover:text-indigo-600 dark:text-slate-200 2xl:text-base"
-            >
-              {tr('All PDF Tools')} <ChevronDown className={`h-3.5 w-3.5 transition-transform ${allToolsDropdownOpen ? 'rotate-180' : ''}`} />
-            </button>
-          </nav>
-
-                    </div>
-
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
-            <select
-              aria-label={tr('Select language')}
-              value={lang}
-              onChange={(e) => setLang(e.target.value)}
-              className="mpb-header-preference w-14 rounded-xl border border-slate-200 bg-white px-1.5 py-1.5 text-center text-xs font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none sm:w-auto sm:px-2.5 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
-            >
-              <option value="en">EN</option>
-              <option value="es">ES</option>
-              <option value="fr">FR</option>
-              <option value="de">DE</option>
-              <option value="hi">HI</option>
-              <option value="pt">PT</option>
-              <option value="zh">ZH</option>
-              <option value="ar">AR</option>
-              <option value="ja">JA</option>
-              <option value="ko">KO</option>
-              <option value="ru">RU</option>
-              <option value="it">IT</option>
-              <option value="tr">TR</option>
-              <option value="id">ID</option>
-              <option value="bn">BN</option>
-            </select>
-            <button
-              type="button"
-              aria-label={darkMode ? tr('Switch to light mode') : tr('Switch to dark mode')}
-              onClick={() => setDarkMode((value) => !value)}
-              className="mpb-header-preference rounded-xl border border-slate-200 p-2 text-slate-700 transition-colors hover:bg-indigo-50 dark:border-slate-800 dark:text-indigo-300 dark:hover:bg-slate-800"
-            >
-              {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </button>
-
-            <a
-              href="/tools/"
-              className="hidden rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 xl:inline-flex 2xl:text-base"
-            ><T text={"Explore tools"} /></a>
-
-            <button
-              type="button"
-              id="mobile-menu-trigger"
-              aria-expanded={mobileMenuOpen}
-              onClick={() => { setMobileMenuOpen(open => !open); setAllToolsDropdownOpen(false); }}
-              aria-label={tr("Toggle navigation menu")}
-              className="rounded-xl border border-slate-200 p-2 text-slate-600 xl:hidden dark:border-slate-800 dark:text-slate-300"
-            >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-            <button type="button" id="mobile-tools-trigger" aria-label={tr('All PDF Tools')} aria-expanded={allToolsDropdownOpen} aria-controls="all-tools-menu" onClick={() => {
-              allToolsTriggerRef.current = 'mobile-tools-trigger';
-              setMobileMenuOpen(false);
-              setConvertDropdownOpen(false);
-              setAllToolsDropdownOpen(open => !open);
-            }} className="mpb-mobile-grid rounded-xl p-2 text-slate-700 dark:text-slate-200"><Grid3X3 className="h-6 w-6"/></button>
-          </div>
-        </div>
-
-        {allToolsDropdownOpen && <AllToolsMenu tabs={PLATFORM_TABS} tr={tr} onSelect={selectPlatformTool} menuRef={allToolsMenuRef} />}
-        {mobileMenuOpen && (
-          <div className="custom-scrollbar max-h-[70vh] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 xl:hidden dark:border-slate-800 dark:bg-slate-950">
-            <div className="mb-3 flex flex-wrap gap-3 text-sm font-semibold text-indigo-600 dark:text-indigo-400">
-              <a href="/tools/">{tr('All Tools')}</a><a href="/tools/?category=organize">{tr('Organize PDF')}</a><a href="/tools/?category=optimize">{tr('Optimize PDF')}</a><a href="/tools/?category=edit">{tr('Edit PDF')}</a><a href="/guides/"><T text={"Guides"} /></a><a href="/audio-video-tools/">{tr('Audio & Video')}</a>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {PLATFORM_TABS.map(({ id, label }) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => selectPlatformTool(id)}
-                  className="rounded-lg border border-slate-200 px-3 py-2 text-left text-xs font-semibold hover:bg-slate-100 dark:border-slate-800"
-                >
-                  {tr(label)}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </header>
+      <SiteHeader
+        product={isAudioVideoPage ? 'media' : isPdfToolPage || isDirectory ? 'pdf' : null}
+        tr={tr} lang={lang} onLanguage={setLang}
+        darkMode={darkMode} onToggleTheme={() => setDarkMode((value) => !value)}
+        headerRef={headerRef} navRef={desktopNavRef}
+        convertOpen={convertDropdownOpen} allOpen={allToolsDropdownOpen} mobileOpen={mobileMenuOpen}
+        onConvert={() => { setConvertDropdownOpen((open) => !open); setAllToolsDropdownOpen(false); }}
+        onAll={(trigger) => { allToolsTriggerRef.current = trigger; setMobileMenuOpen(false); setConvertDropdownOpen(false); setAllToolsDropdownOpen((open) => !open); }}
+        onMobile={() => { setMobileMenuOpen((open) => !open); setAllToolsDropdownOpen(false); setConvertDropdownOpen(false); }}
+        menu={(allToolsDropdownOpen || convertDropdownOpen) && <AllToolsMenu convertOnly={convertDropdownOpen} tr={tr} onSelect={selectPlatformTool} menuRef={allToolsMenuRef} />}
+      />
 
       <main>
-        {(isHome && !isDirectory || isAudioVideoPage && !audioVideoTool) && <SharedTrustStrip tr={tr} />}
-        {isHome && <ToolDirectory tabs={PLATFORM_TABS} directory={isDirectory} tr={tr} />}
+        {isHome && !isDirectory && <Home tr={tr} onMergeDrop={(files) => { selectPlatformTool('merge-pdf'); pendingDropRef.current = { tool: 'merge-pdf', files }; }} />}
+        {isDirectory && <ToolDirectory tabs={PLATFORM_TABS} tr={tr} />}
         {isAudioVideoPage && <AudioVideoTools slug={audioVideoTool?.slug || null} />}
-        {isPdfToolPage && <section className="mx-auto max-w-7xl px-4 pb-6 pt-8 sm:px-6 lg:px-8">
+        {isPdfToolPage && <section className="mpb-wrap pb-6 pt-7 sm:pt-9">
             <>
               <nav aria-label={tr("Breadcrumb")} className="mb-2 text-xs text-slate-500 dark:text-slate-400">
                 <a href="/" className="hover:text-indigo-600"><T text={"MyPDFBuilder"} /></a>{" "}{"›"}{" "}<a href="/tools/" className="hover:text-indigo-600">{tr("All PDF Tools")}</a>{" "}{"›"}{" "}{activeToolName}
               </nav>
-              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{tr(activeSeo.h1)}</h1>
+              <h1 className="text-3xl font-bold leading-tight sm:text-[2.75rem]">{tr(activeSeo.h1)}</h1>
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">{editorRoute === 'crop-pdf' ? <T text={"Adjust the visible page boundary using a preview or percentage controls."} /> : editorRoute === 'watermark-pdf' ? <T text={"Place a text or image watermark on selected PDF pages."} /> : tr(TOOL_CONTENT[activePlatformTool].intro)}</p>
             </>
         </section>}
 
-        {isPdfToolPage && <section id="generator" onChangeCapture={validateFileSelection} className="scroll-mt-20 bg-slate-50 py-6 dark:bg-slate-900/40">
+        {isPdfToolPage && <section id="generator" onChangeCapture={validateFileSelection} className="scroll-mt-32 border-y border-indigo-100 bg-indigo-50/50 py-6 dark:border-slate-800 dark:bg-slate-900/40 sm:py-8">
           <div className="mx-auto grid max-w-7xl items-start gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(230px,1fr)_minmax(0,2fr)] lg:px-8">
             <div className="min-w-0">
               <div
@@ -773,15 +626,15 @@ export default function App() {
                 }}
                 onDrop={handleSharedDrop}
                 id="upload-zone"
-                className={`rounded-3xl border-2 border-dashed bg-white px-6 py-10 text-center shadow-sm transition dark:bg-slate-900 ${
+                className={`rounded-3xl border-2 border-dashed bg-white px-6 py-10 text-center transition dark:bg-slate-900 ${
                   isDragging
                     ? 'border-indigo-500 ring-2 ring-indigo-500/30'
-                    : 'border-indigo-200 hover:border-indigo-400 dark:border-indigo-900/70'
+                    : 'border-indigo-300 hover:border-indigo-500 dark:border-indigo-900'
                 }`}
               >
                 <div className="mx-auto flex max-w-md flex-col items-center">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm"><FileUp className="h-5 w-5" /></span>
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white"><FileUp className="h-6 w-6" /></span>
                     <h3 className="text-xl font-extrabold tracking-tight">{activeToolName}</h3>
                   </div>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
@@ -791,7 +644,7 @@ export default function App() {
                     type="button"
                     onClick={openActiveFilePicker}
                     disabled={activePlatformTool !== 'text-to-pdf' && !pickerReady}
-                    className="mt-6 inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-full bg-indigo-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-700"
+                    className="mt-6 inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-[10px] bg-indigo-600 px-8 py-4 text-base font-semibold text-white transition hover:bg-indigo-700"
                   >
                     <Plus className="h-5 w-5" />
                     <span>{t.choose}</span>
@@ -1085,8 +938,9 @@ export default function App() {
           </div>
         </section>}
 
-        {isPdfToolPage && <section aria-label={tr('Tool navigation')} className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap gap-2">
+        {isPdfToolPage && <section aria-label={tr('Tool navigation')} className="mpb-wrap py-8">
+          <h2 className="mb-3 text-xl font-bold">{tr('All PDF Tools')}</h2>
+          <div className="flex gap-2 overflow-x-auto pb-2 sm:flex-wrap">
             {PLATFORM_TABS.map(({ id, label, icon: Icon }) => (
               <a key={id} href={`/${TOOLS_SEO[id].slug}/`} onClick={(event) => {
                 if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
@@ -1094,7 +948,7 @@ export default function App() {
                   selectPlatformTool(id);
                 }
               }} aria-current={activePlatformTool === id ? 'page' : undefined}
-                className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold ${activePlatformTool === id ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 hover:border-indigo-400 dark:border-slate-700'}`}>
+                className={`inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-[10px] border px-3 py-2 text-sm font-semibold ${activePlatformTool === id ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 hover:border-indigo-400 dark:border-slate-700'}`}>
                 <Icon className="h-3.5 w-3.5" /> {tr(label)}
               </a>
             ))}
@@ -1102,43 +956,11 @@ export default function App() {
         </section>}
         {isPdfToolPage && <ToolArticle tool={activePlatformTool} />}
 
-        {isHome && !isDirectory && <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
-          <h2 className="mb-4 text-2xl font-bold"><T text={"More document utilities"} /></h2>
-          <div className="flex flex-wrap gap-2">
-            {([['word-counter','Word Counter'],['char-counter','Character Counter'],['page-calculator','PDF Page Size Calculator'],['text-formatter','Text Formatter']] as const).map(([id, label]) =>
-              <button key={id} type="button" onClick={() => setActiveToolModal(id)} className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold hover:border-indigo-500 dark:border-slate-700">{tr(label)}</button>)}
-          </div>
-        </section>}
-
-        {/* How It Works */}
-        {isHome && !isDirectory && <section id="how-it-works" className="bg-slate-50 py-14 dark:bg-slate-900/40">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-10 text-center">
-              <h2 className="text-2xl font-bold sm:text-3xl">{tr('How MyPDFBuilder works')}</h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{tr('Everything runs directly in your browser with no account registration or software installation.')}</p>
-            </div>
-            <div className="grid gap-6 md:grid-cols-3">
-              {[
-                { step: '1', title: 'Choose a tool', desc: 'Select the tool for the document task and check the supported formats.' },
-                { step: '2', title: 'Select files and settings', desc: 'Choose or drop your files, then adjust the options available for that tool.' },
-                { step: '3', title: 'Convert and download', desc: 'Start the operation and review the downloaded result before sharing it.' },
-              ].map((item) => (
-                <div key={item.step} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-base font-extrabold text-white">{item.step}</span>
-                  <h3 className="mt-4 text-lg font-bold">{tr(item.title)}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{tr(item.desc)}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>}
-
-        {isHome && !isDirectory && <SharedFeatureGrid tr={tr} />}
         {isHome && !isDirectory && <RelatedGuides tr={tr} />}
         {/* FAQ */}
         {isHome && !isDirectory && <section id="faq" className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-          <h2 className="text-center text-2xl font-bold sm:text-3xl">{t.faq}</h2>
-          <p className="mt-3 text-center"><a href="/faq/" className="font-semibold text-indigo-600 dark:text-indigo-400">{tr('Frequently Asked Questions')}</a></p>
+          <h2 className="mpb-h2 text-center">{t.faq}</h2>
+          <p className="mt-3 text-center"><a href="/faq/" className="text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-400">{tr('All questions and answers')}</a></p>
           <div className="mt-8 space-y-3">
             {HOME_FAQ.map((item, idx) => {
               const isOpen = openFaqIdx === idx;
@@ -1156,7 +978,7 @@ export default function App() {
         </section>}
 
         {/* Contact */}
-        {isHome && !isDirectory && <section id="contact" className="bg-slate-50 py-14 dark:bg-slate-900/40">
+        {isHome && !isDirectory && <section id="contact" className="border-t border-slate-200 bg-slate-50 py-14 dark:border-slate-800 dark:bg-slate-900/40">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center gap-2.5">
@@ -1187,65 +1009,7 @@ export default function App() {
 
 
 
-      <footer className="border-t border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-950">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
-            <div>
-              <a href="/" aria-label="MyPDFBuilder" className="mpb-footer-brand inline-flex items-center gap-2.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-                <img src="/favicon.svg" alt="" width="40" height="40" loading="lazy" className="h-10 w-10 shrink-0" />
-                <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white"><T text={"MyPDF"} /><span className="text-indigo-600 dark:text-indigo-400"><T text={"Builder"} /></span></span>
-              </a>
-              <p className="mt-4 max-w-xs text-sm leading-6 text-slate-600 dark:text-slate-400">{tr('Browser tools for PDF, audio and video tasks. Selected files are processed locally in your browser.')}</p>
-              <label className="mt-5 block max-w-[13rem] text-xs font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">{tr('Language')}
-                <select aria-label={tr('Select language')} value={lang} onChange={(event) => setLang(event.target.value)} className="mt-2 block w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium normal-case tracking-normal dark:border-slate-700 dark:bg-slate-900">
-                  {Object.entries({ en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', hi: 'हिन्दी', pt: 'Português', zh: '中文', ar: 'العربية', ja: '日本語', ko: '한국어', ru: 'Русский', it: 'Italiano', tr: 'Türkçe', id: 'Indonesia', bn: 'বাংলা' }).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
-                </select>
-              </label>
-            </div>
-            <nav aria-label={tr('Navigation')}>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">{tr('Navigation')}</h3>
-              <ul className="mt-4 space-y-2.5 text-sm leading-5 text-slate-600 dark:text-slate-400">
-                <li><a href="/" className="hover:text-indigo-600">{tr('Home')}</a></li>
-                <li><a href="/tools/" className="hover:text-indigo-600">{tr('All PDF tools')}</a></li>
-                <li><a href="/tools/?category=organize" className="hover:text-indigo-600">{tr('Organize PDF')}</a></li>
-                <li><a href="/tools/?category=optimize" className="hover:text-indigo-600">{tr('Optimize PDF')}</a></li>
-                <li><a href="/tools/?category=convert" className="hover:text-indigo-600">{tr('Convert PDF')}</a></li>
-                <li><a href="/tools/?category=edit" className="hover:text-indigo-600">{tr('Edit PDF')}</a></li>
-                <li><a href="/audio-video-tools/" className="hover:text-indigo-600">{tr('Audio & Video')}</a></li>
-                <li><a href="/guides/" className="hover:text-indigo-600">{tr('PDF guides')}</a></li>
-                <li><a href="/faq/" className="hover:text-indigo-600">{tr('Frequently Asked Questions')}</a></li>
-                <li><a href="/contact/" className="hover:text-indigo-600">{tr('Contact')}</a></li>
-                <li><a href="/about/" className="hover:text-indigo-600">{tr('About')}</a></li>
-                <li><a href="/file-processing/" className="hover:text-indigo-600">{tr('File processing information')}</a></li>
-              </ul>
-            </nav>
-            <nav aria-label={tr('Explore PDF tools')}>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">{tr('Explore PDF tools')}</h3>
-              <ul className="mt-4 space-y-2.5 text-sm leading-5 text-slate-600 dark:text-slate-400">
-                <li><a href="/merge-pdf/" className="hover:text-indigo-600">{tr('Merge PDF')}</a></li>
-                <li><a href="/split-pdf/" className="hover:text-indigo-600">{tr('Split PDF')}</a></li>
-                <li><a href="/jpg-to-pdf/" className="hover:text-indigo-600">{tr('JPG to PDF')}</a></li>
-                <li><a href="/compress-pdf/" className="hover:text-indigo-600">{tr('Compress PDF')}</a></li>
-                <li><a href="/text-to-pdf/" className="hover:text-indigo-600">{tr('Text to PDF')}</a></li>
-              </ul>
-            </nav>
-            <nav aria-label={tr('Legal & Compliance')}>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">{tr('Legal & Compliance')}</h3>
-              <ul className="mt-4 space-y-2.5 text-sm leading-5 text-slate-600 dark:text-slate-400">
-                <li><a href="/privacy-policy/" className="hover:text-indigo-600">{tr('Privacy Policy')}</a></li>
-                <li><a href="/terms/" className="hover:text-indigo-600">{tr('Terms and Conditions')}</a></li>
-                <li><a href="/disclaimer/" className="hover:text-indigo-600">{tr('Disclaimer')}</a></li>
-                <li><button type="button" onClick={() => setLegalDoc('cookies')} className="hover:text-indigo-600">{tr('Cookie Policy')}</button></li>
-                <li><button type="button" onClick={() => window.dispatchEvent(new Event('mypdfbuilder:open-cookie-settings'))} className="hover:text-indigo-600">{tr('Cookie Settings')}</button></li>
-              </ul>
-            </nav>
-          </div>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-6 text-xs text-slate-500 dark:border-slate-800">
-            <p><T text={"&copy;"} />{" "}{new Date().getFullYear()}{" "}<T text={"MyPDFBuilder (mypdfbuilder.com)."} />{" "}{tr('All rights reserved.')}</p>
-            <p className="flex items-center gap-1.5"><Globe className="h-3.5 w-3.5" /> {tr('100% Client-Side Browser Processing')}</p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter tr={tr} lang={lang} onLanguage={setLang} onCookiePolicy={() => setLegalDoc('cookies')} onUtility={setActiveToolModal} />
 
       <LegalModal docType={legalDoc} language={lang} onClose={() => setLegalDoc(null)} />
       <AdditionalToolsModal

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('desktop tools menu groups links and supports keyboard dismissal', async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 900 });
-  await page.goto('/');
+  await page.goto('/tools/');
   await page.getByRole('button', { name: 'Reject Non-Essential' }).click();
   const trigger = page.locator('#all-tools-trigger');
   await trigger.click();

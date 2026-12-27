@@ -49,11 +49,11 @@ test('Audio and Video landing page filters tools and has dedicated routes', asyn
   await expect(page.locator('#tools a[href*="compress-audio"]')).toHaveCount(0);
   await page.getByRole('textbox', { name: 'Search audio and video tools' }).fill('');
   await page.getByRole('button', { name: 'Audio Tools', exact: true }).click();
-  await expect(page.locator('#tools a[href*="audio-video-tools/"]')).toHaveCount(4);
+  await expect(page.locator('#tools a[href*="audio-video-tools/"]')).toHaveCount(11);
   await page.getByRole('button', { name: 'Transcription & Subtitles', exact: true }).click();
   await expect(page.locator('#tools a[href*="audio-video-tools/"]')).toHaveCount(2);
   await page.getByRole('button', { name: 'Video Tools', exact: true }).click();
-  await expect(page.locator('#tools a[href*="audio-video-tools/"]')).toHaveCount(3);
+  await expect(page.locator('#tools a[href*="audio-video-tools/"]')).toHaveCount(7);
   const mediaAlias = await page.goto('/media/');
   expect(mediaAlias.status()).toBe(200);
   await expect(page.getByRole('heading', { name: 'Free Online Audio & Video Tools', level: 1 })).toBeVisible();

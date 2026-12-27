@@ -5,14 +5,14 @@ import { readFile } from 'node:fs/promises';
 test('homepage search and directory filters find working routes', async ({ page }) => {
   await page.goto('/');
   if (process.env.PREVIEW_SCREENSHOTS) { await page.getByRole('button', { name: 'Reject Non-Essential' }).click(); await page.screenshot({ path: `${process.env.PREVIEW_SCREENSHOTS}/mypdfbuilder-home-preview.png` }); await page.screenshot({ path: `${process.env.PREVIEW_SCREENSHOTS}/mypdfbuilder-full-preview.png`, fullPage: true }); }
-  await expect(page.getByRole('heading', { name: 'Everything You Need to Work with PDFs' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'One clean workspace for PDF, Audio & Video files.' })).toBeVisible();
   await page.getByRole('searchbox', { name: 'Search PDF tools' }).fill('combine');
   await expect(page.locator('#tools').getByRole('link', { name: /Merge PDF/ })).toBeVisible();
   await expect(page.locator('#tools').getByRole('link', { name: /Split PDF/ })).toHaveCount(0);
   await page.goto('/tools/?category=optimize');
   await expect(page.getByRole('button', { name: 'Optimize PDF' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#tools').getByRole('link', { name: /Compress PDF/ })).toBeVisible();
-  await page.getByRole('button', { name: 'All Tools' }).click();
+  await page.getByRole('button', { name: 'All Tools', exact: true }).click();
   await page.locator('#tools').getByRole('link', { name: /Merge PDF/ }).click();
   await expect(page).toHaveURL(/\/merge-pdf\//);
 });

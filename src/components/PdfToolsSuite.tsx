@@ -1,6 +1,6 @@
 import { T } from './SiteTranslation';
 import React, { useEffect, useRef, useState } from 'react';
-import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib';
+import { PDFDocument, StandardFonts, degrees } from 'pdf-lib';
 import JSZip from 'jszip';
 import type * as XLSX from 'xlsx';
 import { translate } from '../data/i18n';
@@ -9,6 +9,8 @@ import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { CropPreview, FULL_CROP, type CropRect } from './CropPreview';
 import { PdfTextEditor, type TextAnnotation } from './PdfTextEditor';
 import { drawEditorText } from '../utils/pdfEditorText';
+import { createTextPdf, type TextBlock } from '../utils/textDocument';
+import { buildPptx, type PptxPage } from '../utils/pptx';
 import {
   Presentation,
   ShieldCheck,
@@ -402,7 +404,6 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
     setBusy(true);
     setStatus(null);
     try {
-      const { jsPDF } = await import('jspdf');
       const parsed = new DOMParser().parseFromString(htmlInput, 'text/html');
       const plain = (parsed.body.textContent || '').trim();
       if (!plain) {
@@ -410,17 +411,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
         setBusy(false);
         return;
       }
-      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-      const lines = doc.splitTextToSize(plain, 170);
-      let y = 20;
-      for (const line of lines) {
-        if (y > 275) {
-          doc.addPage();
-          y = 20;
-        }
-        doc.text(line, 20, y);
-        y += 7;
-      }
+      const doc = await createTextPdf([{ text: plain }], { width: 210, height: 297, margin: 20 });
       doc.save('html-mypdfbuilder.pdf');
       setStatus({ type: 'success', msg: 'Converted HTML content to html-mypdfbuilder.pdf.' });
     } catch (e) {
@@ -868,15 +859,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
               type="button"
               onClick={async () => {
                 if (!wordText.trim()) return;
-                const { jsPDF } = await import('jspdf');
-                const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-                const lines = doc.splitTextToSize(wordText.trim(), 170);
-                let y = 20;
-                lines.forEach((l: string) => {
-                  if (y > 275) { doc.addPage(); y = 20; }
-                  doc.text(l, 20, y);
-                  y += 7;
-                });
+                const doc = await createTextPdf([{ text: wordText.trim() }], { width: 210, height: 297, margin: 20 });
                 doc.save(wordFilename);
                 setStatus({ type: 'success', msg: `Generated "${wordFilename}".` });
               }}
@@ -930,19 +913,11 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
             type="button"
             disabled={!pptxSlides.length}
             onClick={async () => {
-              const { jsPDF } = await import('jspdf');
-              const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [297, 167] });
-              pptxSlides.forEach((paras, idx) => {
-                if (idx > 0) doc.addPage([297, 167], 'landscape');
-                doc.setFont('helvetica', 'bold'); doc.setFontSize(18);
-                doc.text(doc.splitTextToSize(paras[0] || `Slide ${idx + 1}`, 260), 18, 24);
-                doc.setFont('helvetica', 'normal'); doc.setFontSize(12);
-                let y = 44;
-                paras.slice(1).forEach((p) => {
-                  doc.splitTextToSize('• ' + p, 260).forEach((wl: string) => { if (y < 152) { doc.text(wl, 18, y); y += 7; } });
-                  y += 2;
-                });
-              });
+              const blocks = pptxSlides.flatMap((paras, idx): TextBlock[] => [
+                { text: paras[0] || `Slide ${idx + 1}`, size: 18, bold: true, gapAfter: 6, newPage: true },
+                ...paras.slice(1).map((p) => ({ text: '• ' + p, size: 12, gapAfter: 2 })),
+              ]);
+              const doc = await createTextPdf(blocks, { width: 297, height: 167, margin: 16 });
               doc.save(pptxOutName);
               setStatus({ type: 'success', msg: `Generated "${pptxOutName}".` });
             }}
@@ -980,22 +955,14 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
             onClick={async () => {
               if (!excelWb) return;
               const XLSX = await import('xlsx');
-              const { jsPDF } = await import('jspdf');
-              const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-              excelWb.SheetNames.forEach((name, sIdx) => {
-                if (sIdx > 0) doc.addPage('a4', 'landscape');
-                const rows = XLSX.utils.sheet_to_json<unknown[]>(excelWb.Sheets[name], { header: 1 });
-                doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.text(`Sheet: ${name}`, 14, 16);
-                doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
-                let y = 24;
-                rows.slice(0, 500).forEach((row) => {
-                  const line = (Array.isArray(row) ? row : []).map((c) => String(c ?? '')).join('  |  ');
-                  doc.splitTextToSize(line || ' ', 268).forEach((wl: string) => {
-                    if (y > 195) { doc.addPage('a4', 'landscape'); y = 16; }
-                    doc.text(wl, 14, y); y += 5.5;
-                  });
-                });
-              });
+              const blocks = excelWb.SheetNames.flatMap((name): TextBlock[] => [
+                { text: `Sheet: ${name}`, size: 13, bold: true, gapAfter: 2, newPage: true },
+                ...XLSX.utils.sheet_to_json<unknown[]>(excelWb.Sheets[name], { header: 1 }).map((row) => ({
+                  text: (Array.isArray(row) ? row : []).map((c) => String(c ?? '')).join('  |  '),
+                  size: 9,
+                })),
+              ]);
+              const doc = await createTextPdf(blocks, { width: 297, height: 210, margin: 14 });
               doc.save(excelOutName);
               setStatus({ type: 'success', msg: `Generated "${excelOutName}".` });
             }}
@@ -1022,7 +989,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                 const escXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
                 const pdfjsLib = await loadPdfJs();
                 const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await p2wFile.arrayBuffer()) }).promise;
-                const maxP = Math.min(pdf.numPages, 200);
+                const maxP = pdf.numPages;
                 let bodyXml = '';
                 for (let p = 1; p <= maxP; p++) {
                   const page = await pdf.getPage(p);
@@ -1065,7 +1032,7 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                 const XLSX = await import('xlsx');
                 const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await p2xFile.arrayBuffer()) }).promise;
                 const wb = XLSX.utils.book_new();
-                const maxP = Math.min(pdf.numPages, 200);
+                const maxP = pdf.numPages;
                 for (let p = 1; p <= maxP; p++) {
                   const page = await pdf.getPage(p);
                   const content = await page.getTextContent();
@@ -1108,30 +1075,19 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                 const pdfjsLib = await loadPdfJs();
                 const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await p2pFile.arrayBuffer()) }).promise;
                 const maxP = Math.min(pdf.numPages, 60);
-                const zip = new JSZip();
-                const media = zip.folder('ppt')!.folder('media')!;
-                const slidesFolder = zip.folder('ppt')!.folder('slides')!;
-                const slideRels = slidesFolder.folder('_rels')!;
-                let ctOverrides = '', presSlideIds = '', presRels = '';
+                const slides: PptxPage[] = [];
                 for (let p = 1; p <= maxP; p++) {
                   const page = await pdf.getPage(p);
                   const vp = page.getViewport({ scale: 1.5 });
                   const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
                   await page.render({ canvas: c, canvasContext: c.getContext('2d')!, viewport: vp }).promise;
-                  media.file(`slide${p}.jpg`, c.toDataURL('image/jpeg', 0.88).split(',')[1], { base64: true });
-                  slidesFolder.file(`slide${p}.xml`, `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:pic><p:nvPicPr><p:cNvPr id="2" name="Slide${p}"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="9144000" cy="6858000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic></p:spTree></p:cSld></p:sld>`);
-                  slideRels.file(`slide${p}.xml.rels`, `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/slide${p}.jpg"/></Relationships>`);
-                  ctOverrides += `<Override PartName="/ppt/slides/slide${p}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`;
-                  presSlideIds += `<p:sldId id="${255 + p}" r:id="rId${p}"/>`;
-                  presRels += `<Relationship Id="rId${p}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${p}.xml"/>`;
+                  slides.push({ jpegBase64: c.toDataURL('image/jpeg', 0.88).split(',')[1], width: c.width, height: c.height });
                 }
-                zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>${ctOverrides}</Types>`);
-                zip.folder('_rels')!.file('.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/></Relationships>');
-                zip.folder('ppt')!.file('presentation.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:sldIdLst>${presSlideIds}</p:sldIdLst><p:sldSz cx="9144000" cy="6858000" type="screen4x3"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`);
-                zip.folder('ppt')!.folder('_rels')!.file('presentation.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${presRels}</Relationships>`);
-                const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
+                const blob = await buildPptx(slides);
                 downloadBlob(blob, p2pFile.name.replace(/\.pdf$/i, '') + '.pptx');
-                setStatus({ type: 'success', msg: `Generated ${maxP} slide(s) in .pptx.` });
+                setStatus({ type: 'success', msg: maxP < pdf.numPages
+                  ? `Only the first ${maxP} of ${pdf.numPages} pages were converted. Split the PDF to convert the rest.`
+                  : `Generated ${maxP} slide(s) in .pptx.` });
               } catch (error) {
                 setStatus({ type: 'error', msg: error instanceof Error ? error.message : 'Could not convert the PDF.' });
               } finally { setBusy(false); }
@@ -1283,15 +1239,15 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                       if (editWatermark.trim() || watermarkImage) {
                         const watermarkFace = await doc.embedFont(watermarkFont === 'Times' ? StandardFonts.TimesRomanBold : watermarkFont === 'Courier' ? StandardFonts.CourierBold : StandardFonts.HelveticaBold);
                         const image = watermarkImage ? (watermarkImage.type === 'image/png' ? await doc.embedPng(await watermarkImage.arrayBuffer()) : await doc.embedJpg(await watermarkImage.arrayBuffer())) : null;
-                        const color = watermarkColor.slice(1);
-                        const ink = rgb(parseInt(color.slice(0,2),16)/255, parseInt(color.slice(2,4),16)/255, parseInt(color.slice(4,6),16)/255);
+                        const texts: TextAnnotation[] = [];
                         doc.getPages().forEach((p, index) => {
                           if (watermarkPages === 'current' && index !== editPage - 1) return;
                           const sz = p.getSize();
                           const y = sz.height * (watermarkPosition === 'top' ? .85 : watermarkPosition === 'bottom' ? .15 : .45);
-                          if (editWatermark.trim()) p.drawText(editWatermark.trim(), { x: sz.width * 0.2, y, size: watermarkSize, font: watermarkFace, color: ink, opacity: watermarkOpacity/100, rotate: degrees(watermarkAngle) });
+                          if (editWatermark.trim()) texts.push({ id: index, page: index + 1, text: editWatermark.trim(), x: sz.width * 0.2, y, size: watermarkSize, color: watermarkColor, rotation: watermarkAngle });
                           if (image) { const width = sz.width * .4; p.drawImage(image, { x: sz.width*.2, y: y - sz.height*.05, width, height: width*image.height/image.width, opacity: watermarkOpacity/100, rotate: degrees(watermarkAngle) }); }
                         });
+                        for (const text of texts) await drawEditorText(doc, watermarkFace, text, watermarkOpacity/100);
                       }
                       downloadBlob(createPdfBlob(await doc.save()), `edited-${editFile.name}`);
                       setStatus({ type: 'success', msg: `Saved edited-${editFile.name}.` });

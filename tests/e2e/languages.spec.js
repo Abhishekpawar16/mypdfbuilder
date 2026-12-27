@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('each offered language translates navigation and tool instructions and persists across routes', async ({ page }) => {
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 1600, height: 900 });
-  await page.goto('/');
+  await page.goto('/tools/');
   await page.getByRole('button', { name: 'Reject Non-Essential' }).click();
   const select = page.locator('header select').first();
   const englishMenu = await page.locator('#all-tools-trigger').innerText();
@@ -14,7 +14,7 @@ test('each offered language translates navigation and tool instructions and pers
     await page.goto('/jpg-to-pdf/');
     await expect(page.locator('html')).toHaveAttribute('lang', language);
     await expect(page.locator('article')).not.toContainText('Combine photos or screenshots into a PDF with one image per page.');
-    await page.goto('/');
+    await page.goto('/tools/');
   }
 });
 

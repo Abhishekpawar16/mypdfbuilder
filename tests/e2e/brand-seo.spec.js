@@ -6,7 +6,7 @@ test('homepage exposes consistent brand signals and core tool links in HTML', as
   const html = await response.text();
   expect(html).toContain('<title>MyPDFBuilder – Free Online Client-Side PDF Tools &amp; Text to PDF Converter</title>');
   expect(html).toContain('rel="canonical" href="https://mypdfbuilder.com/"');
-  expect(html).toContain('<h1>MyPDFBuilder – Everything You Need to Work with PDFs</h1>');
+  expect(html).toContain('<h1>One clean workspace for PDF, Audio &amp; Video files.</h1>');
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const website = schema['@graph'].find(item => item['@type'] === 'WebSite');
   expect(website).toMatchObject({ name: 'MyPDFBuilder', url: 'https://mypdfbuilder.com/', alternateName: ['mypdfbuilder', 'MyPDFBuilder.com'] });
@@ -15,7 +15,7 @@ test('homepage exposes consistent brand signals and core tool links in HTML', as
   }
   await page.goto('/');
   await expect(page).toHaveTitle('MyPDFBuilder – Free Online Client-Side PDF Tools & Text to PDF Converter');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('MyPDFBuilder – Everything You Need to Work with PDFs');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('One clean workspace for PDF, Audio & Video files.');
 });
 
 test('FAQ is a standalone canonical page with useful answers', async ({ request }) => {

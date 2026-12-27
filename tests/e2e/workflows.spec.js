@@ -344,7 +344,7 @@ test('PDF and media landing pages share the feature content and footer language 
   await footerLanguage.selectOption('es');
   await expect(page.locator('header select').first()).toHaveValue('es');
   await page.goto('/audio-video-tools/');
-  await expect(page.getByRole('heading', { name: 'Why choose MyPDFBuilder?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Private processing on your device' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Related articles' })).toBeVisible();
   await expect(page.locator('main details')).toHaveCount(9);
 });

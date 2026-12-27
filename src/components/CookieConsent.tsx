@@ -67,10 +67,10 @@ export const CookieConsent: React.FC<CookieConsentProps> = ({ onOpenCookiePolicy
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 rounded-lg bg-indigo-50 p-2 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">
+          <div className="mt-0.5 hidden rounded-lg bg-indigo-50 p-2 sm:block text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">
             <Cookie className="h-5 w-5" />
           </div>
-          <div className="text-sm text-slate-600 dark:text-slate-300">
+          <div className="text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
             <p className="font-semibold text-slate-900 dark:text-white">{tr('Your Privacy & Cookie Preferences')}</p>
             <p className="mt-1 leading-relaxed">
               {tr('Essential storage keeps the site working. Analytics and advertising are inactive. Optional categories stay off unless you enable them.')}{' '}

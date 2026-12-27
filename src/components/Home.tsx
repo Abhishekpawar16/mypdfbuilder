@@ -6,8 +6,8 @@ import { T } from './SiteTranslation';
 type Translate = (phrase: string) => string;
 
 const DEMOS = {
-  pdf: { tab: 'Merge PDF', icon: Layers, title: 'Drop PDF files to merge', text: 'Preview: combine multiple documents in exact order.', button: 'Try Merge PDF Preview', href: '/merge-pdf/' },
-  media: { tab: 'Video to MP3', icon: Film, title: 'Drop a video to extract its audio', text: 'Preview: save the sound track in a format your browser supports.', button: 'Try Audio Extraction', href: '/audio-video-tools/extract-audio/' },
+  pdf: { tab: 'Merge PDF', icon: Layers, title: 'Drop PDF files to merge', text: 'Combine multiple documents in exact order.', button: 'Try Merge PDF', href: '/merge-pdf/' },
+  media: { tab: 'Extract Audio', icon: Film, title: 'Drop a video to extract its audio', text: 'Save the sound track in a format your browser supports.', button: 'Try Audio Extraction', href: '/audio-video-tools/extract-audio/' },
 };
 
 function DemoCard({ tr, onMergeDrop }: { tr: Translate; onMergeDrop: (files: File[]) => void }) {
@@ -16,7 +16,7 @@ function DemoCard({ tr, onMergeDrop }: { tr: Translate; onMergeDrop: (files: Fil
   return <div className="overflow-hidden rounded-[20px] border border-slate-200 bg-white shadow-[0_24px_50px_-20px_rgb(15_23_42/0.18)] dark:border-slate-800 dark:bg-slate-900">
     <div className="flex h-[67px] items-center justify-between border-b border-slate-100 px-5 dark:border-slate-800">
       <span aria-hidden="true" className="flex gap-2"><i className="h-3 w-3 rounded-full bg-rose-400" /><i className="h-3 w-3 rounded-full bg-amber-400" /><i className="h-3 w-3 rounded-full bg-emerald-400" /></span>
-      <div role="group" aria-label={tr('Choose a preview')} className="flex rounded-[10px] bg-slate-100 p-1 dark:bg-slate-800">
+      <div role="group" aria-label={tr('Choose a tool')} className="flex rounded-[10px] bg-slate-100 p-1 dark:bg-slate-800">
         {(Object.keys(DEMOS) as (keyof typeof DEMOS)[]).map((key) => <button key={key} type="button" aria-pressed={mode === key} onClick={() => setMode(key)} className={`h-7 rounded-lg px-3.5 text-sm font-semibold ${mode === key ? 'bg-white text-ink shadow-sm dark:bg-slate-600 dark:text-white' : 'font-medium text-slate-500 dark:text-slate-400'}`}>{tr(DEMOS[key].tab)}</button>)}
       </div>
     </div>
@@ -116,20 +116,20 @@ const STEPS: [string, string][] = [
 export function Home({ tr, onMergeDrop }: { tr: Translate; onMergeDrop: (files: File[]) => void }) {
   return <>
     <section className="mpb-grid-bg border-b border-slate-200 dark:border-slate-800">
-      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.96fr)] lg:px-10 lg:py-[70px] xl:grid-cols-[minmax(0,1fr)_638px]">
+      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.96fr)] lg:px-10 lg:py-[70px] min-[1400px]:grid-cols-[minmax(0,1fr)_638px]">
         <div>
-          <p className="inline-flex h-8 items-center gap-2.5 rounded-full border border-indigo-100 bg-indigo-50 px-3.5 text-sm font-semibold text-indigo-600 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-300"><i aria-hidden="true" className="h-2 w-2 rounded-full bg-indigo-600" />{tr('Unified File-Processing Preview')}</p>
-          <h1 className="mt-[34px] max-w-[660px] text-[2.5rem] font-extrabold leading-none [text-wrap:wrap] sm:text-6xl">{tr('One clean workspace for PDF, Audio & Video files.')}</h1>
+          <p className="inline-flex h-8 items-center gap-2.5 rounded-full border border-indigo-100 bg-indigo-50 px-3.5 text-sm font-semibold text-indigo-600 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-300"><i aria-hidden="true" className="h-2 w-2 rounded-full bg-indigo-600" />{tr('Unified File Processing')}</p>
+          <h1 className="mt-[34px] max-w-[660px] text-[2.5rem] font-extrabold leading-none [text-wrap:wrap] sm:text-6xl lg:text-5xl lg:leading-none min-[1360px]:text-6xl min-[1360px]:leading-none">{tr('One clean workspace for PDF, Audio & Video files.')}</h1>
           <p className="mt-8 max-w-[620px] text-lg leading-8 text-slate-600 sm:text-[22px] sm:leading-[35px] dark:text-slate-300">{tr('Convert, compress, organize, and extract media without bouncing between cluttered tools. Built with a unified design system across both product suites.')}</p>
-          <div className="mt-10 flex flex-col gap-[15px] sm:flex-row">
-            <a href="/tools/" className="inline-flex h-[57px] items-center justify-center gap-3 rounded-xl bg-indigo-600 px-[26px] text-lg font-semibold text-white shadow-lg shadow-indigo-600/20 hover:bg-indigo-700"><FileText className="h-5 w-5" aria-hidden="true" />{tr('Explore PDF Tools')}</a>
-            <a href="/audio-video-tools/" className="inline-flex h-[57px] items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-[26px] text-lg font-semibold text-ink shadow-sm hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-white"><Film className="h-5 w-5 text-media-600" aria-hidden="true" />{tr('Explore Audio & Video')}</a>
+          <div className="mt-10 flex flex-col gap-[15px] sm:flex-row sm:flex-wrap">
+            <a href="/tools/" className="inline-flex h-[57px] items-center justify-center gap-3 rounded-xl bg-indigo-600 whitespace-nowrap px-[26px] text-lg font-semibold text-white shadow-lg shadow-indigo-600/20 hover:bg-indigo-700"><FileText className="h-5 w-5" aria-hidden="true" />{tr('Explore PDF Tools')}</a>
+            <a href="/audio-video-tools/" className="inline-flex h-[57px] items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white whitespace-nowrap px-[26px] text-lg font-semibold text-ink shadow-sm hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-white"><Film className="h-5 w-5 text-media-600" aria-hidden="true" />{tr('Explore Audio & Video')}</a>
           </div>
         </div>
         <div className="min-w-0"><DemoCard tr={tr} onMergeDrop={onMergeDrop} /><FlowCard tr={tr} /></div>
       </div>
     </section>
-    <a href="#contact" className="fixed bottom-4 end-4 z-30 inline-flex h-[45px] items-center gap-2.5 rounded-full bg-ink px-3 sm:bottom-6 sm:end-6 sm:px-5 font-bold text-white shadow-lift hover:bg-slate-800 dark:bg-slate-700"><MessageCircle className="h-5 w-5" aria-hidden="true" /><span className="sr-only sm:not-sr-only">{tr('Connect')}</span></a>
+    <a href="#contact" className="fixed bottom-4 end-4 z-30 inline-flex h-[45px] items-center gap-2.5 rounded-full bg-ink px-3 sm:bottom-6 sm:end-6 sm:px-5 font-bold text-white shadow-lift hover:bg-slate-800 dark:bg-slate-700"><MessageCircle className="h-5 w-5" aria-hidden="true" /><span className="sr-only sm:not-sr-only">{tr('Contact')}</span></a>
     <Products tr={tr} />
     <Popular tr={tr} />
     <section className="border-y border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40">

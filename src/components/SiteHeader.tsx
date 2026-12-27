@@ -1,5 +1,5 @@
-import { useState, type ReactNode, type RefObject } from 'react';
-import { ChevronDown, FileText, Film, Globe, Grid3X3, LogIn, Menu, Moon, Palette, Sun, X } from 'lucide-react';
+import type { ReactNode, RefObject } from 'react';
+import { ChevronDown, FileText, Film, Globe, Grid3X3, Menu, Moon, Palette, Sun, X } from 'lucide-react';
 import { Logo } from './brand/Logo';
 import { SiteSearch } from './SiteSearch';
 import { MEDIA_GROUPS, PDF_GROUPS } from '../data/catalog';
@@ -44,7 +44,6 @@ function ProductSwitcher({ product, tr, className }: { product: Product; tr: Pro
 
 export function SiteHeader(props: Props) {
   const { product, tr } = props;
-  const [loginNote, setLoginNote] = useState(false);
   const language = <span className="relative inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[10px] border border-slate-200 px-3 text-sm font-semibold text-slate-700 focus-within:border-indigo-500 dark:border-slate-700 dark:text-slate-200">
     <Globe className="h-4 w-4 text-slate-400" aria-hidden="true" />{props.lang.toUpperCase()}<ChevronDown className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
     <select aria-label={tr('Select language')} value={props.lang} onChange={(event) => props.onLanguage(event.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
@@ -61,10 +60,6 @@ export function SiteHeader(props: Props) {
         <SiteSearch tr={tr} />
         <div className="max-[419px]:hidden">{language}</div>
         <button type="button" aria-label={props.darkMode ? tr('Switch to light mode') : tr('Switch to dark mode')} onClick={props.onToggleTheme} className={iconButton}>{props.darkMode ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}</button>
-        <div className="relative hidden lg:block">
-          <button type="button" aria-expanded={loginNote} onClick={() => setLoginNote((open) => !open)} onBlur={() => setLoginNote(false)} className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-[10px] border border-slate-200 px-4 text-[15px] font-semibold text-ink hover:border-slate-400 dark:border-slate-700 dark:text-white"><LogIn className="h-4 w-4" aria-hidden="true" />{tr('Log in')}</button>
-          {loginNote && <p role="status" className="absolute end-0 top-full z-50 mt-2 w-60 rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-600 shadow-lift dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">{tr('Accounts are not available yet. Every tool works without signing in.')}</p>}
-        </div>
         <button type="button" id="mobile-tools-trigger" aria-label={tr('All PDF Tools')} aria-expanded={props.allOpen} aria-controls="all-tools-menu" onClick={() => props.onAll('mobile-tools-trigger')} className={`${iconButton} max-[359px]:hidden lg:hidden`}><Grid3X3 className="h-[18px] w-[18px]" /></button>
         <button type="button" id="mobile-menu-trigger" aria-label={tr('Toggle navigation menu')} aria-expanded={props.mobileOpen} onClick={props.onMobile} className={`${iconButton} lg:hidden`}>{props.mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
       </div>

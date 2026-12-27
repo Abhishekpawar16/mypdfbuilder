@@ -10,6 +10,7 @@ import { CropPreview, FULL_CROP, type CropRect } from './CropPreview';
 import { PdfTextEditor, type TextAnnotation } from './PdfTextEditor';
 import { drawEditorText } from '../utils/pdfEditorText';
 import { createTextPdf, type TextBlock } from '../utils/textDocument';
+import { buildPptx, type PptxPage } from '../utils/pptx';
 import {
   Presentation,
   ShieldCheck,
@@ -1074,28 +1075,15 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
                 const pdfjsLib = await loadPdfJs();
                 const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await p2pFile.arrayBuffer()) }).promise;
                 const maxP = Math.min(pdf.numPages, 60);
-                const zip = new JSZip();
-                const media = zip.folder('ppt')!.folder('media')!;
-                const slidesFolder = zip.folder('ppt')!.folder('slides')!;
-                const slideRels = slidesFolder.folder('_rels')!;
-                let ctOverrides = '', presSlideIds = '', presRels = '';
+                const slides: PptxPage[] = [];
                 for (let p = 1; p <= maxP; p++) {
                   const page = await pdf.getPage(p);
                   const vp = page.getViewport({ scale: 1.5 });
                   const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
                   await page.render({ canvas: c, canvasContext: c.getContext('2d')!, viewport: vp }).promise;
-                  media.file(`slide${p}.jpg`, c.toDataURL('image/jpeg', 0.88).split(',')[1], { base64: true });
-                  slidesFolder.file(`slide${p}.xml`, `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:pic><p:nvPicPr><p:cNvPr id="2" name="Slide${p}"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="9144000" cy="6858000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic></p:spTree></p:cSld></p:sld>`);
-                  slideRels.file(`slide${p}.xml.rels`, `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/slide${p}.jpg"/></Relationships>`);
-                  ctOverrides += `<Override PartName="/ppt/slides/slide${p}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`;
-                  presSlideIds += `<p:sldId id="${255 + p}" r:id="rId${p}"/>`;
-                  presRels += `<Relationship Id="rId${p}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${p}.xml"/>`;
+                  slides.push({ jpegBase64: c.toDataURL('image/jpeg', 0.88).split(',')[1], width: c.width, height: c.height });
                 }
-                zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>${ctOverrides}</Types>`);
-                zip.folder('_rels')!.file('.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/></Relationships>');
-                zip.folder('ppt')!.file('presentation.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:sldIdLst>${presSlideIds}</p:sldIdLst><p:sldSz cx="9144000" cy="6858000" type="screen4x3"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`);
-                zip.folder('ppt')!.folder('_rels')!.file('presentation.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${presRels}</Relationships>`);
-                const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
+                const blob = await buildPptx(slides);
                 downloadBlob(blob, p2pFile.name.replace(/\.pdf$/i, '') + '.pptx');
                 setStatus({ type: 'success', msg: maxP < pdf.numPages
                   ? `Only the first ${maxP} of ${pdf.numPages} pages were converted. Split the PDF to convert the rest.`

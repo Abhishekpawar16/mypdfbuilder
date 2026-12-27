@@ -62,3 +62,14 @@ test('PDF to PowerPoint says when pages were left out', async ({ page }) => {
   await download(page, /Convert PDF to PowerPoint/);
   await expect(page.getByText('Only the first 60 of 61 pages were converted.', { exact: false })).toBeVisible();
 });
+
+test('PDF to PowerPoint writes a complete package that keeps the page shape', async ({ page }) => {
+  await page.goto('/pdf-to-powerpoint/');
+  await input(page).setInputFiles({ name: 'two.pdf', mimeType: 'application/pdf', buffer: await textPdf(2) });
+  const pptx = await JSZip.loadAsync(await download(page, /Convert PDF to PowerPoint/));
+  for (const part of ['ppt/slideMasters/slideMaster1.xml', 'ppt/slideLayouts/slideLayout1.xml', 'ppt/theme/theme1.xml', 'ppt/slides/slide2.xml']) {
+    expect(pptx.file(part), part).not.toBeNull();
+  }
+  // The test pages are square, so the slide must be square too.
+  expect(await pptx.file('ppt/presentation.xml').async('string')).toContain('cx="9144000" cy="9144000"');
+});

@@ -1226,7 +1226,6 @@
   "Save the sound track in a format your browser supports.": "ブラウザー対応の形式で音声を保存します。",
   "Try Merge PDF": "PDF結合を試す",
   "Try Audio Extraction": "音声抽出を試す",
-  "Unified File Processing": "ファイル処理をまとめて",
   "Audio & video tools": "音声・動画ツール",
   "No tool matches that. Try a file type such as PDF or WAV.": "該当するツールがありません。PDF や WAV などのファイル形式で検索してください。",
   "Products": "製品",
@@ -1237,5 +1236,6 @@
   "Convert, cut, merge and inspect sound files.": "音声ファイルの変換、カット、結合、確認。",
   "Compress, convert, trim and inspect clips.": "動画の圧縮、変換、トリミング、確認。",
   "Convert subtitle files between SRT and WebVTT.": "字幕ファイルを SRT と WebVTT の間で変換。",
-  "All questions and answers": "すべての質問と回答"
+  "All questions and answers": "すべての質問と回答",
+  "Available worldwide in 15 languages": "世界中で15言語に対応"
 }

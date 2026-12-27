@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { FileText, Film, Layers, MessageCircle, Play, Search } from 'lucide-react';
 import { findTool, MEDIA_GROUPS, PDF_GROUPS, ALL_TOOLS, type CatalogGroup } from '../data/catalog';
 import { T } from './SiteTranslation';
+import { GlobeArt } from './brand/Globe';
 
 type Translate = (phrase: string) => string;
 
@@ -115,10 +116,14 @@ const STEPS: [string, string][] = [
 
 export function Home({ tr, onMergeDrop }: { tr: Translate; onMergeDrop: (files: File[]) => void }) {
   return <>
-    <section className="mpb-grid-bg border-b border-slate-200 dark:border-slate-800">
+    <section className="mpb-grid-bg relative isolate overflow-hidden border-b border-slate-200 dark:border-slate-800">
+      <GlobeArt className="pointer-events-none absolute -bottom-52 -start-40 -z-10 h-[520px] w-[520px] text-indigo-600 opacity-[0.09] [stroke-width:.35] dark:text-indigo-300" />
       <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.96fr)] lg:px-10 lg:py-[70px] min-[1400px]:grid-cols-[minmax(0,1fr)_638px]">
         <div>
-          <p className="inline-flex h-8 items-center gap-2.5 rounded-full border border-indigo-100 bg-indigo-50 px-3.5 text-sm font-semibold text-indigo-600 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-300"><i aria-hidden="true" className="h-2 w-2 rounded-full bg-indigo-600" />{tr('Unified File Processing')}</p>
+          <p className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-indigo-100 bg-white py-1.5 pe-4 ps-1.5 text-sm font-semibold text-indigo-700 shadow-sm dark:border-indigo-900 dark:bg-slate-900 dark:text-indigo-300">
+            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-media-600 text-white"><GlobeArt className="h-6 w-6 [stroke-width:5]" /></span>
+            {tr('Available worldwide in 15 languages')}
+          </p>
           <h1 className="mt-[34px] max-w-[660px] text-[2.5rem] font-extrabold leading-none [text-wrap:wrap] sm:text-6xl lg:text-5xl lg:leading-none min-[1360px]:text-6xl min-[1360px]:leading-none">{tr('One clean workspace for PDF, Audio & Video files.')}</h1>
           <p className="mt-8 max-w-[620px] text-lg leading-8 text-slate-600 sm:text-[22px] sm:leading-[35px] dark:text-slate-300">{tr('Convert, compress, organize, and extract media without bouncing between cluttered tools. Built with a unified design system across both product suites.')}</p>
           <div className="mt-10 flex flex-col gap-[15px] sm:flex-row sm:flex-wrap">

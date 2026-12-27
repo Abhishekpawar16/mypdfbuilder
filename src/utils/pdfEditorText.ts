@@ -1,7 +1,10 @@
-import { degrees, rgb, type PDFDocument, type PDFFont } from 'pdf-lib';
+import { degrees, rgb, type PDFDocument, type PDFFont, type PDFImage } from 'pdf-lib';
 import type { TextAnnotation } from '../components/PdfTextEditor';
 
-export async function drawEditorText(doc: PDFDocument, font: PDFFont, annotation: TextAnnotation) {
+// Reused so a repeated watermark is embedded once per document, not once per page.
+const textImages = new WeakMap<PDFDocument, Map<string, PDFImage>>();
+
+export async function drawEditorText(doc: PDFDocument, font: PDFFont, annotation: TextAnnotation, opacity = 1) {
   const { text, x, y, size, color, rotation, page } = annotation;
   const target = doc.getPage(page - 1);
   try {
@@ -27,20 +30,27 @@ export async function drawEditorText(doc: PDFDocument, font: PDFFont, annotation
     context.fillStyle = color;
     context.textBaseline = 'alphabetic';
     context.fillText(text, padding, padding + ascent);
-    const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Could not render this text.')), 'image/png'));
-    const image = await doc.embedPng(await blob.arrayBuffer());
+    const cache = textImages.get(doc) ?? new Map<string, PDFImage>();
+    textImages.set(doc, cache);
+    const key = JSON.stringify([text, size, color]);
+    let image = cache.get(key);
+    if (!image) {
+      const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Could not render this text.')), 'image/png'));
+      image = await doc.embedPng(await blob.arrayBuffer());
+      cache.set(key, image);
+    }
     const radians = rotation * Math.PI / 180;
     const dx = -padding, dy = -descent - padding;
     target.drawImage(image, {
       x: x + dx * Math.cos(radians) - dy * Math.sin(radians),
       y: y + dx * Math.sin(radians) + dy * Math.cos(radians),
-      width, height, rotate: degrees(rotation),
+      width, height, rotate: degrees(rotation), opacity,
     });
     return;
   }
   const hex = color.slice(1);
   target.drawText(text, {
-    x, y, size, font, rotate: degrees(rotation),
+    x, y, size, font, rotate: degrees(rotation), opacity,
     color: rgb(parseInt(hex.slice(0, 2), 16) / 255, parseInt(hex.slice(2, 4), 16) / 255, parseInt(hex.slice(4, 6), 16) / 255),
   });
 }

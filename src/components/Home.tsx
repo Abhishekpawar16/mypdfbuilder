@@ -3,6 +3,7 @@ import { FileText, Film, Layers, MessageCircle, Play, Search } from 'lucide-reac
 import { findTool, MEDIA_GROUPS, PDF_GROUPS, ALL_TOOLS, type CatalogGroup } from '../data/catalog';
 import { T } from './SiteTranslation';
 import { GlobeArt } from './brand/Globe';
+import { LogoMark } from './brand/Logo';
 
 type Translate = (phrase: string) => string;
 
@@ -37,7 +38,7 @@ function FlowCard({ tr }: { tr: Translate }) {
   const box = 'flex h-[50px] items-center justify-center rounded-[10px] border px-2 text-center text-xs sm:whitespace-nowrap font-semibold sm:w-[147px]';
   return <div className="mt-[26px] flex h-[101px] items-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-3 shadow-sm sm:px-[26px] dark:border-slate-800 dark:bg-slate-900">
     <span className={`${box} border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-300`}>{tr('Input Files')}</span>{arrow}
-    <span className="flex h-[58px] shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-ink px-3 text-xs font-bold text-white sm:w-[133px] sm:justify-center dark:bg-slate-700"><span aria-hidden="true" className="relative hidden h-4 w-7 min-[400px]:block"><i className="absolute left-0 h-4 w-4 rounded-full bg-indigo-600" /><i className="absolute right-0 h-4 w-4 rounded-full bg-media-600" /><i className="absolute right-[5px] top-[5px] h-1.5 w-1.5 rounded-full bg-cyan-400" /></span>Prism Core</span>{arrow}
+    <span className="flex h-[58px] shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-ink px-3 text-xs font-bold text-white sm:w-[133px] sm:justify-center dark:bg-slate-700"><LogoMark className="hidden h-6 w-6 min-[400px]:block" />Prism Core</span>{arrow}
     <span className={`${box} border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300`}>{tr('Clean Output')}</span>
   </div>;
 }

@@ -1,34 +1,162 @@
 {
   "text-to-pdf": [
-    {"question":"Can I convert a TXT file to PDF?","answer":"Choose a plain text file or paste its contents into the editor. Set the paper size and margins, review the preview, then generate the PDF."},
-    {"question":"How do I keep a long letter on fewer pages?","answer":"Try a smaller font or narrower margins and check the preview after each change. Line wrapping and page breaks depend on the text and selected paper size."}
+    {
+      "question": "Can I convert a TXT file to PDF?",
+      "answer": "Choose a plain text file or paste its contents into the editor. Set the paper size and margins, review the preview, then generate the PDF."
+    },
+    {
+      "question": "How do I keep a long letter on fewer pages?",
+      "answer": "Try a smaller font or narrower margins and check the preview after each change. Line wrapping and page breaks depend on the text and selected paper size."
+    }
   ],
   "merge-pdf": [
-    {"question":"Can I change the order of PDFs before merging?","answer":"Yes. Add at least two PDFs, then use the file controls to move each document into position. Pages inside each file keep their original order."},
-    {"question":"Can I merge only some pages from a PDF?","answer":"Use Split PDF to extract the pages you need first. Then add the extracted file and your other PDFs to Merge PDF."}
+    {
+      "question": "Can I change the order of PDFs before merging?",
+      "answer": "Yes. Add at least two PDFs, then use the file controls to move each document into position. Pages inside each file keep their original order."
+    },
+    {
+      "question": "Can I merge only some pages from a PDF?",
+      "answer": "Use Split PDF to extract the pages you need first. Then add the extracted file and your other PDFs to Merge PDF."
+    }
   ],
   "compress-pdf": [
-    {"question":"Can I compress a PDF to exactly 1 MB?","answer":"This tool optimizes PDF structure and can remove metadata. It does not offer a target-size setting. Download the result and check its size against your limit."},
-    {"question":"Why is my scanned PDF still large?","answer":"Scans often store each page as an image. This tool does not downsample images, so structural optimization may have little effect on the file size."}
+    {
+      "question": "Can I compress a PDF to exactly 1 MB?",
+      "answer": "This tool optimizes PDF structure and can remove metadata. It does not offer a target-size setting. Download the result and check its size against your limit."
+    },
+    {
+      "question": "Why is my scanned PDF still large?",
+      "answer": "Scans often store each page as an image. This tool does not downsample images, so structural optimization may have little effect on the file size."
+    }
   ],
   "jpg-to-pdf": [
-    {"question":"Can I put PNG and JPG images in the same PDF?","answer":"Yes. Select multiple supported images and arrange them in the desired order. Each image becomes a page in the downloaded PDF."},
-    {"question":"How do I make an A4 PDF from photos?","answer":"Choose A4, select portrait or landscape and set the margin. Images fit inside the page without cropping. Original image size can produce different page dimensions."}
+    {
+      "question": "Can I put PNG and JPG images in the same PDF?",
+      "answer": "Yes. Select multiple supported images and arrange them in the desired order. Each image becomes a page in the downloaded PDF."
+    },
+    {
+      "question": "How do I make an A4 PDF from photos?",
+      "answer": "Choose A4, select portrait or landscape and set the margin. Images fit inside the page without cropping. Original image size can produce different page dimensions."
+    }
   ],
   "pdf-to-word": [
-    {"question":"Will the Word file preserve the PDF layout?","answer":"The converter extracts text into a DOCX file. Complex columns, images and formatting may change or be omitted. Check the result in Word before sharing."},
-    {"question":"Can I convert a scanned PDF to editable Word text?","answer":"The converter reads selectable text. A scanned page may contain only an image of the words, so it may need optical character recognition before conversion."}
+    {
+      "question": "Will the Word file preserve the PDF layout?",
+      "answer": "The converter extracts text into a DOCX file. Complex columns, images and formatting may change or be omitted. Check the result in Word before sharing."
+    },
+    {
+      "question": "Can I convert a scanned PDF to editable Word text?",
+      "answer": "The converter reads selectable text. A scanned page may contain only an image of the words, so it may need optical character recognition before conversion."
+    }
   ],
   "split-pdf": [
-    {"question":"How do I extract pages 2 through 4 and page 7?","answer":"Enter 2-4, 7 in the page range field and download the extracted PDF. Count the cover as page 1 even if the printed page numbers start later."},
-    {"question":"Does Split PDF create a separate file for every page?","answer":"The tool downloads one PDF containing the selected pages. To create separate files, repeat the extraction with a different page or range."}
+    {
+      "question": "How do I extract pages 2 through 4 and page 7?",
+      "answer": "Enter 2-4, 7 in the page range field and download the extracted PDF. Count the cover as page 1 even if the printed page numbers start later."
+    },
+    {
+      "question": "Does Split PDF create a separate file for every page?",
+      "answer": "The tool downloads one PDF containing the selected pages. To create separate files, repeat the extraction with a different page or range."
+    }
   ],
   "word-to-pdf": [
-    {"question":"Which Word file format can I convert?","answer":"Choose a DOCX file. The converter extracts its text for the PDF. Review the output if your document contains tables, images or detailed formatting."},
-    {"question":"Why does my PDF look different from my Word document?","answer":"Text extraction can omit styling and visual elements. For an exact print layout, compare the result with a PDF exported directly from your word processor."}
+    {
+      "question": "Which Word file format can I convert?",
+      "answer": "Choose a DOCX file. The converter extracts its text for the PDF. Review the output if your document contains tables, images or detailed formatting."
+    },
+    {
+      "question": "Why does my PDF look different from my Word document?",
+      "answer": "Text extraction can omit styling and visual elements. For an exact print layout, compare the result with a PDF exported directly from your word processor."
+    }
   ],
   "edit-pdf": [
-    {"question":"Can I add text to a PDF page?","answer":"Select a page in the editor, enter your text and place it on the preview. You can update, move or remove the annotation before downloading."},
-    {"question":"Can I change text that is already in a PDF?","answer":"The editor adds text overlays and can rotate, crop or watermark pages. It does not directly rewrite the original text in the PDF."}
+    {
+      "question": "Can I add text to a PDF page?",
+      "answer": "Select a page in the editor, enter your text and place it on the preview. You can update, move or remove the annotation before downloading."
+    },
+    {
+      "question": "Can I change text that is already in a PDF?",
+      "answer": "The editor adds text overlays and can rotate, crop or watermark pages. It does not directly rewrite the original text in the PDF."
+    }
+  ],
+  "pdf-to-jpg": [
+    {
+      "question": "How sharp are the exported JPG images?",
+      "answer": "Pages are rendered at one and a half times their PDF size as high-quality JPEG. This suits screen viewing and sharing. For large prints, check small text before relying on the image."
+    },
+    {
+      "question": "Can I download only one page as an image?",
+      "answer": "Yes. Every page preview has its own download link, so you can save just the pages you need."
+    }
+  ],
+  "pdf-to-text": [
+    {
+      "question": "Why is no text extracted from my PDF?",
+      "answer": "The page is probably a scan or a photo. The tool reads selectable text only and does not perform optical character recognition."
+    },
+    {
+      "question": "Will columns and tables keep their layout?",
+      "answer": "Not reliably. A PDF stores positioned text, so columns can run together. Compare the extracted text with the original pages."
+    }
+  ],
+  "html-to-pdf": [
+    {
+      "question": "Does the PDF look like my web page?",
+      "answer": "No. The converter keeps text and headings. CSS layouts, images, embedded media and interactive elements are not reproduced."
+    },
+    {
+      "question": "Can I convert a page by pasting its web address?",
+      "answer": "The tool does not load web addresses. Paste the HTML markup or choose a saved HTML file."
+    }
+  ],
+  "powerpoint-to-pdf": [
+    {
+      "question": "Are images and charts from my slides included?",
+      "answer": "No. The converter reads slide text. If you need the original design, export a PDF from your presentation program."
+    },
+    {
+      "question": "Which presentation files can I use?",
+      "answer": "Choose a PPTX file up to 15 MB. Older PPT files are not supported, so save them as PPTX first."
+    }
+  ],
+  "excel-to-pdf": [
+    {
+      "question": "Are all sheets in my workbook included?",
+      "answer": "Yes. The converter goes through every sheet and writes its cell values to landscape pages under the sheet name."
+    },
+    {
+      "question": "Why are my colours and column widths missing?",
+      "answer": "The PDF is built from cell values. Cell styling, charts and print settings are not carried over."
+    }
+  ],
+  "pdf-to-powerpoint": [
+    {
+      "question": "Can I edit the text on the converted slides?",
+      "answer": "No. Each slide holds a picture of the PDF page. You can resize it or add new objects on top, but the original text is not editable."
+    },
+    {
+      "question": "How many pages can I convert?",
+      "answer": "Up to 60 pages at a time. For a longer document, use Split PDF first and convert each part."
+    }
+  ],
+  "pdf-to-excel": [
+    {
+      "question": "Why are values in the wrong columns?",
+      "answer": "PDF files often do not record table cells. The tool groups text by its position on the page, so merged cells and uneven spacing may need manual cleanup."
+    },
+    {
+      "question": "How are pages arranged in the workbook?",
+      "answer": "Each PDF page becomes its own sheet. Up to 200 pages are processed."
+    }
+  ],
+  "pdf-to-pdfa": [
+    {
+      "question": "Is the downloaded file PDF/A compliant?",
+      "answer": "No. The tool updates the title, subject, creator and producer fields. It does not convert to PDF/A or validate compliance."
+    },
+    {
+      "question": "Do the page contents change?",
+      "answer": "The tool is meant to change document properties only. Open the copy and check the pages before you replace your original."
+    }
   ]
 }

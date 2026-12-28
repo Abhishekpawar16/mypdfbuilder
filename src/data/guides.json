@@ -9,7 +9,21 @@
       "Choose the images in JPG to PDF. Select A4 or another paper size for printing, or original size to match each image.",
       "Set margins and convert. Open the PDF and check the first and last pages before sharing."
     ],
-    "example": "For a photo and two screenshots, use a consistent paper size if the pages will be printed. Original size can produce pages with different dimensions."
+    "example": "For a photo and two screenshots, use a consistent paper size if the pages will be printed. Original size can produce pages with different dimensions.",
+    "sections": [
+      [
+        "Choosing a page size",
+        "Pick A4 or US Letter when the PDF will be printed, so every page matches the paper. Pick original size when the PDF is for screens and you want each page to follow its image. A small photo stretched across a large page can look soft, so check it at full size."
+      ],
+      [
+        "Before you convert",
+        "Rotate sideways photos in your photo app first and remove duplicates. If you are photographing paper documents, use even light, keep the camera parallel to the page and crop away the table around it."
+      ],
+      [
+        "If the file is too large",
+        "Photos make up most of the size. Include fewer images, or resize very large photos before adding them. Structural PDF compression does not reduce image resolution."
+      ]
+    ]
   },
   {
     "slug": "merge-pdfs",
@@ -21,7 +35,21 @@
       "Choose the files in Merge PDF. Use the arrows to move a file and remove duplicates with the trash button.",
       "Download the merged copy and check the transitions between documents."
     ],
-    "example": "For an application, put the cover letter before the supporting documents. Keep the originals until you have checked the combined file."
+    "example": "For an application, put the cover letter before the supporting documents. Keep the originals until you have checked the combined file.",
+    "sections": [
+      [
+        "Name and order your files first",
+        "Renaming files with a number at the front, such as 01-cover and 02-report, makes the intended order easy to check. After adding them, read the list from top to bottom before merging."
+      ],
+      [
+        "What to check afterwards",
+        "Page through the joined document. Look for pages that are sideways, blank or a different size from the rest. Test any links, form fields or bookmarks you depend on, and keep the separate originals in case something did not carry over."
+      ],
+      [
+        "Protected files",
+        "A password-protected PDF may not load. Open it with the password in a PDF viewer and, if you are allowed to, save an unprotected copy before merging."
+      ]
+    ]
   },
   {
     "slug": "split-pdf-pages",
@@ -33,7 +61,21 @@
       "In Split PDF enter ranges such as 2-4, 7. Numbers refer to physical pages starting at 1.",
       "Extract the pages and check the downloaded file. Repeat with another range for a separate output."
     ],
-    "example": "If a document has a cover, its printed page numbers may start later than the PDF page count. Use the viewer's physical page position."
+    "example": "If a document has a cover, its printed page numbers may start later than the PDF page count. Use the viewer's physical page position.",
+    "sections": [
+      [
+        "Writing page ranges",
+        "Use a hyphen for a run of pages and a comma between items. For example, 1-3 takes the first three pages, 5 takes only page five, and 1-3, 5, 8-10 combines all of these into one new file."
+      ],
+      [
+        "Making several files",
+        "Each extraction produces one PDF. To divide a report into chapters, note the first and last page of each chapter, then run one range at a time and give every download a clear name."
+      ],
+      [
+        "Sharing only what is needed",
+        "Extracting pages is a simple way to avoid sending unrelated information. Open the new file and check every page before sharing, especially when the original contains personal details."
+      ]
+    ]
   },
   {
     "slug": "reduce-pdf-size",
@@ -45,7 +87,21 @@
       "Choose the PDF in Compress PDF. Object streams can reduce structural overhead and metadata removal clears common document properties.",
       "Download the copy and compare sizes. Open it to check the pages."
     ],
-    "example": "A photo scan may remain large because this tool does not resample images. If it is still too large, return to the original scan and consider a lower scan resolution."
+    "example": "A photo scan may remain large because this tool does not resample images. If it is still too large, return to the original scan and consider a lower scan resolution.",
+    "sections": [
+      [
+        "Find out what takes the space",
+        "A PDF made from typed text is usually small already. Scans and photo-heavy documents are large because every page is a picture. Structural optimisation helps the first kind a little and the second kind very little."
+      ],
+      [
+        "Ways to shrink a scanned document",
+        "Scan again at a lower resolution, such as 150 to 200 DPI for ordinary text, and use greyscale or black and white where colour is not needed. If you only have to send some pages, extract them with Split PDF."
+      ],
+      [
+        "Check readability",
+        "After any change, zoom in on small print, signatures and stamps. A file that meets the size limit is not useful if the recipient cannot read it."
+      ]
+    ]
   },
   {
     "slug": "a4-vs-letter",
@@ -57,7 +113,21 @@
       "US Letter measures 8.5 × 11 inches, about 216 × 279 mm. It is wider and shorter than A4.",
       "Choose the corresponding size in the editor and check page breaks after changing it."
     ],
-    "example": "A report laid out on A4 may gain a page on Letter because Letter is shorter. Print settings can also scale a page to fit."
+    "example": "A report laid out on A4 may gain a page on Letter because Letter is shorter. Print settings can also scale a page to fit.",
+    "sections": [
+      [
+        "Where each size is used",
+        "A4 is the usual paper size in India, Europe and most of the world. US Letter is common in the United States and Canada. Forms and application portals often expect the local size."
+      ],
+      [
+        "Changing size after writing",
+        "Switching between the two moves line and page breaks. Check headings that end up at the bottom of a page, tables near the margins and the total page count."
+      ],
+      [
+        "Printing a mismatched file",
+        "If the PDF and paper differ, choose a fit-to-page option in the print dialog to avoid clipped edges. This scales the content slightly, so it is not suitable where exact measurements matter."
+      ]
+    ]
   },
   {
     "slug": "portrait-or-landscape",
@@ -69,7 +139,21 @@
       "Use landscape for wide photos, slides or tables. Select orientation after choosing a standard paper size.",
       "Review the output for unused space and readable text."
     ],
-    "example": "A wide screenshot may fit better in landscape because its width can use more of the page. Margins still reduce the available space."
+    "example": "A wide screenshot may fit better in landscape because its width can use more of the page. Margins still reduce the available space.",
+    "sections": [
+      [
+        "Match the widest content",
+        "Start with the widest item on the page. A table with many columns or a wide chart usually reads better in landscape. Running text is easier to follow in portrait because the lines are shorter."
+      ],
+      [
+        "Mixing orientations",
+        "A document can contain both. If one wide table sits inside a report, you can create it as a separate landscape PDF and merge it with the portrait pages."
+      ],
+      [
+        "Think about the reader",
+        "On a phone, portrait pages fill the screen better. For slides shown on a monitor or projector, landscape is the natural choice."
+      ]
+    ]
   },
   {
     "slug": "prepare-application-documents",
@@ -81,7 +165,21 @@
       "Combine related PDFs in the requested order. Use Split PDF if only some pages are needed.",
       "Check the final file in a viewer, then give it a clear name and compare its size with the limit."
     ],
-    "example": "If a portal asks for one certificate per upload field, keep them separate. A single merged file is useful only when the portal accepts it."
+    "example": "If a portal asks for one certificate per upload field, keep them separate. A single merged file is useful only when the portal accepts it.",
+    "sections": [
+      [
+        "Make a checklist",
+        "Write down every document the form asks for, with its format and size limit. Portals often set different limits for certificates, identity documents and photographs."
+      ],
+      [
+        "Scan clearly",
+        "Capture the whole page, including edges, signatures and stamps. Avoid shadows and glare. Check that dates and reference numbers can be read at normal zoom."
+      ],
+      [
+        "Before you submit",
+        "Open each final file from the folder you will upload from. Confirm it is the newest version, and keep a copy of exactly what you submitted along with any acknowledgement number."
+      ]
+    ]
   },
   {
     "slug": "pdf-wont-open",
@@ -93,7 +191,21 @@
       "Try opening the original in another PDF viewer. A password prompt indicates the document needs a password.",
       "If the original opens but a copy fails, download or export a fresh copy from the source."
     ],
-    "example": "Renaming a file to .pdf does not convert its contents. Ask the sender for a new export if the original cannot be opened."
+    "example": "Renaming a file to .pdf does not convert its contents. Ask the sender for a new export if the original cannot be opened.",
+    "sections": [
+      [
+        "Signs of an incomplete download",
+        "A file that is much smaller than expected, or one with a partial-download extension, probably did not finish. Download it again on a stable connection."
+      ],
+      [
+        "Password and permission problems",
+        "If a viewer asks for a password, you need it from the sender. Tools in the browser may also fail on protected files even when a viewer can display them."
+      ],
+      [
+        "When nothing works",
+        "Ask the sender to export the document again and send it as an attachment rather than copying it through a chat app that might alter it. Do not upload a confidential file to an unknown repair service."
+      ]
+    ]
   },
   {
     "slug": "text-documents-to-pdf",
@@ -105,7 +217,21 @@
       "Choose paper size, margins and a readable font size. Add a header or footer if needed.",
       "Review the preview, generate the PDF and inspect the downloaded pages."
     ],
-    "example": "For meeting notes, a header can identify the meeting while page numbers help readers find sections."
+    "example": "For meeting notes, a header can identify the meeting while page numbers help readers find sections.",
+    "sections": [
+      [
+        "Prepare the text",
+        "Separate paragraphs with a blank line and keep headings on their own lines. Plain text has no bold, tables or images, so anything that depends on them needs a word processor."
+      ],
+      [
+        "Fonts and characters",
+        "After generating the PDF, check names, currency symbols and text in other scripts. If a character does not appear correctly, fix it before sending the file."
+      ],
+      [
+        "Saving your work",
+        "Keep the original text file so you can make changes later. A draft is stored in the browser only when Auto-Save is turned on, and clearing browser data removes it."
+      ]
+    ]
   },
   {
     "slug": "image-quality-in-pdfs",
@@ -117,6 +243,20 @@
       "Choose a page size close to the intended print size and adjust margins.",
       "Convert and inspect the PDF at the intended viewing or printing scale."
     ],
-    "example": "A 1200-pixel-wide image printed 4 inches wide has about 300 pixels per inch. At 8 inches it has about 150, so fine detail may look softer."
+    "example": "A 1200-pixel-wide image printed 4 inches wide has about 300 pixels per inch. At 8 inches it has about 150, so fine detail may look softer.",
+    "sections": [
+      [
+        "Why images turn blurry",
+        "Enlarging a small picture spreads the same pixels over a larger area. A screenshot that looks sharp on a phone can look soft on a full A4 page."
+      ],
+      [
+        "Choose the right source",
+        "Use the original photo rather than a copy forwarded through a messaging app, which is often reduced in size. For scans, around 300 DPI suits printed detail and 150 to 200 DPI is usually enough for ordinary text on screen."
+      ],
+      [
+        "Size against quality",
+        "Larger images give more detail and a larger file. If there is an upload limit, resize a copy and compare it at full zoom before replacing anything."
+      ]
+    ]
   }
 ]

@@ -14,30 +14,76 @@
     "maxBytes": 104857600,
     "maxDuration": 600,
     "uiPhrases": [
-      "All Tools", "Audio", "Video", "Compression", "Transcription", "Subtitles", "Popular tools", "Start with a common task",
-      "Pick a task", "Simple tools for your media", "tool", "tools", "No available tools match this filter yet.",
+      "All Tools",
+      "Audio",
+      "Video",
+      "Compression",
+      "Transcription",
+      "Subtitles",
+      "Popular tools",
+      "Start with a common task",
+      "Pick a task",
+      "Simple tools for your media",
+      "tool",
+      "tools",
+      "No available tools match this filter yet.",
       "Speech-to-text and subtitle generation need a speech recognition engine. We will add those tools when a private, reliable processing option is available.",
-      "Show available tools", "How it works", "Choose a tool, select a local file, set the available options, then process and download your copy.",
-      "Files stay in your browser", "This section does not upload or store your media. Browser support determines which source files can be decoded.",
-      "Check compatibility", "Video conversion records playback to WebM. On some browsers, a format may be playable without supporting local recording.",
-      "Common questions", "Are my audio and video files uploaded?", "No. Processing happens in your browser and the selected media is not sent to MyPDFBuilder.",
-      "Why does a video format sometimes fail?", "Browser playback and recording support differ by device, browser and codec. The tool reports an error when your browser cannot decode or record the selected media.",
-      "Can I convert every audio file to MP3?", "This release exports PCM WAV for audio conversion and a browser-supported audio-only format for video extraction. MP3 encoding is not included.",
-      "Why are transcription and SRT tools not available?", "Reliable transcription requires a speech recognition engine. This static site does not have one configured, so it does not show fake transcription or subtitle download controls.",
-      "Related tools", "PDF to JPG", "JPG to PDF", "Browse PDF tools", "Choose a file under {limit}.",
-      "That file type is not supported here.", "Reading the file", "Decoding audio in your browser", "Re-encoding PCM samples", "Ready to download",
-      "Preparing the browser media recorder", "Capturing the audio track locally", "Converting video locally",
-      "The browser could not decode this audio file.", "This browser does not support local media recording. Try a recent version of Chrome, Edge or Firefox.",
+      "Show available tools",
+      "How it works",
+      "Choose a tool, select a local file, set the available options, then process and download your copy.",
+      "Files stay in your browser",
+      "This section does not upload or store your media. Browser support determines which source files can be decoded.",
+      "Check compatibility",
+      "Video conversion records playback to WebM. On some browsers, a format may be playable without supporting local recording.",
+      "Common questions",
+      "Are my audio and video files uploaded?",
+      "No. Processing happens in your browser and the selected media is not sent to MyPDFBuilder.",
+      "Why does a video format sometimes fail?",
+      "Browser playback and recording support differ by device, browser and codec. The tool reports an error when your browser cannot decode or record the selected media.",
+      "Can I convert every audio file to MP3?",
+      "This release exports PCM WAV for audio conversion and a browser-supported audio-only format for video extraction. MP3 encoding is not included.",
+      "Why are transcription and SRT tools not available?",
+      "Reliable transcription requires a speech recognition engine. This static site does not have one configured, so it does not show fake transcription or subtitle download controls.",
+      "Related tools",
+      "PDF to JPG",
+      "JPG to PDF",
+      "Browse PDF tools",
+      "Choose a file under {limit}.",
+      "That file type is not supported here.",
+      "Reading the file",
+      "Decoding audio in your browser",
+      "Re-encoding PCM samples",
+      "Ready to download",
+      "Preparing the browser media recorder",
+      "Capturing the audio track locally",
+      "Converting video locally",
+      "The browser could not decode this audio file.",
+      "This browser does not support local media recording. Try a recent version of Chrome, Edge or Firefox.",
       "The browser cannot play this file. Try another supported format.",
-      "Wait for the video preview to load, then try again.", "This tool supports videos up to ten minutes.",
-      "This browser cannot capture local video playback for conversion.", "No audio track was detected in this video.",
-      "This browser cannot record an audio-only output format.", "This browser cannot create WebM video.",
-      "The browser stopped recording before the file was complete.", "The selected WAV settings would create a file larger than 120 MB. Choose a lower sample rate or fewer channels.",
-      "This browser tool supports audio up to five minutes.", "The browser did not create a media file. Try another source format or a browser with local recording support.",
+      "Wait for the video preview to load, then try again.",
+      "This tool supports videos up to ten minutes.",
+      "This browser cannot capture local video playback for conversion.",
+      "No audio track was detected in this video.",
+      "This browser cannot record an audio-only output format.",
+      "This browser cannot create WebM video.",
+      "The browser stopped recording before the file was complete.",
+      "The selected WAV settings would create a file larger than 120 MB. Choose a lower sample rate or fewer channels.",
+      "This browser tool supports audio up to five minutes.",
+      "The browser did not create a media file. Try another source format or a browser with local recording support.",
       "The output would exceed 200 MB. Choose a shorter video or lower quality.",
       "The audio file contains no samples."
     ],
-    "popular": true
+    "popular": true,
+    "faq": [
+      {
+        "question": "Why is my compressed video not smaller?",
+        "answer": "A source that is already efficiently compressed can come out larger. Try the small profile or a lower resolution and compare the size before downloading."
+      },
+      {
+        "question": "How long does compression take?",
+        "answer": "Keep the tab open and visible while it works. The video is recorded as it plays, so a five-minute clip takes about five minutes."
+      }
+    ]
   },
   {
     "slug": "video-to-webm",
@@ -53,7 +99,17 @@
     "formats": "Browser-playable MP4, WebM, MOV, MKV and AVI files. Output: WebM. Support depends on your browser's media codecs.",
     "maxBytes": 104857600,
     "maxDuration": 600,
-    "popular": true
+    "popular": true,
+    "faq": [
+      {
+        "question": "Will the video keep its original resolution?",
+        "answer": "The default limits the longest side to 720 pixels. Choose Original under output resolution to keep the source dimensions. Smaller videos are not enlarged."
+      },
+      {
+        "question": "How long does conversion take?",
+        "answer": "Keep the tab open and visible while it works. The video is recorded as it plays, so a five-minute clip takes about five minutes."
+      }
+    ]
   },
   {
     "slug": "extract-audio",
@@ -69,7 +125,17 @@
     "formats": "Browser-playable video with an audio track. Output format is selected from the audio formats supported by your browser.",
     "maxBytes": 104857600,
     "maxDuration": 600,
-    "popular": true
+    "popular": true,
+    "faq": [
+      {
+        "question": "Which audio format will I get?",
+        "answer": "Your browser decides. The tool uses WebM, Ogg or M4A, depending on which it can record. It does not create MP3 files."
+      },
+      {
+        "question": "Why is no audio track detected?",
+        "answer": "The video may be silent, or your browser may not be able to decode its audio codec. Check that you can hear sound in the preview."
+      }
+    ]
   },
   {
     "slug": "audio-to-wav",
@@ -85,7 +151,17 @@
     "formats": "MP3, WAV, M4A, AAC, OGG, FLAC, WMA and WebM when your browser can decode the selected file. Output: PCM WAV.",
     "maxBytes": 52428800,
     "maxDuration": 300,
-    "popular": true
+    "popular": true,
+    "faq": [
+      {
+        "question": "Why is the WAV file larger than the original?",
+        "answer": "WAV stores uncompressed samples, so it is usually much larger than MP3 or AAC. Converting does not restore detail removed by the original compression."
+      },
+      {
+        "question": "Which settings can I change?",
+        "answer": "You can choose the sample rate, channel count and bit depth. The starting setting is 22,050 Hz, mono, 16-bit; choose 44,100 Hz stereo to keep more detail from music."
+      }
+    ]
   },
   {
     "slug": "compress-audio",
@@ -101,96 +177,425 @@
     "formats": "PCM WAV files up to 50 MB and five minutes. Output: PCM WAV. Other audio formats are not accepted by this compression tool.",
     "maxBytes": 52428800,
     "maxDuration": 300,
-    "popular": true
+    "popular": true,
+    "faq": [
+      {
+        "question": "What do the compression profiles do?",
+        "answer": "Small uses 16,000 Hz mono 8-bit, balanced uses 22,050 Hz mono 16-bit, and quality uses 44,100 Hz stereo 16-bit. Lower settings reduce both file size and detail."
+      },
+      {
+        "question": "Can I compress an MP3 here?",
+        "answer": "No. This tool accepts PCM WAV only and creates WAV output."
+      }
+    ]
   },
   {
-    "slug": "mp3-to-wav", "name": "MP3 to WAV", "category": "Audio", "mode": "audio-wav",
-    "inputLabel": "MP3 audio", "outputLabel": "PCM WAV audio", "description": "Decode a browser-supported MP3 and create an uncompressed WAV file.",
-    "seoTitle": "Convert MP3 to WAV Online | MyPDFBuilder", "seoDescription": "Convert an MP3 file to PCM WAV in your browser when the browser supports MP3 decoding.",
-    "accept": "audio/mpeg,.mp3", "extensions": [".mp3"], "formats": "Input: MP3. Output: PCM WAV. MP3 decoding depends on your browser.", "maxBytes": 52428800, "maxDuration": 300
+    "slug": "mp3-to-wav",
+    "name": "MP3 to WAV",
+    "category": "Audio",
+    "mode": "audio-wav",
+    "inputLabel": "MP3 audio",
+    "outputLabel": "PCM WAV audio",
+    "description": "Decode a browser-supported MP3 and create an uncompressed WAV file.",
+    "seoTitle": "Convert MP3 to WAV Online | MyPDFBuilder",
+    "seoDescription": "Convert an MP3 file to PCM WAV in your browser when the browser supports MP3 decoding.",
+    "accept": "audio/mpeg,.mp3",
+    "extensions": [
+      ".mp3"
+    ],
+    "formats": "Input: MP3. Output: PCM WAV. MP3 decoding depends on your browser.",
+    "maxBytes": 52428800,
+    "maxDuration": 300,
+    "faq": [
+      {
+        "question": "Which settings does the MP3 to WAV converter use?",
+        "answer": "You can choose the sample rate, channel count and bit depth. The starting setting is 22,050 Hz, mono, 16-bit; choose 44,100 Hz stereo to keep more detail from music."
+      },
+      {
+        "question": "Will converting MP3 to WAV improve the sound?",
+        "answer": "No. The file gets larger, but detail removed by MP3 compression does not come back."
+      }
+    ]
   },
   {
-    "slug": "m4a-to-wav", "name": "M4A to WAV", "category": "Audio", "mode": "audio-wav",
-    "inputLabel": "M4A audio", "outputLabel": "PCM WAV audio", "description": "Convert a browser-decodable M4A audio file into PCM WAV.",
-    "seoTitle": "Convert M4A to WAV Online | MyPDFBuilder", "seoDescription": "Convert a browser-decodable M4A file to PCM WAV locally in your browser.",
-    "accept": "audio/mp4,audio/x-m4a,.m4a", "extensions": [".m4a"], "formats": "Input: M4A when supported by your browser. Output: PCM WAV.", "maxBytes": 52428800, "maxDuration": 300
+    "slug": "m4a-to-wav",
+    "name": "M4A to WAV",
+    "category": "Audio",
+    "mode": "audio-wav",
+    "inputLabel": "M4A audio",
+    "outputLabel": "PCM WAV audio",
+    "description": "Convert a browser-decodable M4A audio file into PCM WAV.",
+    "seoTitle": "Convert M4A to WAV Online | MyPDFBuilder",
+    "seoDescription": "Convert a browser-decodable M4A file to PCM WAV locally in your browser.",
+    "accept": "audio/mp4,audio/x-m4a,.m4a",
+    "extensions": [
+      ".m4a"
+    ],
+    "formats": "Input: M4A when supported by your browser. Output: PCM WAV.",
+    "maxBytes": 52428800,
+    "maxDuration": 300,
+    "faq": [
+      {
+        "question": "Which settings does the M4A to WAV converter use?",
+        "answer": "You can choose the sample rate, channel count and bit depth. The starting setting is 22,050 Hz, mono, 16-bit; choose 44,100 Hz stereo to keep more detail from music."
+      },
+      {
+        "question": "Why does my M4A file fail to convert?",
+        "answer": "Your browser may not decode the codec inside it, or the file may be protected. Try another current browser."
+      }
+    ]
   },
   {
-    "slug": "ogg-to-wav", "name": "OGG to WAV", "category": "Audio", "mode": "audio-wav",
-    "inputLabel": "OGG audio", "outputLabel": "PCM WAV audio", "description": "Decode a browser-supported OGG audio file and save a PCM WAV copy.",
-    "seoTitle": "Convert OGG to WAV Online | MyPDFBuilder", "seoDescription": "Convert a browser-decodable OGG audio file to WAV in your browser.",
-    "accept": "audio/ogg,.ogg,.oga", "extensions": [".ogg", ".oga"], "formats": "Input: OGG or OGA when supported by your browser. Output: PCM WAV.", "maxBytes": 52428800, "maxDuration": 300
+    "slug": "ogg-to-wav",
+    "name": "OGG to WAV",
+    "category": "Audio",
+    "mode": "audio-wav",
+    "inputLabel": "OGG audio",
+    "outputLabel": "PCM WAV audio",
+    "description": "Decode a browser-supported OGG audio file and save a PCM WAV copy.",
+    "seoTitle": "Convert OGG to WAV Online | MyPDFBuilder",
+    "seoDescription": "Convert a browser-decodable OGG audio file to WAV in your browser.",
+    "accept": "audio/ogg,.ogg,.oga",
+    "extensions": [
+      ".ogg",
+      ".oga"
+    ],
+    "formats": "Input: OGG or OGA when supported by your browser. Output: PCM WAV.",
+    "maxBytes": 52428800,
+    "maxDuration": 300,
+    "faq": [
+      {
+        "question": "Which settings does the OGG to WAV converter use?",
+        "answer": "You can choose the sample rate, channel count and bit depth. The starting setting is 22,050 Hz, mono, 16-bit; choose 44,100 Hz stereo to keep more detail from music."
+      },
+      {
+        "question": "Why does my OGG file fail to convert?",
+        "answer": "Decoding depends on your browser. If it fails, try a current version of Chrome, Edge or Firefox."
+      }
+    ]
   },
   {
-    "slug": "flac-to-wav", "name": "FLAC to WAV", "category": "Audio", "mode": "audio-wav",
-    "inputLabel": "FLAC audio", "outputLabel": "PCM WAV audio", "description": "Decode a browser-supported FLAC recording and export it as PCM WAV.",
-    "seoTitle": "Convert FLAC to WAV Online | MyPDFBuilder", "seoDescription": "Convert a FLAC file to PCM WAV in your browser where FLAC decoding is available.",
-    "accept": "audio/flac,audio/x-flac,.flac", "extensions": [".flac"], "formats": "Input: FLAC when supported by your browser. Output: PCM WAV.", "maxBytes": 52428800, "maxDuration": 300
+    "slug": "flac-to-wav",
+    "name": "FLAC to WAV",
+    "category": "Audio",
+    "mode": "audio-wav",
+    "inputLabel": "FLAC audio",
+    "outputLabel": "PCM WAV audio",
+    "description": "Decode a browser-supported FLAC recording and export it as PCM WAV.",
+    "seoTitle": "Convert FLAC to WAV Online | MyPDFBuilder",
+    "seoDescription": "Convert a FLAC file to PCM WAV in your browser where FLAC decoding is available.",
+    "accept": "audio/flac,audio/x-flac,.flac",
+    "extensions": [
+      ".flac"
+    ],
+    "formats": "Input: FLAC when supported by your browser. Output: PCM WAV.",
+    "maxBytes": 52428800,
+    "maxDuration": 300,
+    "faq": [
+      {
+        "question": "Which settings does the FLAC to WAV converter use?",
+        "answer": "You can choose the sample rate, channel count and bit depth. The starting setting is 22,050 Hz, mono, 16-bit; choose 44,100 Hz stereo to keep more detail from music."
+      },
+      {
+        "question": "Is FLAC to WAV conversion lossless?",
+        "answer": "Not necessarily. The result depends on your browser's decoder and the output settings, which may resample or mix down the audio. Keep the original FLAC file."
+      }
+    ]
   },
   {
-    "slug": "aac-to-wav", "name": "AAC to WAV", "category": "Audio", "mode": "audio-wav",
-    "inputLabel": "AAC audio", "outputLabel": "PCM WAV audio", "description": "Convert a browser-decodable AAC audio file into a PCM WAV copy.",
-    "seoTitle": "Convert AAC to WAV Online | MyPDFBuilder", "seoDescription": "Convert browser-supported AAC audio to PCM WAV locally.",
-    "accept": "audio/aac,audio/mp4,.aac", "extensions": [".aac"], "formats": "Input: AAC when supported by your browser. Output: PCM WAV.", "maxBytes": 52428800, "maxDuration": 300
+    "slug": "aac-to-wav",
+    "name": "AAC to WAV",
+    "category": "Audio",
+    "mode": "audio-wav",
+    "inputLabel": "AAC audio",
+    "outputLabel": "PCM WAV audio",
+    "description": "Convert a browser-decodable AAC audio file into a PCM WAV copy.",
+    "seoTitle": "Convert AAC to WAV Online | MyPDFBuilder",
+    "seoDescription": "Convert browser-supported AAC audio to PCM WAV locally.",
+    "accept": "audio/aac,audio/mp4,.aac",
+    "extensions": [
+      ".aac"
+    ],
+    "formats": "Input: AAC when supported by your browser. Output: PCM WAV.",
+    "maxBytes": 52428800,
+    "maxDuration": 300,
+    "faq": [
+      {
+        "question": "Which settings does the AAC to WAV converter use?",
+        "answer": "You can choose the sample rate, channel count and bit depth. The starting setting is 22,050 Hz, mono, 16-bit; choose 44,100 Hz stereo to keep more detail from music."
+      },
+      {
+        "question": "Why does my AAC file fail to convert?",
+        "answer": "Decoding depends on your browser and the way the file was packaged. Try another current browser."
+      }
+    ]
   },
   {
-    "slug": "mp4-to-webm", "name": "MP4 to WebM", "category": "Video", "mode": "video-webm",
-    "inputLabel": "MP4 video", "outputLabel": "WebM video", "description": "Re-record a browser-playable MP4 as WebM with adjustable resolution and quality.",
-    "seoTitle": "Convert MP4 to WebM Online | MyPDFBuilder", "seoDescription": "Convert a playable MP4 file to WebM locally, with browser-supported resolution and quality controls.",
-    "accept": "video/mp4,.mp4,.m4v", "extensions": [".mp4", ".m4v"], "formats": "Input: browser-playable MP4 or M4V. Output: WebM. Browser codecs can limit compatibility.", "maxBytes": 104857600, "maxDuration": 600
+    "slug": "mp4-to-webm",
+    "name": "MP4 to WebM",
+    "category": "Video",
+    "mode": "video-webm",
+    "inputLabel": "MP4 video",
+    "outputLabel": "WebM video",
+    "description": "Re-record a browser-playable MP4 as WebM with adjustable resolution and quality.",
+    "seoTitle": "Convert MP4 to WebM Online | MyPDFBuilder",
+    "seoDescription": "Convert a playable MP4 file to WebM locally, with browser-supported resolution and quality controls.",
+    "accept": "video/mp4,.mp4,.m4v",
+    "extensions": [
+      ".mp4",
+      ".m4v"
+    ],
+    "formats": "Input: browser-playable MP4 or M4V. Output: WebM. Browser codecs can limit compatibility.",
+    "maxBytes": 104857600,
+    "maxDuration": 600,
+    "faq": [
+      {
+        "question": "Does the WebM keep the sound?",
+        "answer": "The audio track is included when your browser can play and record it. Play the result before you delete the original."
+      },
+      {
+        "question": "How long does conversion take?",
+        "answer": "Keep the tab open and visible while it works. The video is recorded as it plays, so a five-minute clip takes about five minutes."
+      }
+    ]
   },
   {
-    "slug": "mov-to-webm", "name": "MOV to WebM", "category": "Video", "mode": "video-webm",
-    "inputLabel": "MOV video", "outputLabel": "WebM video", "description": "Re-record a playable MOV video as WebM using your browser's media codecs.",
-    "seoTitle": "Convert MOV to WebM Online | MyPDFBuilder", "seoDescription": "Convert a browser-playable MOV video to WebM locally where your browser supports its codecs.",
-    "accept": "video/quicktime,.mov", "extensions": [".mov"], "formats": "Input: browser-playable MOV. Output: WebM. Browser codecs can limit compatibility.", "maxBytes": 104857600, "maxDuration": 600
+    "slug": "mov-to-webm",
+    "name": "MOV to WebM",
+    "category": "Video",
+    "mode": "video-webm",
+    "inputLabel": "MOV video",
+    "outputLabel": "WebM video",
+    "description": "Re-record a playable MOV video as WebM using your browser's media codecs.",
+    "seoTitle": "Convert MOV to WebM Online | MyPDFBuilder",
+    "seoDescription": "Convert a browser-playable MOV video to WebM locally where your browser supports its codecs.",
+    "accept": "video/quicktime,.mov",
+    "extensions": [
+      ".mov"
+    ],
+    "formats": "Input: browser-playable MOV. Output: WebM. Browser codecs can limit compatibility.",
+    "maxBytes": 104857600,
+    "maxDuration": 600,
+    "faq": [
+      {
+        "question": "Why will my MOV file not load?",
+        "answer": "MOV files from some phones and cameras use codecs that not every browser can play, such as HEVC. Try another browser."
+      },
+      {
+        "question": "How long does conversion take?",
+        "answer": "Keep the tab open and visible while it works. The video is recorded as it plays, so a five-minute clip takes about five minutes."
+      }
+    ]
   },
   {
-    "slug": "mkv-to-webm", "name": "MKV to WebM", "category": "Video", "mode": "video-webm",
-    "inputLabel": "MKV video", "outputLabel": "WebM video", "description": "Convert a browser-playable MKV video to WebM using local playback recording.",
-    "seoTitle": "Convert MKV to WebM Online | MyPDFBuilder", "seoDescription": "Convert a playable MKV file to WebM in your browser. Source support depends on the installed codecs.",
-    "accept": "video/x-matroska,.mkv", "extensions": [".mkv"], "formats": "Input: browser-playable MKV. Output: WebM. Browser codecs can limit compatibility.", "maxBytes": 104857600, "maxDuration": 600
+    "slug": "mkv-to-webm",
+    "name": "MKV to WebM",
+    "category": "Video",
+    "mode": "video-webm",
+    "inputLabel": "MKV video",
+    "outputLabel": "WebM video",
+    "description": "Convert a browser-playable MKV video to WebM using local playback recording.",
+    "seoTitle": "Convert MKV to WebM Online | MyPDFBuilder",
+    "seoDescription": "Convert a playable MKV file to WebM in your browser. Source support depends on the installed codecs.",
+    "accept": "video/x-matroska,.mkv",
+    "extensions": [
+      ".mkv"
+    ],
+    "formats": "Input: browser-playable MKV. Output: WebM. Browser codecs can limit compatibility.",
+    "maxBytes": 104857600,
+    "maxDuration": 600,
+    "faq": [
+      {
+        "question": "Why does my MKV file not play in the preview?",
+        "answer": "MKV can hold many codecs, and browsers support only some of them. If the preview does not load, this tool cannot convert the file."
+      },
+      {
+        "question": "How long does conversion take?",
+        "answer": "Keep the tab open and visible while it works. The video is recorded as it plays, so a five-minute clip takes about five minutes."
+      }
+    ]
   },
   {
-    "slug": "audio-trimmer", "name": "Audio Cutter / Trimmer", "category": "Audio", "mode": "audio-trim",
-    "inputLabel": "Browser-decodable audio", "outputLabel": "Trimmed PCM WAV", "description": "Choose a start and end time, then export only that audio segment as PCM WAV.",
-    "seoTitle": "Trim Audio Online | MyPDFBuilder", "seoDescription": "Trim a browser-decodable audio file by time and download the selected segment as WAV.",
-    "accept": "audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.wma,.webm", "formats": "Input: audio formats your browser can decode. Output: PCM WAV. Maximum duration: five minutes.", "maxBytes": 52428800, "maxDuration": 300
+    "slug": "audio-trimmer",
+    "name": "Audio Cutter / Trimmer",
+    "category": "Audio",
+    "mode": "audio-trim",
+    "inputLabel": "Browser-decodable audio",
+    "outputLabel": "Trimmed PCM WAV",
+    "description": "Choose a start and end time, then export only that audio segment as PCM WAV.",
+    "seoTitle": "Trim Audio Online | MyPDFBuilder",
+    "seoDescription": "Trim a browser-decodable audio file by time and download the selected segment as WAV.",
+    "accept": "audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.wma,.webm",
+    "formats": "Input: audio formats your browser can decode. Output: PCM WAV. Maximum duration: five minutes.",
+    "maxBytes": 52428800,
+    "maxDuration": 300,
+    "faq": [
+      {
+        "question": "How do I choose the part to keep?",
+        "answer": "Enter the start and end time in seconds. To keep from one minute to a minute and a half, enter 60 and 90."
+      },
+      {
+        "question": "What format is the trimmed file?",
+        "answer": "PCM WAV. You can choose the sample rate, channel count and bit depth. The starting setting is 22,050 Hz, mono, 16-bit; choose 44,100 Hz stereo to keep more detail from music."
+      }
+    ]
   },
   {
-    "slug": "video-trimmer", "name": "Video Cutter / Trimmer", "category": "Video", "mode": "video-trim",
-    "inputLabel": "Browser-playable video", "outputLabel": "Trimmed WebM video", "description": "Choose a start and end time and export that segment as WebM in your browser.",
-    "seoTitle": "Trim Video Online | MyPDFBuilder", "seoDescription": "Trim a browser-playable video by time and save the selected segment as WebM locally.",
-    "accept": "video/*,.mp4,.m4v,.mov,.mkv,.webm,.avi", "formats": "Input: browser-playable MP4, WebM, MOV, MKV or AVI. Output: WebM. Maximum duration: ten minutes.", "maxBytes": 104857600, "maxDuration": 600
+    "slug": "video-trimmer",
+    "name": "Video Cutter / Trimmer",
+    "category": "Video",
+    "mode": "video-trim",
+    "inputLabel": "Browser-playable video",
+    "outputLabel": "Trimmed WebM video",
+    "description": "Choose a start and end time and export that segment as WebM in your browser.",
+    "seoTitle": "Trim Video Online | MyPDFBuilder",
+    "seoDescription": "Trim a browser-playable video by time and save the selected segment as WebM locally.",
+    "accept": "video/*,.mp4,.m4v,.mov,.mkv,.webm,.avi",
+    "formats": "Input: browser-playable MP4, WebM, MOV, MKV or AVI. Output: WebM. Maximum duration: ten minutes.",
+    "maxBytes": 104857600,
+    "maxDuration": 600,
+    "faq": [
+      {
+        "question": "How do I choose the part to keep?",
+        "answer": "Enter the start and end time in seconds. To keep from one minute to a minute and a half, enter 60 and 90."
+      },
+      {
+        "question": "Is the clip cut without re-encoding?",
+        "answer": "No. The selected section is played and recorded again as WebM, so quality and file size depend on your settings."
+      }
+    ]
   },
   {
-    "slug": "merge-wav-audio", "name": "Merge WAV Audio", "category": "Audio", "mode": "audio-merge",
-    "inputLabel": "Two or more PCM WAV files", "outputLabel": "One merged PCM WAV", "description": "Join multiple WAV files in order and download one continuous PCM WAV file.",
-    "seoTitle": "Merge WAV Audio Online | MyPDFBuilder", "seoDescription": "Join multiple PCM WAV audio files in order in your browser and download one combined WAV file.",
-    "accept": "audio/wav,audio/x-wav,.wav,.wave", "formats": "Input: two or more PCM WAV files, each up to 50 MB. Output: PCM WAV. Total duration is limited to five minutes.", "maxBytes": 52428800, "maxDuration": 300
+    "slug": "merge-wav-audio",
+    "name": "Merge WAV Audio",
+    "category": "Audio",
+    "mode": "audio-merge",
+    "inputLabel": "Two or more PCM WAV files",
+    "outputLabel": "One merged PCM WAV",
+    "description": "Join multiple WAV files in order and download one continuous PCM WAV file.",
+    "seoTitle": "Merge WAV Audio Online | MyPDFBuilder",
+    "seoDescription": "Join multiple PCM WAV audio files in order in your browser and download one combined WAV file.",
+    "accept": "audio/wav,audio/x-wav,.wav,.wave",
+    "formats": "Input: two or more PCM WAV files, each up to 50 MB. Output: PCM WAV. Total duration is limited to five minutes.",
+    "maxBytes": 52428800,
+    "maxDuration": 300,
+    "faq": [
+      {
+        "question": "How many files can I join?",
+        "answer": "Between two and ten WAV files, with a combined size under 100 MB and a total length of up to five minutes."
+      },
+      {
+        "question": "What format is the merged file?",
+        "answer": "A 44,100 Hz, stereo, 16-bit WAV. The files are joined in the order shown, without crossfades."
+      }
+    ]
   },
   {
-    "slug": "audio-metadata", "name": "Audio Metadata Viewer", "category": "Audio", "mode": "audio-info",
-    "inputLabel": "Browser-decodable audio", "outputLabel": "File and playback details", "description": "Review file type, size, modified time and playback duration without uploading the audio.",
-    "seoTitle": "View Audio File Details Online | MyPDFBuilder", "seoDescription": "Read basic audio file and playback details locally in your browser without uploading the file.",
-    "accept": "audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.wma,.webm", "formats": "Audio files your browser can inspect. Browser APIs expose basic file and playback details, not every embedded metadata tag.", "maxBytes": 52428800, "maxDuration": 300
+    "slug": "audio-metadata",
+    "name": "Audio Metadata Viewer",
+    "category": "Audio",
+    "mode": "audio-info",
+    "inputLabel": "Browser-decodable audio",
+    "outputLabel": "File and playback details",
+    "description": "Review file type, size, modified time and playback duration without uploading the audio.",
+    "seoTitle": "View Audio File Details Online | MyPDFBuilder",
+    "seoDescription": "Read basic audio file and playback details locally in your browser without uploading the file.",
+    "accept": "audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.wma,.webm",
+    "formats": "Audio files your browser can inspect. Browser APIs expose basic file and playback details, not every embedded metadata tag.",
+    "maxBytes": 52428800,
+    "maxDuration": 300,
+    "faq": [
+      {
+        "question": "Does this show the artist and album tags?",
+        "answer": "No. It shows basic file and playback details that the browser exposes, not every embedded tag."
+      },
+      {
+        "question": "Is my audio file changed?",
+        "answer": "No. The tool only reads it."
+      }
+    ]
   },
   {
-    "slug": "video-metadata", "name": "Video Metadata Viewer", "category": "Video", "mode": "video-info",
-    "inputLabel": "Browser-playable video", "outputLabel": "File and playback details", "description": "Review file size, media type, duration and video dimensions in your browser.",
-    "seoTitle": "View Video File Details Online | MyPDFBuilder", "seoDescription": "Read basic video file and playback details locally. Codec details depend on browser support.",
-    "accept": "video/*,.mp4,.m4v,.mov,.mkv,.webm,.avi", "formats": "Video formats your browser can play. Browser APIs expose basic playback details, not every embedded metadata tag.", "maxBytes": 104857600, "maxDuration": 600
+    "slug": "video-metadata",
+    "name": "Video Metadata Viewer",
+    "category": "Video",
+    "mode": "video-info",
+    "inputLabel": "Browser-playable video",
+    "outputLabel": "File and playback details",
+    "description": "Review file size, media type, duration and video dimensions in your browser.",
+    "seoTitle": "View Video File Details Online | MyPDFBuilder",
+    "seoDescription": "Read basic video file and playback details locally. Codec details depend on browser support.",
+    "accept": "video/*,.mp4,.m4v,.mov,.mkv,.webm,.avi",
+    "formats": "Video formats your browser can play. Browser APIs expose basic playback details, not every embedded metadata tag.",
+    "maxBytes": 104857600,
+    "maxDuration": 600,
+    "faq": [
+      {
+        "question": "Which details can I see?",
+        "answer": "Basic file and playback details such as size, duration and dimensions. Codec, frame rate and camera tags may not be available."
+      },
+      {
+        "question": "Is my video file changed?",
+        "answer": "No. The tool only reads it."
+      }
+    ]
   },
   {
-    "slug": "srt-to-vtt", "name": "SRT to VTT", "category": "Subtitles", "mode": "subtitle-convert", "target": "vtt",
-    "inputLabel": "SRT subtitles", "outputLabel": "WebVTT subtitles", "description": "Convert valid SRT cue timestamps and text into a WebVTT subtitle file.",
-    "seoTitle": "Convert SRT to VTT Online | MyPDFBuilder", "seoDescription": "Convert a local SRT subtitle file to WebVTT text in your browser.",
-    "accept": ".srt,application/x-subrip,text/plain", "extensions": [".srt"], "formats": "Input: SRT text subtitles. Output: WebVTT (.vtt). This does not transcribe audio.", "maxBytes": 10485760, "maxDuration": 300
+    "slug": "srt-to-vtt",
+    "name": "SRT to VTT",
+    "category": "Subtitles",
+    "mode": "subtitle-convert",
+    "target": "vtt",
+    "inputLabel": "SRT subtitles",
+    "outputLabel": "WebVTT subtitles",
+    "description": "Convert valid SRT cue timestamps and text into a WebVTT subtitle file.",
+    "seoTitle": "Convert SRT to VTT Online | MyPDFBuilder",
+    "seoDescription": "Convert a local SRT subtitle file to WebVTT text in your browser.",
+    "accept": ".srt,application/x-subrip,text/plain",
+    "extensions": [
+      ".srt"
+    ],
+    "formats": "Input: SRT text subtitles. Output: WebVTT (.vtt). This does not transcribe audio.",
+    "maxBytes": 10485760,
+    "maxDuration": 300,
+    "faq": [
+      {
+        "question": "Does this change the subtitle timing?",
+        "answer": "No. The timestamps keep the same values and only their punctuation changes to the WebVTT format."
+      },
+      {
+        "question": "Can it create subtitles from a video?",
+        "answer": "No. It converts an existing SRT file and does not transcribe speech."
+      }
+    ]
   },
   {
-    "slug": "vtt-to-srt", "name": "VTT to SRT", "category": "Subtitles", "mode": "subtitle-convert", "target": "srt",
-    "inputLabel": "WebVTT subtitles", "outputLabel": "SRT subtitles", "description": "Convert valid WebVTT cue timestamps and text into an SRT subtitle file.",
-    "seoTitle": "Convert VTT to SRT Online | MyPDFBuilder", "seoDescription": "Convert a local WebVTT subtitle file to SRT text in your browser.",
-    "accept": ".vtt,text/vtt,text/plain", "extensions": [".vtt"], "formats": "Input: WebVTT (.vtt) text subtitles. Output: SRT. This does not transcribe audio.", "maxBytes": 10485760, "maxDuration": 300
+    "slug": "vtt-to-srt",
+    "name": "VTT to SRT",
+    "category": "Subtitles",
+    "mode": "subtitle-convert",
+    "target": "srt",
+    "inputLabel": "WebVTT subtitles",
+    "outputLabel": "SRT subtitles",
+    "description": "Convert valid WebVTT cue timestamps and text into an SRT subtitle file.",
+    "seoTitle": "Convert VTT to SRT Online | MyPDFBuilder",
+    "seoDescription": "Convert a local WebVTT subtitle file to SRT text in your browser.",
+    "accept": ".vtt,text/vtt,text/plain",
+    "extensions": [
+      ".vtt"
+    ],
+    "formats": "Input: WebVTT (.vtt) text subtitles. Output: SRT. This does not transcribe audio.",
+    "maxBytes": 10485760,
+    "maxDuration": 300,
+    "faq": [
+      {
+        "question": "What happens to WebVTT styling and notes?",
+        "answer": "Notes and style blocks are left out. Positioning settings and inline tags may remain, so open the result in your player to check it."
+      },
+      {
+        "question": "Does this change the subtitle timing?",
+        "answer": "No. The timestamps keep the same values in SRT format."
+      }
+    ]
   }
 ]

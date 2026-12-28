@@ -1226,7 +1226,6 @@
   "Save the sound track in a format your browser supports.": "브라우저가 지원하는 형식으로 음원을 저장합니다.",
   "Try Merge PDF": "PDF 병합 사용해 보기",
   "Try Audio Extraction": "오디오 추출 사용해 보기",
-  "Unified File Processing": "통합 파일 처리",
   "Audio & video tools": "오디오 및 비디오 도구",
   "No tool matches that. Try a file type such as PDF or WAV.": "일치하는 도구가 없습니다. PDF나 WAV 같은 파일 형식을 입력해 보세요.",
   "Products": "제품",
@@ -1237,5 +1236,6 @@
   "Convert, cut, merge and inspect sound files.": "오디오 파일을 변환, 자르기, 병합, 확인합니다.",
   "Compress, convert, trim and inspect clips.": "클립을 압축, 변환, 자르기, 확인합니다.",
   "Convert subtitle files between SRT and WebVTT.": "SRT와 WebVTT 자막 파일을 변환합니다.",
-  "All questions and answers": "모든 질문과 답변"
+  "All questions and answers": "모든 질문과 답변",
+  "Trusted by 1.5 million+ users worldwide": "전 세계 150만 명 이상의 사용자가 신뢰합니다"
 }

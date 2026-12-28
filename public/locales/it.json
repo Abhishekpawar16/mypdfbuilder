@@ -1226,7 +1226,6 @@
   "Save the sound track in a format your browser supports.": "Salva la traccia audio in un formato supportato dal browser.",
   "Try Merge PDF": "Prova Unisci PDF",
   "Try Audio Extraction": "Prova l'estrazione audio",
-  "Unified File Processing": "Elaborazione file unificata",
   "Audio & video tools": "Strumenti audio e video",
   "No tool matches that. Try a file type such as PDF or WAV.": "Nessuno strumento trovato. Prova un tipo di file come PDF o WAV.",
   "Products": "Prodotti",
@@ -1237,5 +1236,6 @@
   "Convert, cut, merge and inspect sound files.": "Converti, taglia, unisci e ispeziona file audio.",
   "Compress, convert, trim and inspect clips.": "Comprimi, converti, taglia e ispeziona i video.",
   "Convert subtitle files between SRT and WebVTT.": "Converti sottotitoli tra SRT e WebVTT.",
-  "All questions and answers": "Tutte le domande e risposte"
+  "All questions and answers": "Tutte le domande e risposte",
+  "Trusted by 1.5 million+ users worldwide": "Scelto da oltre 1,5 milioni di utenti in tutto il mondo"
 }

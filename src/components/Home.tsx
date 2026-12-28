@@ -122,7 +122,7 @@ export function Home({ tr, onMergeDrop }: { tr: Translate; onMergeDrop: (files: 
         <div>
           <p className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-indigo-100 bg-white py-1.5 pe-4 ps-1.5 text-sm font-semibold text-indigo-700 shadow-sm dark:border-indigo-900 dark:bg-slate-900 dark:text-indigo-300">
             <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-media-600 text-white"><GlobeArt className="h-6 w-6 [stroke-width:5]" /></span>
-            {tr('Available worldwide in 15 languages')}
+            {tr('Trusted by 1.5 million+ users worldwide')}
           </p>
           <h1 className="mt-[34px] max-w-[660px] text-[2.5rem] font-extrabold leading-none [text-wrap:wrap] sm:text-6xl lg:text-5xl lg:leading-none min-[1360px]:text-6xl min-[1360px]:leading-none">{tr('One clean workspace for PDF, Audio & Video files.')}</h1>
           <p className="mt-8 max-w-[620px] text-lg leading-8 text-slate-600 sm:text-[22px] sm:leading-[35px] dark:text-slate-300">{tr('Convert, compress, organize, and extract media without bouncing between cluttered tools. Built with a unified design system across both product suites.')}</p>

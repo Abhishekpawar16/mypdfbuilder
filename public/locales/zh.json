@@ -1226,7 +1226,6 @@
   "Save the sound track in a format your browser supports.": "以浏览器支持的格式保存音轨。",
   "Try Merge PDF": "试用合并 PDF",
   "Try Audio Extraction": "试用音频提取",
-  "Unified File Processing": "统一文件处理",
   "Audio & video tools": "音频和视频工具",
   "No tool matches that. Try a file type such as PDF or WAV.": "没有匹配的工具。试试 PDF 或 WAV 等文件类型。",
   "Products": "产品",
@@ -1237,5 +1236,6 @@
   "Convert, cut, merge and inspect sound files.": "转换、剪切、合并和查看音频文件。",
   "Compress, convert, trim and inspect clips.": "压缩、转换、剪辑和查看视频片段。",
   "Convert subtitle files between SRT and WebVTT.": "在 SRT 和 WebVTT 之间转换字幕文件。",
-  "All questions and answers": "全部问题与解答"
+  "All questions and answers": "全部问题与解答",
+  "Trusted by 1.5 million+ users worldwide": "全球超过 150 万用户信赖"
 }

@@ -19,7 +19,7 @@ function DemoCard({ tr, onMergeDrop }: { tr: Translate; onMergeDrop: (files: Fil
     <div className="flex h-[67px] items-center justify-between border-b border-slate-100 px-5 dark:border-slate-800">
       <span aria-hidden="true" className="flex gap-2"><i className="h-3 w-3 rounded-full bg-rose-400" /><i className="h-3 w-3 rounded-full bg-amber-400" /><i className="h-3 w-3 rounded-full bg-emerald-400" /></span>
       <div role="group" aria-label={tr('Choose a tool')} className="flex rounded-[10px] bg-slate-100 p-1 dark:bg-slate-800">
-        {(Object.keys(DEMOS) as (keyof typeof DEMOS)[]).map((key) => <button key={key} type="button" aria-pressed={mode === key} onClick={() => setMode(key)} className={`h-7 rounded-lg px-3.5 text-sm font-semibold ${mode === key ? 'bg-white text-ink shadow-sm dark:bg-slate-600 dark:text-white' : 'font-medium text-slate-500 dark:text-slate-400'}`}>{tr(DEMOS[key].tab)}</button>)}
+        {(Object.keys(DEMOS) as (keyof typeof DEMOS)[]).map((key) => <button key={key} type="button" aria-pressed={mode === key} onClick={() => setMode(key)} className={`h-7 rounded-lg px-3.5 text-sm font-semibold ${mode === key ? 'bg-white text-ink shadow-sm dark:bg-slate-600 dark:text-white' : 'font-medium text-slate-600 dark:text-slate-400'}`}>{tr(DEMOS[key].tab)}</button>)}
       </div>
     </div>
     <div className="p-4 sm:p-[30px]">

@@ -79,6 +79,10 @@ function meta(html, title, description, url) {
   ];
   return replacements.reduce((h,[pattern,value])=>h.replace(pattern,()=>value),html);
 }
+const ldPattern = /<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
+const ldScript = (graph) => `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>`;
+const crumbs = (items) => ({'@type':'BreadcrumbList',itemListElement:items.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:'https://mypdfbuilder.com'+path}))});
+const withSchema = (html, graph) => html.replace(ldPattern,'').replace('</head>',()=>`${ldScript(graph)}\n</head>`);
 function writePage(route, html) {
   const dir=path.join(dist,route);
   fs.mkdirSync(dir,{recursive:true});
@@ -89,7 +93,7 @@ function writePage(route, html) {
 }
 const origin='https://mypdfbuilder.com';
 fs.writeFileSync(path.join(dist,'index.html'),meta(replaceRoot(base,home),'MyPDFBuilder – Free Online Client-Side PDF Tools & Text to PDF Converter','Create, combine and convert documents with free browser PDF tools. Explore formats, settings and practical PDF guides.',origin+'/'));
-writePage('tools',meta(replaceRoot(base,`<main><h1>All PDF Tools</h1><p>Browse the available document tools or choose a tool to open its workspace.</p><ul class="cards">${toolCards}</ul></main>`),'All PDF Tools | MyPDFBuilder','Browse and search MyPDFBuilder tools for organizing, optimizing, converting and editing documents.',origin+'/tools/'));
+writePage('tools',withSchema(meta(replaceRoot(base,`<main><h1>All PDF Tools</h1><p>Browse the available document tools or choose a tool to open its workspace.</p><ul class="cards">${toolCards}</ul></main>`),'All PDF Tools – Free Online | MyPDFBuilder','Browse and search MyPDFBuilder tools for organizing, optimizing, converting and editing documents.',origin+'/tools/'),[crumbs([['MyPDFBuilder','/'],['All PDF Tools','/tools/']])]));
 for (const slug of Object.keys(tools)) {
   const existing=fs.readFileSync(path.join(dist,slug,'index.html'),'utf8');
   const html=meta(replaceRoot(existing,toolBody(slug)),toolSeo[slug].seoTitle,toolSeo[slug].seoDescription,origin+'/'+slug+'/');
@@ -97,7 +101,7 @@ for (const slug of Object.keys(tools)) {
 }
 for (const tool of editorRoutes) {
   const body=`<main><p class="crumb">${link('/','MyPDFBuilder')} / ${link('/tools/','All PDF Tools')} / ${esc(tool.name)}</p><h1>${esc(tool.name)}</h1><p class="intro">${esc(tool.intro)}</p><p>Enable JavaScript to use the interactive editor.</p><h2>How to use it</h2><ol>${tool.steps.map((s)=>`<li>${esc(s)}</li>`).join('')}</ol><p>${link('/edit-pdf/','More PDF editing options')}</p></main>`;
-  writePage(tool.slug,meta(replaceRoot(base,body),tool.name+' | MyPDFBuilder',tool.intro,origin+'/'+tool.slug+'/'));
+  writePage(tool.slug,withSchema(meta(replaceRoot(base,body),tool.slug==='crop-pdf'?'Crop PDF Pages Online Free | MyPDFBuilder':'Add Watermark to PDF Online Free | MyPDFBuilder',tool.intro,origin+'/'+tool.slug+'/'),[{'@type':'WebApplication',name:tool.name,url:origin+'/'+tool.slug+'/',description:tool.intro,applicationCategory:'UtilitiesApplication',operatingSystem:'All',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}},crumbs([['MyPDFBuilder','/'],['All PDF Tools','/tools/'],[tool.name,'/'+tool.slug+'/']])]));
 }
 const audioVideoMarks = {
   'compress-video':'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m9 10 3 2-3 2zM3 9h2m-2 6h2m14-6h2m-2 6h2"/></svg>',
@@ -151,7 +155,7 @@ function audioVideoSchema(tool) {
 }
 function audioVideoPage(route,title,description,body,tool=null) {
   if (!tool) body=body.replace('</main>',`<section class="av-info"><h2>Related articles</h2><p>Step-by-step guides for common document and file tasks.</p><ul class="cards">${audioVideoRelatedGuides}</ul></section></main>`);
-  const html=meta(replaceRoot(base,body,'av-page'),title,description,origin+'/'+route+'/')
+  const html=meta(replaceRoot(base,body,'av-page'),title,description,origin+'/'+route+'/').replace(ldPattern,'')
     .replace('</head>',`<script src="/content-theme.js"></script><script defer src="/localize-content.js"></script><script type="application/ld+json">${audioVideoSchema(tool)}</script>\n</head>`);
   writePage(route,html);
 }
@@ -195,18 +199,18 @@ const audioVideoLanding = fs.readFileSync(path.join(dist,'audio-video-tools','in
   .replaceAll('src="/localize-content.js"','src="../localize-content.js"');
 fs.writeFileSync(audioVideoPreviewPath,audioVideoLanding);
 const linkify = (text) => text.replace(/https:\/\/[^\s<]+[^\s<.,]/g,(url)=>`<a href="${url}" rel="noopener noreferrer">${url}</a>`);
-function staticPage(route,title,description,body,adPage='') {
+function staticPage(route,title,description,body,adPage='',pageTitle='') {
   const url=origin+'/'+route+'/';
   const pageNav = nav;
-  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/content-theme.js"></script><script defer src="/localize-content.js"></script><title>${esc(title)} | MyPDFBuilder</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}"><meta property="og:image" content="${origin}/brand/og-image.png"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/content.css">${adPage ? '<script type="module" src="/ad-loader.js"></script>' : ''}</head><body style="margin:0" ${adPage ? 'data-ad-page="'+adPage+'"' : ''}><div class="content-page">${pageNav}${body}${footer}</div></body></html>`;
+  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/content-theme.js"></script><script defer src="/localize-content.js"></script><title>${esc(pageTitle || (title.length > 45 ? title : title+' | MyPDFBuilder'))}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}"><meta property="og:image" content="${origin}/brand/og-image.png"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${adPage==='guide'?'article':'website'}"><meta property="og:site_name" content="MyPDFBuilder"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${origin}/brand/og-image.png"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/content.css">${ldScript(route.startsWith('guides/') ? [{'@type':'Article',headline:title,description,mainEntityOfPage:url,image:origin+'/brand/og-image.png',author:{'@type':'Organization',name:'MyPDFBuilder',url:origin+'/'},publisher:{'@type':'Organization',name:'MyPDFBuilder',logo:{'@type':'ImageObject',url:origin+'/brand/logo-512.png'}}},crumbs([['MyPDFBuilder','/'],['Guides','/guides/'],[title,'/'+route+'/']])] : [crumbs([['MyPDFBuilder','/'],[title,'/'+route+'/']])])}${adPage ? '<script type="module" src="/ad-loader.js"></script>' : ''}</head><body style="margin:0" ${adPage ? 'data-ad-page="'+adPage+'"' : ''}><div class="content-page">${pageNav}${body}${footer}</div></body></html>`;
   writePage(route,html);
 }
 staticPage('faq','Frequently Asked Questions','Answers to common questions about using MyPDFBuilder and its browser-based PDF tools.',`<main><p class="crumb">${link('/','MyPDFBuilder')} / FAQ</p><h1>MyPDFBuilder Frequently Asked Questions</h1><p class="intro">Find answers about file processing, PDF conversion and the available tools.</p>${siteFaq.map(({question,answer})=>`<section><h2>${esc(question)}</h2><p>${esc(answer)}</p></section>`).join('')}<p>${link('/tools/','Explore PDF tools')}</p></main>`);
-staticPage('guides','PDF Guides','Practical guides to PDF conversion, page layout and document preparation.',`<main><p class="crumb">${link('/','MyPDFBuilder')} / Guides</p><h1>PDF Guides</h1><p class="intro">Practical instructions for common PDF tasks and page layout choices.</p><ul class="cards">${guideCards}</ul></main>`);
+staticPage('guides','PDF Guides','Practical guides to PDF conversion, page layout and document preparation.',`<main><p class="crumb">${link('/','MyPDFBuilder')} / Guides</p><h1>PDF Guides</h1><p class="intro">Practical instructions for common PDF tasks and page layout choices.</p><ul class="cards">${guideCards}</ul></main>`,'','PDF Guides: Merge, Split, Compress & Convert | MyPDFBuilder');
 for (const g of guides) {
   const others=guides.filter((item)=>item.slug!==g.slug && item.tool===g.tool);
   const body=`<main><p class="crumb">${link('/','MyPDFBuilder')} / ${link('/guides/','Guides')} / ${esc(g.title)}</p><h1>${esc(g.title)}</h1><p class="intro">${esc(g.description)}</p><h2>Steps</h2><ol>${g.steps.map((s)=>`<li>${esc(s)}</li>`).join('')}</ol>${g.sections.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('')}<h2>Example and considerations</h2><p class="note">${esc(g.example)}</p><p><a class="action" href="/${g.tool}/">Open ${esc(names[g.tool])}</a></p><aside hidden data-ad-placement="guide-article-end" aria-label="Advertisement"></aside><h2>Related reading</h2><ul>${others.map((item)=>`<li>${link('/guides/'+item.slug+'/',item.title)}</li>`).join('')}<li>${link('/guides/','All PDF guides')}</li></ul><aside hidden data-ad-placement="guide-footer" aria-label="Advertisement"></aside></main>`;
-  staticPage('guides/'+g.slug,g.title,g.description,body,'guide');
+  staticPage('guides/'+g.slug,g.title,g.metaDescription,body,'guide');
 }
 for (const item of info) {
   const body=`<main><p class="crumb">${link('/','MyPDFBuilder')} / ${esc(item.title)}</p><h1>${esc(item.title)}</h1><p class="intro">${esc(item.description)}</p>${item.sections.map(([h,p])=>`<section><h2>${esc(h)}</h2><p>${linkify(esc(p))}</p></section>`).join('')}${item.slug==='contact' ? '<p><a class="action" href="mailto:support@mypdfbuilder.com">Open email draft</a> '+link('/#contact','Use the contact form')+'</p>' : ''}<p>${link('/guides/','Explore PDF guides')}</p></main>`;

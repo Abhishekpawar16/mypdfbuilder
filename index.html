@@ -3,14 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      try {
-        var savedTheme = localStorage.getItem('mypdfbuilder_theme_v1');
-        if (savedTheme === 'dark' || (!savedTheme && matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        }
-      } catch {}
-    </script>
+    <script src="/theme-init.js"></script>
     <title>MyPDFBuilder – Free Online Client-Side PDF Tools &amp; Text to PDF Converter</title>
     <meta
       name="description"
@@ -135,7 +128,6 @@
       property="og:description"
       content="All-in-one free online PDF platform: Text to PDF, JPG to PDF, Merge PDF, Split PDF, Compress PDF, PDF to JPG, and PDF Text Extractor."
     />
-    <meta property="og:site_name" content="MyPDFBuilder" />
 
     <meta property="og:image" content="https://mypdfbuilder.com/brand/og-image.png" />
     <meta property="og:image:width" content="1200" />

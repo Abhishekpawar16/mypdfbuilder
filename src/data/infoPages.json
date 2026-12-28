@@ -55,8 +55,16 @@
         "Hosting services may process routine request information such as IP address, browser details and requested URLs to serve pages. Provider retention periods have not been verified. The contact form opens an email draft that you choose whether to send."
       ],
       [
+        "Cookies and similar technologies",
+        "Essential browser storage keeps your theme, language and cookie choices. If advertising is enabled, third-party vendors, including Google, may use cookies to serve ads based on your earlier visits to this website or other websites."
+      ],
+      [
         "Advertising and choices",
         "The site includes an AdSense publisher identification tag. Advertising placements are disabled in the application by default. If advertising is enabled, Google may process browser and device information to deliver and measure ads. The site operator must configure applicable consent choices before enabling placements. For privacy questions or requests, email support@mypdfbuilder.com. Applicable rights depend on your location."
+      ],
+      [
+        "Opting out of personalised ads",
+        "Google's advertising cookies allow it and its partners to serve ads based on your visits to this and other sites. You can turn off personalised advertising in Google's Ads Settings at https://adssettings.google.com. You can also opt out of some third-party vendors' cookies at https://www.aboutads.info. Google explains how it uses information from sites that use its services at https://policies.google.com/technologies/partner-sites."
       ]
     ]
   },

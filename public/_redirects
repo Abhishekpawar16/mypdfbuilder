@@ -1,0 +1,4 @@
+/media /audio-video-tools/ 301
+/media/* /audio-video-tools/:splat 301
+/audio-video-tools/preview.html /audio-video-tools/ 301
+/audio-video-tools/preview /audio-video-tools/ 301

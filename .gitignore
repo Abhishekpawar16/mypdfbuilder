@@ -22,3 +22,4 @@ test-results/
 *.sw?
 *.log
 MyPDFBuilder-Cloudflare-Ready.bundle
+.wrangler/

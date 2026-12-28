@@ -254,7 +254,7 @@
     "outputLabel": "PCM WAV audio",
     "description": "Decode a browser-supported OGG audio file and save a PCM WAV copy.",
     "seoTitle": "Convert OGG to WAV Online | MyPDFBuilder",
-    "seoDescription": "Convert a browser-decodable OGG audio file to WAV in your browser.",
+    "seoDescription": "Convert a browser-decodable OGG audio file to WAV in your browser. Free to use, with processing on your own device.",
     "accept": "audio/ogg,.ogg,.oga",
     "extensions": [
       ".ogg",
@@ -311,7 +311,7 @@
     "outputLabel": "PCM WAV audio",
     "description": "Convert a browser-decodable AAC audio file into a PCM WAV copy.",
     "seoTitle": "Convert AAC to WAV Online | MyPDFBuilder",
-    "seoDescription": "Convert browser-supported AAC audio to PCM WAV locally.",
+    "seoDescription": "Convert browser-supported AAC audio to PCM WAV locally. Free to use, with processing on your own device.",
     "accept": "audio/aac,audio/mp4,.aac",
     "extensions": [
       ".aac"
@@ -550,7 +550,7 @@
     "outputLabel": "WebVTT subtitles",
     "description": "Convert valid SRT cue timestamps and text into a WebVTT subtitle file.",
     "seoTitle": "Convert SRT to VTT Online | MyPDFBuilder",
-    "seoDescription": "Convert a local SRT subtitle file to WebVTT text in your browser.",
+    "seoDescription": "Convert a local SRT subtitle file to WebVTT text in your browser. Free to use, with processing on your own device.",
     "accept": ".srt,application/x-subrip,text/plain",
     "extensions": [
       ".srt"
@@ -579,7 +579,7 @@
     "outputLabel": "SRT subtitles",
     "description": "Convert valid WebVTT cue timestamps and text into an SRT subtitle file.",
     "seoTitle": "Convert VTT to SRT Online | MyPDFBuilder",
-    "seoDescription": "Convert a local WebVTT subtitle file to SRT text in your browser.",
+    "seoDescription": "Convert a local WebVTT subtitle file to SRT text in your browser. Free to use, with processing on your own device.",
     "accept": ".vtt,text/vtt,text/plain",
     "extensions": [
       ".vtt"

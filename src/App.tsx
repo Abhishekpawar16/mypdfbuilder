@@ -164,8 +164,8 @@ export default function App() {
   const audioVideoTool = AUDIO_VIDEO_TOOLS.find((tool) => tool.slug === audioVideoSlug);
   const isPdfToolPage = !isHome && !isAudioVideoPage;
   const editorRoute = currentPath.replace(/^\/+|\/+$/g, '');
-  const activeSeo = editorRoute === 'crop-pdf' ? { ...TOOLS_SEO['edit-pdf'], slug: 'crop-pdf', name: 'Crop PDF', h1: 'Crop PDF Pages', seoTitle: 'Crop PDF Pages | MyPDFBuilder', seoDescription: 'Adjust the visible page boundary with a preview or percentage controls.' }
-    : editorRoute === 'watermark-pdf' ? { ...TOOLS_SEO['edit-pdf'], slug: 'watermark-pdf', name: 'Watermark PDF', h1: 'Add a Watermark to PDF', seoTitle: 'Watermark PDF Online | MyPDFBuilder', seoDescription: 'Add a text or image watermark with position, color and opacity options.' }
+  const activeSeo = editorRoute === 'crop-pdf' ? { ...TOOLS_SEO['edit-pdf'], slug: 'crop-pdf', name: 'Crop PDF', h1: 'Crop PDF Pages', seoTitle: 'Crop PDF Pages Online Free | MyPDFBuilder', seoDescription: 'Adjust the visible page boundary with a preview or percentage controls.' }
+    : editorRoute === 'watermark-pdf' ? { ...TOOLS_SEO['edit-pdf'], slug: 'watermark-pdf', name: 'Watermark PDF', h1: 'Add a Watermark to PDF', seoTitle: 'Add Watermark to PDF Online Free | MyPDFBuilder', seoDescription: 'Add a text or image watermark with position, color and opacity options.' }
     : TOOLS_SEO[activePlatformTool];
   const activeToolName = tr(activeSeo.name);
   const localizedHeroDescription = tr('Choose a file or drag & drop it here.');
@@ -173,7 +173,7 @@ export default function App() {
   useEffect(() => {
     const title = isAudioVideoPage
       ? (audioVideoTool?.seoTitle || 'Audio & Video Tools | MyPDFBuilder')
-      : isDirectory ? 'All PDF Tools | MyPDFBuilder' : isHome ? 'MyPDFBuilder – Free Online Client-Side PDF Tools & Text to PDF Converter' : activeSeo.seoTitle;
+      : isDirectory ? 'All PDF Tools – Free Online | MyPDFBuilder' : isHome ? 'MyPDFBuilder – Free Online Client-Side PDF Tools & Text to PDF Converter' : activeSeo.seoTitle;
     const description = isAudioVideoPage
       ? (audioVideoTool?.seoDescription || 'Convert, compress and extract compatible media files locally with MyPDFBuilder Audio & Video Tools.')
       : isHome ? 'Create, combine and convert documents with free browser PDF tools. Explore formats, settings and practical PDF guides.' : activeSeo.seoDescription;
@@ -635,7 +635,7 @@ export default function App() {
                 <div className="mx-auto flex max-w-md flex-col items-center">
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white"><FileUp className="h-6 w-6" /></span>
-                    <h3 className="text-xl font-extrabold tracking-tight">{activeToolName}</h3>
+                    <h2 className="text-xl font-extrabold tracking-tight">{activeToolName}</h2>
                   </div>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
                     {tr('Select a file from your device or drop it here.')}

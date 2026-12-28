@@ -23,7 +23,8 @@
         "If the file is too large",
         "Photos make up most of the size. Include fewer images, or resize very large photos before adding them. Structural PDF compression does not reduce image resolution."
       ]
-    ]
+    ],
+    "metaDescription": "Turn several JPG or PNG photos into one PDF: put them in order, pick a page size and margins, then check the result before sharing."
   },
   {
     "slug": "merge-pdfs",
@@ -49,7 +50,8 @@
         "Protected files",
         "A password-protected PDF may not load. Open it with the password in a PDF viewer and, if you are allowed to, save an unprotected copy before merging."
       ]
-    ]
+    ],
+    "metaDescription": "Combine several PDF files into one in the right order. Steps, file naming tips, what to check afterwards and how to handle protected files."
   },
   {
     "slug": "split-pdf-pages",
@@ -75,7 +77,8 @@
         "Sharing only what is needed",
         "Extracting pages is a simple way to avoid sending unrelated information. Open the new file and check every page before sharing, especially when the original contains personal details."
       ]
-    ]
+    ],
+    "metaDescription": "Extract single pages or ranges such as 2-4, 7 from a PDF into a new file. Steps, range examples and checks before you share."
   },
   {
     "slug": "reduce-pdf-size",
@@ -101,7 +104,8 @@
         "Check readability",
         "After any change, zoom in on small print, signatures and stamps. A file that meets the size limit is not useful if the recipient cannot read it."
       ]
-    ]
+    ],
+    "metaDescription": "Why some PDFs stay large, what structural compression can change, and practical ways to shrink scanned documents for email or uploads."
   },
   {
     "slug": "a4-vs-letter",
@@ -127,7 +131,8 @@
         "Printing a mismatched file",
         "If the PDF and paper differ, choose a fit-to-page option in the print dialog to avoid clipped edges. This scales the content slightly, so it is not suitable where exact measurements matter."
       ]
-    ]
+    ],
+    "metaDescription": "A4 is 210 × 297 mm and US Letter is 8.5 × 11 in. See where each is used and how to switch or print without clipped edges."
   },
   {
     "slug": "portrait-or-landscape",
@@ -153,7 +158,8 @@
         "Think about the reader",
         "On a phone, portrait pages fill the screen better. For slides shown on a monitor or projector, landscape is the natural choice."
       ]
-    ]
+    ],
+    "metaDescription": "Choose portrait or landscape for a PDF based on your widest content, how it will be read and whether you need to mix both."
   },
   {
     "slug": "prepare-application-documents",
@@ -179,7 +185,8 @@
         "Before you submit",
         "Open each final file from the folder you will upload from. Confirm it is the newest version, and keep a copy of exactly what you submitted along with any acknowledgement number."
       ]
-    ]
+    ],
+    "metaDescription": "A checklist for online applications: accepted formats, file size limits, clear scans, page order and final checks before you submit."
   },
   {
     "slug": "pdf-wont-open",
@@ -205,7 +212,8 @@
         "When nothing works",
         "Ask the sender to export the document again and send it as an attachment rather than copying it through a chat app that might alter it. Do not upload a confidential file to an unknown repair service."
       ]
-    ]
+    ],
+    "metaDescription": "Fix a PDF that will not open: check for incomplete downloads, password protection and damaged copies, and what to ask the sender."
   },
   {
     "slug": "text-documents-to-pdf",
@@ -231,7 +239,8 @@
         "Saving your work",
         "Keep the original text file so you can make changes later. A draft is stored in the browser only when Auto-Save is turned on, and clearing browser data removes it."
       ]
-    ]
+    ],
+    "metaDescription": "Convert typed text or a TXT file into a clean PDF: prepare paragraphs, set paper size and margins, and check special characters."
   },
   {
     "slug": "image-quality-in-pdfs",
@@ -257,6 +266,7 @@
         "Size against quality",
         "Larger images give more detail and a larger file. If there is an upload limit, resize a copy and compare it at full zoom before replacing anything."
       ]
-    ]
+    ],
+    "metaDescription": "Why pictures look blurry in a PDF and how to choose source images and scan resolution without making the file too large."
   }
 ]

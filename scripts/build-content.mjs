@@ -70,7 +70,7 @@ function meta(html, title, description, url) {
     [/<title>[\s\S]*?<\/title>/,`<title>${esc(title)}</title>`],
     [/<meta\s+name="description"[\s\S]*?\/>/,`<meta name="description" content="${esc(description)}" />`],
     [/<link\s+rel="canonical"[\s\S]*?\/>/,`<link rel="canonical" href="${url}" />`],
-    [/<meta\s+property="og:url"[\s\S]*?\/>/,`<meta property="og:url" content="${url}" />`],
+    [/<meta\s+property="og:url"[\s\S]*?\/>/,`<meta property="og:image" content="${origin}/brand/og-image.png"><meta property="og:url" content="${url}" />`],
     [/<meta\s+property="og:title"[\s\S]*?\/>/,`<meta property="og:title" content="${esc(title)}" />`],
     [/<meta\s+property="og:description"[\s\S]*?\/>/,`<meta property="og:description" content="${esc(description)}" />`],
     [/<meta\s+name="twitter:url"[\s\S]*?\/>/,`<meta name="twitter:url" content="${url}" />`],
@@ -197,7 +197,7 @@ fs.writeFileSync(audioVideoPreviewPath,audioVideoLanding);
 function staticPage(route,title,description,body,adPage='') {
   const url=origin+'/'+route+'/';
   const pageNav = nav;
-  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/content-theme.js"></script><script defer src="/localize-content.js"></script><title>${esc(title)} | MyPDFBuilder</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/content.css">${adPage ? '<script type="module" src="/ad-loader.js"></script>' : ''}</head><body style="margin:0" ${adPage ? 'data-ad-page="'+adPage+'"' : ''}><div class="content-page">${pageNav}${body}${footer}</div></body></html>`;
+  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/content-theme.js"></script><script defer src="/localize-content.js"></script><title>${esc(title)} | MyPDFBuilder</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}"><meta property="og:image" content="${origin}/brand/og-image.png"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/content.css">${adPage ? '<script type="module" src="/ad-loader.js"></script>' : ''}</head><body style="margin:0" ${adPage ? 'data-ad-page="'+adPage+'"' : ''}><div class="content-page">${pageNav}${body}${footer}</div></body></html>`;
   writePage(route,html);
 }
 staticPage('faq','Frequently Asked Questions','Answers to common questions about using MyPDFBuilder and its browser-based PDF tools.',`<main><p class="crumb">${link('/','MyPDFBuilder')} / FAQ</p><h1>MyPDFBuilder Frequently Asked Questions</h1><p class="intro">Find answers about file processing, PDF conversion and the available tools.</p>${siteFaq.map(({question,answer})=>`<section><h2>${esc(question)}</h2><p>${esc(answer)}</p></section>`).join('')}<p>${link('/tools/','Explore PDF tools')}</p></main>`);

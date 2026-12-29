@@ -36,7 +36,7 @@ const LEGAL_CONTENT: Record<Exclude<LegalDocType, null>, { title: string; body: 
 
         <div>
           <h3 className="text-base font-bold text-slate-900 dark:text-white"><T text={"Free to use"} /></h3>
-          <p className="mt-1"><T text={"All 16 tools on MyPDFBuilder are completely free to use with no sign-up, no watermarks, and no paywalls — so a quick task never costs you anything."} /></p>
+          <p className="mt-1"><T text={"All 21 tools on MyPDFBuilder are completely free to use with no sign-up, no watermarks, and no paywalls — so a quick task never costs you anything."} /></p>
         </div>
 
         <div>

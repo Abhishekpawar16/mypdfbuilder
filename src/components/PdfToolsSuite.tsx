@@ -1,5 +1,5 @@
 import { T } from './SiteTranslation';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { lazy, useEffect, useRef, useState } from 'react';
 import { PDFDocument, StandardFonts, degrees } from 'pdf-lib';
 import JSZip from 'jszip';
 import type * as XLSX from 'xlsx';
@@ -44,7 +44,10 @@ export type ActivePlatformTool =
   | 'pdf-to-powerpoint'
   | 'pdf-to-excel'
   | 'pdf-to-pdfa'
-  | 'edit-pdf';
+  | 'edit-pdf'
+  | 'sign-pdf'
+  | 'protect-pdf'
+  | 'unlock-pdf';
 
 interface PdfToolsSuiteProps {
   activeTool: Exclude<ActivePlatformTool, 'text-to-pdf'>;
@@ -52,6 +55,9 @@ interface PdfToolsSuiteProps {
   filePickerInputRef: React.Ref<HTMLInputElement>;
   onSendTextToEditor: (extractedText: string) => void;
 }
+
+const SignPdf = lazy(() => import('./SignPdf'));
+const SecurityTools = lazy(() => import('./SecurityTools'));
 
 function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -517,6 +523,9 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
           </button>
         </div>
       )}
+
+      {activeTool === 'sign-pdf' && <SignPdf language={language} filePickerInputRef={filePickerInputRef} />}
+      {(activeTool === 'protect-pdf' || activeTool === 'unlock-pdf') && <SecurityTools mode={activeTool === 'protect-pdf' ? 'protect' : 'unlock'} language={language} filePickerInputRef={filePickerInputRef} />}
 
       {activeTool === 'split-pdf' && (
         <div className="space-y-4">

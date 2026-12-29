@@ -164,8 +164,8 @@ export default function App() {
   const audioVideoTool = AUDIO_VIDEO_TOOLS.find((tool) => tool.slug === audioVideoSlug);
   const isPdfToolPage = !isHome && !isAudioVideoPage;
   const editorRoute = currentPath.replace(/^\/+|\/+$/g, '');
-  const activeSeo = editorRoute === 'crop-pdf' ? { ...TOOLS_SEO['edit-pdf'], slug: 'crop-pdf', name: 'Crop PDF', h1: 'Crop PDF Pages', seoTitle: 'Crop PDF Pages Online Free | MyPDFBuilder', seoDescription: 'Adjust the visible page boundary with a preview or percentage controls.' }
-    : editorRoute === 'watermark-pdf' ? { ...TOOLS_SEO['edit-pdf'], slug: 'watermark-pdf', name: 'Watermark PDF', h1: 'Add a Watermark to PDF', seoTitle: 'Add Watermark to PDF Online Free | MyPDFBuilder', seoDescription: 'Add a text or image watermark with position, color and opacity options.' }
+  const activeSeo = editorRoute === 'crop-pdf' ? { ...TOOLS_SEO['edit-pdf'], slug: 'crop-pdf', name: 'Crop PDF', h1: 'Crop PDF Pages', seoTitle: 'Crop PDF Pages Online Free | MyPDFBuilder', seoDescription: 'Crop PDF pages online free. Trim margins with a preview or percentages, on one page or all pages, right in your browser.' }
+    : editorRoute === 'watermark-pdf' ? { ...TOOLS_SEO['edit-pdf'], slug: 'watermark-pdf', name: 'Watermark PDF', h1: 'Add a Watermark to PDF', seoTitle: 'Add Watermark to PDF Online Free | MyPDFBuilder', seoDescription: 'Add a text or image watermark to a PDF free. Set size, color, opacity, angle and position, right in your browser.' }
     : TOOLS_SEO[activePlatformTool];
   const activeToolName = tr(activeSeo.name);
   const localizedHeroDescription = tr('Choose a file or drag & drop it here.');
@@ -954,7 +954,7 @@ export default function App() {
             ))}
           </div>
         </section>}
-        {isPdfToolPage && <ToolArticle tool={activePlatformTool} />}
+        {isPdfToolPage && <ToolArticle tool={activePlatformTool} route={editorRoute} />}
 
         {isHome && !isDirectory && <RelatedGuides tr={tr} />}
         {/* FAQ */}

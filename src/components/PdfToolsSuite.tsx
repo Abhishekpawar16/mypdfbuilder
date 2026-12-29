@@ -9,7 +9,7 @@ import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { CropPreview, FULL_CROP, type CropRect } from './CropPreview';
 import { PdfTextEditor, type TextAnnotation } from './PdfTextEditor';
 import { drawEditorText } from '../utils/pdfEditorText';
-import { createTextPdf, type TextBlock } from '../utils/textDocument';
+import { createTextPdf, htmlToBlocks, type TextBlock } from '../utils/textDocument';
 import { buildPptx, type PptxPage } from '../utils/pptx';
 import {
   Presentation,
@@ -405,13 +405,13 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
     setStatus(null);
     try {
       const parsed = new DOMParser().parseFromString(htmlInput, 'text/html');
-      const plain = (parsed.body.textContent || '').trim();
-      if (!plain) {
+      const blocks = htmlToBlocks(parsed.body);
+      if (!blocks.length) {
         setStatus({ type: 'error', msg: 'Please enter some HTML content first.' });
         setBusy(false);
         return;
       }
-      const doc = await createTextPdf([{ text: plain }], { width: 210, height: 297, margin: 20 });
+      const doc = await createTextPdf(blocks, { width: 210, height: 297, margin: 20 });
       doc.save('html-mypdfbuilder.pdf');
       setStatus({ type: 'success', msg: 'Converted HTML content to html-mypdfbuilder.pdf.' });
     } catch (e) {
@@ -541,8 +541,9 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
           {splitFile && (
             <div className="flex flex-wrap items-end gap-3">
               <div className="flex-1">
-                <label className="mb-1 block text-xs font-semibold">{tr('Page Ranges')} (1 – {splitPageCount})</label>
+                <label htmlFor="split-page-ranges" className="mb-1 block text-xs font-semibold">{tr('Page Ranges')} (1 – {splitPageCount})</label>
                 <input
+                  id="split-page-ranges"
                   type="text"
                   value={splitRange}
                   onChange={(e) => setSplitRange(e.target.value)}
@@ -1177,8 +1178,8 @@ export const PdfToolsSuite: React.FC<PdfToolsSuiteProps> = ({ activeTool, langua
               </div>
               <PdfTextEditor key={editRevision} file={editFile} page={editPage} rotation={editRotateDeg} annotations={editAnnotations} onChange={setEditAnnotations} />
               <div>
-                <label className="mb-1 block text-xs font-semibold">{tr('Optional Watermark')}</label>
-                <input type="text" value={editWatermark} onChange={(e) => setEditWatermark(e.target.value)} placeholder={tr("e.g. CONFIDENTIAL")} className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950" />
+                <label htmlFor="pdf-watermark-text" className="mb-1 block text-xs font-semibold">{tr('Optional Watermark')}</label>
+                <input id="pdf-watermark-text" type="text" value={editWatermark} onChange={(e) => setEditWatermark(e.target.value)} placeholder={tr("e.g. CONFIDENTIAL")} className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950" />
                 <label className="mt-2 block text-xs"><T text={"Image watermark (PNG or JPG)"} /><input type="file" accept="image/png,image/jpeg" className="mt-1 block w-full text-xs" onChange={(e) => setWatermarkImage(e.target.files?.[0] || null)} />
                 </label>
                 <div className="mt-2 flex flex-wrap gap-2 text-xs">

@@ -14,5 +14,8 @@
   "pdf-to-powerpoint": "PDF → PPTX",
   "pdf-to-excel": "PDF → XLSX",
   "pdf-to-pdfa": "PDF → PDF with updated metadata",
-  "edit-pdf": "PDF → edited PDF"
+  "edit-pdf": "PDF → edited PDF",
+  "sign-pdf": "PDF → signed PDF (PNG or JPG signature optional)",
+  "protect-pdf": "PDF → password-protected PDF",
+  "unlock-pdf": "Protected PDF + password → PDF"
 }

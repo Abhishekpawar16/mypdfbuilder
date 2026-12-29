@@ -1,5 +1,7 @@
 {
-  "edit-pdf": [["/crop-pdf/", "Crop PDF"], ["/watermark-pdf/", "Watermark PDF"]],
-  "merge-pdf": [["/guides/reduce-pdf-size/", "How to reduce PDF file size"]],
-  "split-pdf": [["/guides/reduce-pdf-size/", "How to reduce PDF file size"]]
+  "edit-pdf": [["/crop-pdf/", "Crop PDF"], ["/watermark-pdf/", "Watermark PDF"], ["/sign-pdf/", "Sign PDF"]],
+  "merge-pdf": [["/guides/reduce-pdf-size/", "How to reduce PDF file size"], ["/sign-pdf/", "Sign PDF"], ["/protect-pdf/", "Protect PDF"]],
+  "split-pdf": [["/guides/reduce-pdf-size/", "How to reduce PDF file size"]],
+  "compress-pdf": [["/protect-pdf/", "Protect PDF"]],
+  "word-to-pdf": [["/sign-pdf/", "Sign PDF"]]
 }

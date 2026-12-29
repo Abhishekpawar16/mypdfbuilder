@@ -142,5 +142,35 @@
       "Apply edits and download the result."
     ],
     "note": "The editor applies the selected page edits when you download. Review the output before submitting it."
+  },
+  "sign-pdf": {
+    "intro": "Add your signature to a PDF by drawing it, typing your name or uploading an image, then place it on the pages you choose.",
+    "steps": [
+      "Choose a PDF up to 25 MB.",
+      "Draw, type or upload your signature.",
+      "Select Add to this page, then drag it into place and resize it. Use the page selector for other pages.",
+      "Select Download Signed PDF and check the file."
+    ],
+    "note": "This adds a picture of your signature. It is not a certificate-based digital signature, does not verify who signed, and may not be accepted where a qualified electronic signature is required. Changing a PDF that already has a digital signature can invalidate that signature."
+  },
+  "protect-pdf": {
+    "intro": "Lock a PDF with a password so that it cannot be opened without it. The file is encrypted with AES-256.",
+    "steps": [
+      "Choose a PDF up to 50 MB.",
+      "Enter a strong password and type it again to confirm.",
+      "Select Protect & Download PDF.",
+      "Open the downloaded copy and confirm that it asks for the password."
+    ],
+    "note": "MyPDFBuilder cannot recover a forgotten password. Keep your original file. Anyone who knows the password can open and copy the document. Very old PDF readers may not open AES-256 files."
+  },
+  "unlock-pdf": {
+    "intro": "Remove the password from a PDF when you know it and are allowed to do so, and download a copy that opens normally.",
+    "steps": [
+      "Choose a protected PDF up to 50 MB.",
+      "Enter its password.",
+      "Select Unlock & Download PDF.",
+      "Open the copy and check its pages."
+    ],
+    "note": "This tool does not guess, crack or bypass passwords. Only unlock documents you own or have permission to change. A file that only restricts printing or editing needs its owner password."
   }
 }

@@ -158,5 +158,55 @@
       "question": "Do the page contents change?",
       "answer": "The tool is meant to change document properties only. Open the copy and check the pages before you replace your original."
     }
+  ],
+  "sign-pdf": [
+    {
+      "question": "Is this a legally binding digital signature?",
+      "answer": "It is a simple electronic signature: an image placed on the page. It has no certificate or identity check. Whether it is accepted depends on the document, the recipient and local law."
+    },
+    {
+      "question": "Is my PDF or signature uploaded?",
+      "answer": "No. The file and the signature are processed in your browser and are not sent to MyPDFBuilder."
+    },
+    {
+      "question": "Can I sign more than one page?",
+      "answer": "Yes. Add signatures page by page, or select one and use Copy to all pages."
+    },
+    {
+      "question": "Is my signature saved for next time?",
+      "answer": "No. It is kept only while this page is open."
+    }
+  ],
+  "protect-pdf": [
+    {
+      "question": "How strong is the encryption?",
+      "answer": "The copy uses AES-256, the strongest encryption in the PDF standard. Your protection still depends on choosing a password that is hard to guess."
+    },
+    {
+      "question": "Is my password uploaded or stored?",
+      "answer": "No. Encryption runs in your browser. The password is not sent, saved or logged by MyPDFBuilder."
+    },
+    {
+      "question": "What if I forget the password?",
+      "answer": "It cannot be recovered. Keep the original file or store the password in a password manager."
+    },
+    {
+      "question": "Can I protect a PDF that already has a password?",
+      "answer": "Unlock it with the current password first, then protect the unlocked copy with a new one."
+    }
+  ],
+  "unlock-pdf": [
+    {
+      "question": "Can this open a PDF if I forgot the password?",
+      "answer": "No. You need the correct password. The tool does not crack or bypass encryption."
+    },
+    {
+      "question": "Is the password sent anywhere?",
+      "answer": "No. The file is decrypted in your browser and the password is not stored."
+    },
+    {
+      "question": "Why is an owner password requested?",
+      "answer": "Some PDFs open without a password but limit printing or editing. Removing those limits requires the password set by the document owner."
+    }
   ]
 }

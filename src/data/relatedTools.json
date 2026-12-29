@@ -78,5 +78,20 @@
     "split-pdf",
     "merge-pdf",
     "pdf-to-pdfa"
+  ],
+  "sign-pdf": [
+    "edit-pdf",
+    "protect-pdf",
+    "merge-pdf"
+  ],
+  "protect-pdf": [
+    "unlock-pdf",
+    "sign-pdf",
+    "compress-pdf"
+  ],
+  "unlock-pdf": [
+    "protect-pdf",
+    "sign-pdf",
+    "merge-pdf"
   ]
 }

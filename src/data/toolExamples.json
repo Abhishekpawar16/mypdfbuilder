@@ -14,5 +14,8 @@
   "pdf-to-powerpoint": "For a slide deck exported as PDF, page images can preserve the visible appearance. Text in an image cannot be edited as a native slide text box.",
   "pdf-to-excel": "For a report containing a table, check the resulting rows and columns against the original. A PDF may store text in reading order without explicit table cells.",
   "pdf-to-pdfa": "For an archive submission, review the document metadata and confirm the receiving organization’s requirements. Metadata alone does not establish PDF/A conformance.",
-  "edit-pdf": "For a landscape page scanned sideways, select that page and rotate it until the text is upright. Check neighboring pages before downloading the edited copy."
+  "edit-pdf": "For a landscape page scanned sideways, select that page and rotate it until the text is upright. Check neighboring pages before downloading the edited copy.",
+  "sign-pdf": "For a three-page rental agreement, place your signature on the last page, then use Copy to all pages and make each copy smaller if every page needs your initials.",
+  "protect-pdf": "Before emailing a salary statement, protect it and tell the recipient the password by phone or a separate message, not in the same email.",
+  "unlock-pdf": "If a bank statement asks for a password every time you open it, unlock a copy for your own records and keep that copy somewhere private."
 }

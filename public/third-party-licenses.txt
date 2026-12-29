@@ -1,0 +1,9 @@
+Third-party components used by the Sign, Protect and Unlock PDF tools
+
+qpdf (https://github.com/qpdf/qpdf) - Apache License 2.0, used as WebAssembly through
+@neslinesli93/qpdf-wasm (ISC License). The WebAssembly build includes zlib and libjpeg-turbo
+under their own licences. Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+This software is based in part on the work of the Independent JPEG Group.
+
+Great Vibes, Dancing Script and Caveat fonts - SIL Open Font License 1.1
+https://openfontlicense.org

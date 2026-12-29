@@ -1,4 +1,4 @@
-import { AudioLines, AudioWaveform, BookOpen, Captions, Combine, Crop, Disc3, FileArchive, FileAudio, FileCode2, FileImage, FileText, FileType, FileVideo, Film, Info, Layers, ListMusic, Minimize2, Music, Pencil, Presentation, Radio, RefreshCw, Scissors, Shrink, Stamp, Table, Video, Volume2, Clapperboard, type LucideIcon } from 'lucide-react';
+import { AudioLines, AudioWaveform, BookOpen, Captions, Combine, Crop, Disc3, FileArchive, FileAudio, FileCode2, FileImage, FileText, FileType, FileVideo, Film, Info, Layers, ListMusic, Lock, Minimize2, PenLine, Music, Pencil, Presentation, Radio, RefreshCw, Scissors, Shrink, Stamp, Table, Unlock, Video, Volume2, Clapperboard, type LucideIcon } from 'lucide-react';
 import TOOL_CONTENT from './toolContent.json';
 import mediaTools from './audioVideoTools.json';
 
@@ -12,7 +12,8 @@ const pdf = (slug: string, name: string, icon: LucideIcon, description = intro(s
 export const PDF_GROUPS: CatalogGroup[] = [
   { title: 'Organize PDF', tools: [pdf('merge-pdf', 'Merge PDF', Layers), pdf('split-pdf', 'Split PDF', Scissors)] },
   { title: 'Optimize PDF', tools: [pdf('compress-pdf', 'Compress PDF', Minimize2)] },
-  { title: 'Edit PDF', tools: [pdf('edit-pdf', 'Edit PDF', Pencil), pdf('crop-pdf', 'Crop PDF', Crop, 'Adjust the visible page boundary with a preview and crop controls.'), pdf('watermark-pdf', 'Watermark PDF', Stamp, 'Add a text or image watermark with position, color and opacity options.')] },
+  { title: 'Edit PDF', tools: [pdf('edit-pdf', 'Edit PDF', Pencil), pdf('crop-pdf', 'Crop PDF', Crop, 'Adjust the visible page boundary with a preview and crop controls.'), pdf('watermark-pdf', 'Watermark PDF', Stamp, 'Add a text or image watermark with position, color and opacity options.'), pdf('sign-pdf', 'Sign PDF', PenLine)] },
+  { title: 'PDF Security', tools: [pdf('protect-pdf', 'Protect PDF', Lock), pdf('unlock-pdf', 'Unlock PDF', Unlock)] },
   { title: 'Convert to PDF', tools: [pdf('jpg-to-pdf', 'JPG to PDF', FileImage), pdf('word-to-pdf', 'Word to PDF', FileText), pdf('powerpoint-to-pdf', 'PowerPoint to PDF', Presentation), pdf('excel-to-pdf', 'Excel to PDF', Table), pdf('html-to-pdf', 'HTML to PDF', FileCode2), pdf('text-to-pdf', 'Text to PDF', FileType)] },
   { title: 'Convert from PDF', tools: [pdf('pdf-to-jpg', 'PDF to JPG', FileImage), pdf('pdf-to-word', 'PDF to Word', FileText), pdf('pdf-to-powerpoint', 'PDF to PowerPoint', Presentation), pdf('pdf-to-excel', 'PDF to Excel', Table), pdf('pdf-to-text', 'PDF to Text', BookOpen)] },
   { title: 'PDF utilities', tools: [pdf('pdf-to-pdfa', 'PDF Archive Metadata', FileArchive)] },

@@ -31,8 +31,7 @@ import {
   Sparkles,
   Trash2,
   Undo2,
-  X,
-} from 'lucide-react';
+  X, Lock, PenLine, Unlock } from 'lucide-react';
 import { ToolArticle } from './components/ToolArticle';
 import { ToolDirectory } from './components/ToolDirectory';
 import { AudioVideoTools } from './components/AudioVideoTools';
@@ -91,6 +90,9 @@ const PLATFORM_TABS: { id: ActivePlatformTool; label: string; icon: React.Compon
   { id: 'pdf-to-excel', label: 'PDF to Excel', icon: Table },
   { id: 'pdf-to-pdfa', label: 'PDF Archive Metadata', icon: ShieldCheck },
   { id: 'edit-pdf', label: 'Edit PDF', icon: FileText },
+  { id: 'sign-pdf', label: 'Sign PDF', icon: PenLine },
+  { id: 'protect-pdf', label: 'Protect PDF', icon: Lock },
+  { id: 'unlock-pdf', label: 'Unlock PDF', icon: Unlock },
 ];
 
 const UI_TRANSLATIONS: Record<string, { dir: 'ltr' | 'rtl'; cta: string; start: string; upload: string; choose: string; tools: string; how: string; faq: string; contact: string }> = {
@@ -438,7 +440,8 @@ export default function App() {
     const files = Array.from(input.files);
     const limit = activePlatformTool === 'text-to-pdf' ? 5
       : ['powerpoint-to-pdf', 'excel-to-pdf'].includes(activePlatformTool) ? 15
-      : ['pdf-to-word', 'pdf-to-powerpoint', 'pdf-to-excel', 'pdf-to-pdfa', 'edit-pdf'].includes(activePlatformTool) ? 25
+      : ['pdf-to-word', 'pdf-to-powerpoint', 'pdf-to-excel', 'pdf-to-pdfa', 'edit-pdf', 'sign-pdf'].includes(activePlatformTool) && !input.accept.includes('image/') ? 25
+      : ['protect-pdf', 'unlock-pdf'].includes(activePlatformTool) ? 50
       : null;
     const invalid = extensions.length > 0 && files.some((file) => !extensions.some((extension) => file.name.toLowerCase().endsWith(extension)));
     const tooLarge = limit !== null && files.some((file) => file.size > limit * 1024 * 1024);

@@ -16,10 +16,12 @@ const aliases: Partial<Record<ActivePlatformTool, string>> = {
   'compress-pdf': 'reduce size shrink optimize', 'jpg-to-pdf': 'image png photo webp pictures',
   'pdf-to-jpg': 'image picture photo export', 'pdf-to-text': 'extract words text',
   'edit-pdf': 'annotate add text rotate pages', 'pdf-to-pdfa': 'archive metadata',
+  'sign-pdf': 'signature esign fill sign', 'protect-pdf': 'password encrypt lock secure', 'unlock-pdf': 'decrypt remove password',
 };
 function categoryFor(id: string): Category {
   const group = PDF_GROUPS.find((item) => item.tools.some((tool) => tool.slug === id))!.title;
   if (group === 'Organize PDF' || group === 'Optimize PDF' || group === 'Edit PDF') return group;
+  if (group === 'PDF Security') return 'Edit PDF';
   return 'Convert PDF';
 }
 const POPULAR = ['merge-pdf', 'compress-pdf', 'jpg-to-pdf', 'pdf-to-word'];

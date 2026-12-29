@@ -6,7 +6,7 @@ type Props = { tr: (phrase: string) => string; lang: string; onLanguage: (lang: 
 
 export const UTILITIES: [Utility, string][] = [['word-counter', 'Word Counter'], ['char-counter', 'Character Counter'], ['page-calculator', 'PDF Page Size Calculator'], ['text-formatter', 'Text Formatter']];
 const LANGUAGE_NAMES = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', hi: 'हिन्दी', pt: 'Português', zh: '中文', ar: 'العربية', ja: '日本語', ko: '한국어', ru: 'Русский', it: 'Italiano', tr: 'Türkçe', id: 'Indonesia', bn: 'বাংলা' };
-const PDF_LINKS = ['merge-pdf', 'split-pdf', 'compress-pdf', 'jpg-to-pdf', 'pdf-to-word', 'edit-pdf', 'text-to-pdf'].map(findTool);
+const PDF_LINKS = ['merge-pdf', 'split-pdf', 'compress-pdf', 'jpg-to-pdf', 'pdf-to-word', 'edit-pdf', 'sign-pdf', 'protect-pdf', 'text-to-pdf'].map(findTool);
 const MEDIA_LINKS = ['audio-to-wav', 'compress-audio', 'audio-trimmer', 'compress-video', 'video-to-webm', 'extract-audio'].map(findTool);
 const link = 'inline-block py-1 hover:text-ink hover:underline dark:hover:text-white';
 

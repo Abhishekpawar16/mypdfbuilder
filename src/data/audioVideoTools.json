@@ -83,6 +83,17 @@
         "question": "How long does compression take?",
         "answer": "Keep the tab open and visible while it works. The video is recorded as it plays, so a five-minute clip takes about five minutes."
       }
+    ],
+    "steps": [
+      "Select a browser-playable video file under 100 MB and ten minutes.",
+      "Choose output resolution and quality.",
+      "Play through local conversion, compare the output size and download the WebM file."
+    ],
+    "related": [
+      "video-trimmer",
+      "video-to-webm",
+      "extract-audio",
+      "video-metadata"
     ]
   },
   {
@@ -109,6 +120,17 @@
         "question": "How long does conversion take?",
         "answer": "Keep the tab open and visible while it works. The video is recorded as it plays, so a five-minute clip takes about five minutes."
       }
+    ],
+    "steps": [
+      "Select a browser-playable video file under 100 MB and ten minutes.",
+      "Choose output resolution and quality.",
+      "Play through local conversion, compare the output size and download the WebM file."
+    ],
+    "related": [
+      "compress-video",
+      "mp4-to-webm",
+      "mov-to-webm",
+      "mkv-to-webm"
     ]
   },
   {
@@ -135,6 +157,17 @@
         "question": "Why is no audio track detected?",
         "answer": "The video may be silent, or your browser may not be able to decode its audio codec. Check that you can hear sound in the preview."
       }
+    ],
+    "steps": [
+      "Select a playable video under 100 MB and ten minutes.",
+      "Start local playback capture. The video must contain an audio track and your browser must support audio-only recording.",
+      "Preview and download the audio-only result."
+    ],
+    "related": [
+      "audio-trimmer",
+      "audio-to-wav",
+      "video-trimmer",
+      "compress-video"
     ]
   },
   {
@@ -161,6 +194,17 @@
         "question": "Which settings can I change?",
         "answer": "You can choose the sample rate, channel count and bit depth. The starting setting is 22,050 Hz, mono, 16-bit; choose 44,100 Hz stereo to keep more detail from music."
       }
+    ],
+    "steps": [
+      "Select a browser-decodable audio file under 50 MB and five minutes.",
+      "Choose the WAV sample rate, channel count and bit depth.",
+      "Preview the PCM WAV result and download it."
+    ],
+    "related": [
+      "mp3-to-wav",
+      "m4a-to-wav",
+      "compress-audio",
+      "audio-trimmer"
     ]
   },
   {
@@ -187,6 +231,17 @@
         "question": "Can I compress an MP3 here?",
         "answer": "No. This tool accepts PCM WAV only and creates WAV output."
       }
+    ],
+    "steps": [
+      "Select a PCM WAV file under 50 MB and five minutes.",
+      "Choose a sample rate, channel count and bit depth.",
+      "Compare the actual output size and download the WAV copy."
+    ],
+    "related": [
+      "audio-to-wav",
+      "audio-trimmer",
+      "merge-wav-audio",
+      "audio-metadata"
     ]
   },
   {
@@ -215,6 +270,17 @@
         "question": "Will converting MP3 to WAV improve the sound?",
         "answer": "No. The file gets larger, but detail removed by MP3 compression does not come back."
       }
+    ],
+    "steps": [
+      "Select a browser-decodable audio file under 50 MB and five minutes.",
+      "Choose the WAV sample rate, channel count and bit depth.",
+      "Preview the PCM WAV result and download it."
+    ],
+    "related": [
+      "audio-to-wav",
+      "m4a-to-wav",
+      "compress-audio",
+      "audio-trimmer"
     ]
   },
   {
@@ -243,6 +309,17 @@
         "question": "Why does my M4A file fail to convert?",
         "answer": "Your browser may not decode the codec inside it, or the file may be protected. Try another current browser."
       }
+    ],
+    "steps": [
+      "Select a browser-decodable audio file under 50 MB and five minutes.",
+      "Choose the WAV sample rate, channel count and bit depth.",
+      "Preview the PCM WAV result and download it."
+    ],
+    "related": [
+      "mp3-to-wav",
+      "aac-to-wav",
+      "audio-to-wav",
+      "compress-audio"
     ]
   },
   {
@@ -272,6 +349,17 @@
         "question": "Why does my OGG file fail to convert?",
         "answer": "Decoding depends on your browser. If it fails, try a current version of Chrome, Edge or Firefox."
       }
+    ],
+    "steps": [
+      "Select a browser-decodable audio file under 50 MB and five minutes.",
+      "Choose the WAV sample rate, channel count and bit depth.",
+      "Preview the PCM WAV result and download it."
+    ],
+    "related": [
+      "flac-to-wav",
+      "audio-to-wav",
+      "compress-audio",
+      "merge-wav-audio"
     ]
   },
   {
@@ -300,6 +388,17 @@
         "question": "Is FLAC to WAV conversion lossless?",
         "answer": "Not necessarily. The result depends on your browser's decoder and the output settings, which may resample or mix down the audio. Keep the original FLAC file."
       }
+    ],
+    "steps": [
+      "Select a browser-decodable audio file under 50 MB and five minutes.",
+      "Choose the WAV sample rate, channel count and bit depth.",
+      "Preview the PCM WAV result and download it."
+    ],
+    "related": [
+      "ogg-to-wav",
+      "audio-to-wav",
+      "compress-audio",
+      "merge-wav-audio"
     ]
   },
   {
@@ -328,6 +427,17 @@
         "question": "Why does my AAC file fail to convert?",
         "answer": "Decoding depends on your browser and the way the file was packaged. Try another current browser."
       }
+    ],
+    "steps": [
+      "Select a browser-decodable audio file under 50 MB and five minutes.",
+      "Choose the WAV sample rate, channel count and bit depth.",
+      "Preview the PCM WAV result and download it."
+    ],
+    "related": [
+      "m4a-to-wav",
+      "audio-to-wav",
+      "compress-audio",
+      "audio-trimmer"
     ]
   },
   {
@@ -357,6 +467,17 @@
         "question": "How long does conversion take?",
         "answer": "Keep the tab open and visible while it works. The video is recorded as it plays, so a five-minute clip takes about five minutes."
       }
+    ],
+    "steps": [
+      "Select a browser-playable video file under 100 MB and ten minutes.",
+      "Choose output resolution and quality.",
+      "Play through local conversion, compare the output size and download the WebM file."
+    ],
+    "related": [
+      "video-to-webm",
+      "mov-to-webm",
+      "compress-video",
+      "video-trimmer"
     ]
   },
   {
@@ -385,6 +506,17 @@
         "question": "How long does conversion take?",
         "answer": "Keep the tab open and visible while it works. The video is recorded as it plays, so a five-minute clip takes about five minutes."
       }
+    ],
+    "steps": [
+      "Select a browser-playable video file under 100 MB and ten minutes.",
+      "Choose output resolution and quality.",
+      "Play through local conversion, compare the output size and download the WebM file."
+    ],
+    "related": [
+      "mp4-to-webm",
+      "mkv-to-webm",
+      "compress-video",
+      "video-trimmer"
     ]
   },
   {
@@ -413,6 +545,17 @@
         "question": "How long does conversion take?",
         "answer": "Keep the tab open and visible while it works. The video is recorded as it plays, so a five-minute clip takes about five minutes."
       }
+    ],
+    "steps": [
+      "Select a browser-playable video file under 100 MB and ten minutes.",
+      "Choose output resolution and quality.",
+      "Play through local conversion, compare the output size and download the WebM file."
+    ],
+    "related": [
+      "mp4-to-webm",
+      "mov-to-webm",
+      "compress-video",
+      "video-metadata"
     ]
   },
   {
@@ -438,6 +581,17 @@
         "question": "What format is the trimmed file?",
         "answer": "PCM WAV. You can choose the sample rate, channel count and bit depth. The starting setting is 22,050 Hz, mono, 16-bit; choose 44,100 Hz stereo to keep more detail from music."
       }
+    ],
+    "steps": [
+      "Select an audio file your browser can decode.",
+      "Set the start and end time and optional WAV output settings.",
+      "Review the selected segment and download its PCM WAV output."
+    ],
+    "related": [
+      "audio-to-wav",
+      "merge-wav-audio",
+      "compress-audio",
+      "extract-audio"
     ]
   },
   {
@@ -463,6 +617,17 @@
         "question": "Is the clip cut without re-encoding?",
         "answer": "No. The selected section is played and recorded again as WebM, so quality and file size depend on your settings."
       }
+    ],
+    "steps": [
+      "Select a playable video under 100 MB and ten minutes.",
+      "Set the start and end time and choose WebM output quality.",
+      "Record and preview the selected segment, then download the WebM file."
+    ],
+    "related": [
+      "compress-video",
+      "video-to-webm",
+      "extract-audio",
+      "video-metadata"
     ]
   },
   {
@@ -488,6 +653,17 @@
         "question": "What format is the merged file?",
         "answer": "A 44,100 Hz, stereo, 16-bit WAV. The files are joined in the order shown, without crossfades."
       }
+    ],
+    "steps": [
+      "Choose two to ten PCM WAV files under the combined size limit.",
+      "Reorder or remove files to set the final sequence.",
+      "Join the audio and download one WAV file."
+    ],
+    "related": [
+      "audio-to-wav",
+      "audio-trimmer",
+      "compress-audio",
+      "mp3-to-wav"
     ]
   },
   {
@@ -513,6 +689,17 @@
         "question": "Is my audio file changed?",
         "answer": "No. The tool only reads it."
       }
+    ],
+    "steps": [
+      "Choose a supported media file.",
+      "Review the file and playback details exposed by your browser.",
+      "Remove the file from the tool when you are finished."
+    ],
+    "related": [
+      "video-metadata",
+      "audio-to-wav",
+      "audio-trimmer",
+      "compress-audio"
     ]
   },
   {
@@ -538,6 +725,17 @@
         "question": "Is my video file changed?",
         "answer": "No. The tool only reads it."
       }
+    ],
+    "steps": [
+      "Choose a supported media file.",
+      "Review the file and playback details exposed by your browser.",
+      "Remove the file from the tool when you are finished."
+    ],
+    "related": [
+      "audio-metadata",
+      "compress-video",
+      "video-trimmer",
+      "video-to-webm"
     ]
   },
   {
@@ -567,6 +765,17 @@
         "question": "Can it create subtitles from a video?",
         "answer": "No. It converts an existing SRT file and does not transcribe speech."
       }
+    ],
+    "steps": [
+      "Choose a valid SRT or WebVTT subtitle file.",
+      "Convert its cue timestamps and text to the other subtitle format.",
+      "Download the converted subtitle file."
+    ],
+    "related": [
+      "vtt-to-srt",
+      "video-to-webm",
+      "video-trimmer",
+      "video-metadata"
     ]
   },
   {
@@ -596,6 +805,17 @@
         "question": "Does this change the subtitle timing?",
         "answer": "No. The timestamps keep the same values in SRT format."
       }
+    ],
+    "steps": [
+      "Choose a valid SRT or WebVTT subtitle file.",
+      "Convert its cue timestamps and text to the other subtitle format.",
+      "Download the converted subtitle file."
+    ],
+    "related": [
+      "srt-to-vtt",
+      "video-to-webm",
+      "video-trimmer",
+      "video-metadata"
     ]
   }
 ]

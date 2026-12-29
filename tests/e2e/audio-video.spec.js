@@ -350,3 +350,12 @@ test('the media workspace remains usable at a mobile viewport', async ({ page })
   const bodyWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(bodyWidth).toBeLessThanOrEqual(390);
 });
+
+test('VTT cue settings are not copied into SRT timing lines', async ({ page }) => {
+  await page.goto('/audio-video-tools/vtt-to-srt/');
+  await page.locator('[data-testid="av-file-input"]').setInputFiles({ name: 'styled.vtt', mimeType: 'text/vtt', buffer: Buffer.from('WEBVTT\n\n00:00.000 --> 00:01.500 align:start position:10%\nHello\n') });
+  await page.getByRole('button', { name: 'Convert to SRT' }).click();
+  await expect(page.getByText('File ready')).toBeVisible();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download file' }).click()]);
+  expect(await fs.readFile(await download.path(), 'utf8')).toBe('1\n00:00:00,000 --> 00:00:01,500\nHello\n');
+});

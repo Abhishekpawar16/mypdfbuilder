@@ -11,6 +11,50 @@ export interface TextBlock {
   newPage?: boolean;
 }
 
+const HEADING_SIZES: Record<string, number> = { H1: 20, H2: 16, H3: 14, H4: 12, H5: 11, H6: 11 };
+const BLOCK_TAGS = /^(ADDRESS|ARTICLE|ASIDE|BLOCKQUOTE|CAPTION|DD|DIV|DL|DT|FIELDSET|FIGCAPTION|FIGURE|FOOTER|FORM|H[1-6]|HEADER|HR|LI|MAIN|NAV|OL|P|PRE|SECTION|TABLE|TBODY|TFOOT|THEAD|TR|UL)$/;
+
+// Turns HTML into one text block per paragraph, heading, list item or table row.
+// textContent alone would run neighbouring elements together on one line.
+export function htmlToBlocks(body: HTMLElement): TextBlock[] {
+  const blocks: TextBlock[] = [];
+  let text = '';
+  const flush = (style: Omit<TextBlock, 'text'> = {}) => {
+    const value = text.replace(/^\n+|\s+$/g, '');
+    if (value.trim()) blocks.push({ text: value, ...style });
+    text = '';
+  };
+  const walk = (node: Node, preformatted: boolean) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      let value = node.textContent || '';
+      if (!preformatted) {
+        value = value.replace(/[ \t\r\n\f]+/g, ' ');
+        if (!text || /[ \n]$/.test(text)) value = value.replace(/^ /, '');
+      }
+      text += value;
+      return;
+    }
+    if (!(node instanceof Element)) return;
+    const tag = node.tagName.toUpperCase();
+    if (/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT)$/.test(tag)) return;
+    if (tag === 'BR') { text += '\n'; return; }
+    const isBlock = BLOCK_TAGS.test(tag);
+    if (isBlock) flush();
+    if (tag === 'LI') {
+      const list = node.parentElement;
+      text = list?.tagName === 'OL' ? `${Array.from(list.children).indexOf(node) + 1}. ` : '• ';
+    }
+    if ((tag === 'TD' || tag === 'TH') && node.previousElementSibling) text = `${text.trimEnd()} | `;
+    node.childNodes.forEach((child) => walk(child, preformatted || tag === 'PRE'));
+    if (!isBlock) return;
+    if (HEADING_SIZES[tag]) flush({ size: HEADING_SIZES[tag], bold: true, gapAfter: 2 });
+    else flush({ gapAfter: tag === 'LI' || tag === 'TR' ? 0 : 2 });
+  };
+  body.childNodes.forEach((child) => walk(child, false));
+  flush();
+  return blocks;
+}
+
 export interface TextPageSetup {
   width: number;
   height: number;

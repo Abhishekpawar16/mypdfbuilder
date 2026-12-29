@@ -1,0 +1,40 @@
+{
+  "crop-pdf": {
+    "name": "Crop PDF",
+    "description": "Crop PDF pages online free. Trim margins with a preview or percentages, on one page or all pages, right in your browser.",
+    "intro": "Trim the margins you do not want to see on one page or every page of a PDF. You set the new page edges on a preview or by percentage, then download a cropped copy. Your original file is not changed.",
+    "formats": "Input: one PDF. Output: a cropped PDF copy.",
+    "steps": [
+      "Choose a PDF and select Crop page.",
+      "Drag the crop handles, or enter the left, top, right and bottom percentages.",
+      "Choose the current page or all pages.",
+      "Select Apply Edits & Download PDF, then open the file to check every cropped page."
+    ],
+    "note": "Cropping changes the visible page area. The content outside that area is hidden, not deleted, and some software can show it again. Do not use cropping to remove private information.",
+    "questions": [
+      { "question": "Does cropping delete the hidden content?", "answer": "No. It moves the page boundary. Text and images outside the boundary stay inside the file." },
+      { "question": "Can I crop all pages at once?", "answer": "Yes. Choose all pages under Apply crop to. You can also crop each page separately." },
+      { "question": "Will cropping make the file smaller?", "answer": "Usually not, because the hidden content is still stored in the PDF." }
+    ],
+    "related": [["/edit-pdf/", "Edit PDF"], ["/watermark-pdf/", "Watermark PDF"], ["/split-pdf/", "Split PDF"], ["/compress-pdf/", "Compress PDF"]]
+  },
+  "watermark-pdf": {
+    "name": "Watermark PDF",
+    "description": "Add a text or image watermark to a PDF free. Set size, color, opacity, angle and position, right in your browser.",
+    "intro": "Stamp a text or image watermark, such as DRAFT, CONFIDENTIAL or a logo, on a PDF. You control size, color, opacity, angle and position, and download a new copy.",
+    "formats": "Input: one PDF, plus an optional PNG or JPG watermark image. Output: a watermarked PDF copy.",
+    "steps": [
+      "Choose a PDF.",
+      "Type the watermark text, or select a PNG or JPG image.",
+      "Set the size, opacity, angle, color, font and position, then select Preview watermark.",
+      "Choose all pages or the current page, then select Apply Edits & Download PDF."
+    ],
+    "note": "A watermark marks a document but does not protect it. Someone with a PDF editor may be able to remove it. Check that it does not cover text people need to read.",
+    "questions": [
+      { "question": "Can I use my logo as a watermark?", "answer": "Yes. Select a PNG or JPG image. A PNG with a transparent background usually looks cleanest." },
+      { "question": "Can I watermark only one page?", "answer": "Yes. Select the page, then choose the current page under Pages." },
+      { "question": "Does a watermark stop people copying my PDF?", "answer": "No. It shows ownership or status. It does not lock or encrypt the file." }
+    ],
+    "related": [["/edit-pdf/", "Edit PDF"], ["/crop-pdf/", "Crop PDF"], ["/merge-pdf/", "Merge PDF"], ["/compress-pdf/", "Compress PDF"]]
+  }
+}

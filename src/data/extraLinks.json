@@ -1,0 +1,5 @@
+{
+  "edit-pdf": [["/crop-pdf/", "Crop PDF"], ["/watermark-pdf/", "Watermark PDF"]],
+  "merge-pdf": [["/guides/reduce-pdf-size/", "How to reduce PDF file size"]],
+  "split-pdf": [["/guides/reduce-pdf-size/", "How to reduce PDF file size"]]
+}

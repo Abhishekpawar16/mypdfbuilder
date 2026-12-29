@@ -34,6 +34,16 @@ test('HTML to PDF draws Hindi as an image and keeps English as text', async ({ p
   expect(await imageCount(await download(page, 'Convert HTML to PDF'))).toBe(0);
 });
 
+test('HTML to PDF keeps headings, paragraphs, lists and table cells apart', async ({ page }) => {
+  await page.goto('/html-to-pdf/');
+  await page.locator('#html-to-pdf-input').fill('<h1>Title</h1><p>Some <b>bold</b> words.</p><ul><li>One</li><li>Two</li></ul><table><tr><td>A</td><td>B</td></tr></table><style>p{}</style>');
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Convert HTML to PDF' }).click()]);
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(await fs.readFile(await file.path())) }).promise;
+  const content = await (await pdf.getPage(1)).getTextContent();
+  expect(content.items.map((item) => item.str).filter((line) => line.trim())).toEqual(['Title', 'Some bold words.', '• One', '• Two', 'A | B']);
+});
+
 test('a Hindi watermark saves a PDF', async ({ page }) => {
   await page.goto('/watermark-pdf/');
   await input(page).setInputFiles({ name: 'two.pdf', mimeType: 'application/pdf', buffer: await textPdf(2) });

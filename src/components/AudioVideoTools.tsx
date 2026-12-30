@@ -4,6 +4,7 @@ import { useSiteTranslation } from './SiteTranslation';
 import { MEDIA_ICONS, mediaGroupFor, type MediaGroupTitle } from '../data/catalog';
 import { RelatedGuides } from './SharedLandingSections';
 import tools from '../data/audioVideoTools.json';
+import MEDIA_DETAILS from '../data/mediaDetails.json';
 
 type AudioVideoTool = (typeof tools)[number] & { extensions?: string[]; target?: string };
 type Category = 'All Tools' | MediaGroupTitle;
@@ -555,6 +556,12 @@ function AudioVideoWorkspace({ tool, tr }: { tool: AudioVideoTool; tr: (phrase: 
 
       <aside className="space-y-4"><section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6"><div className="flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-media-700" /><h2 className="font-extrabold">{tr('Supported files')}</h2></div><p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">{tr(tool.formats)}</p><p className="mt-3 rounded-xl bg-slate-50 dark:bg-slate-950 p-3 text-xs leading-5 text-slate-600 dark:text-slate-400">{tr('Maximum file size')} {formatBytes(maxBytes)}. {tr('Maximum duration')} {tool.maxDuration / 60} {tr('minutes')}. {tr('Source codec support varies by browser.')}</p></section><section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6"><h2 className="font-extrabold">{tr('How to use this tool')}</h2><ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-600 dark:text-slate-400">{howToSteps.map((step) => <li key={step}>{step}</li>)}</ol></section><section className="rounded-3xl border border-media-100 bg-media-50 p-5 sm:p-6"><h2 className="font-extrabold text-media-950">{tr('Privacy by design')}</h2><p className="mt-2 text-sm leading-6 text-media-900">{tr('Your selected media stays on this device. This tool has no server upload, account or remote processing step.')}</p></section><section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6"><h2 className="font-extrabold">{tr('Related tools')}</h2><div className="mt-3 flex flex-col gap-2">{tools.filter((item) => tool.related.includes(item.slug)).map((item) => <a key={item.slug} href={toolHref(item.slug)} className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2.5 text-sm font-bold text-slate-800 dark:text-slate-200 hover:border-media-400 hover:text-media-700">{tr(item.name)}<ArrowRight className="h-4 w-4" /></a>)}</div><a href="/audio-video-tools/" className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-media-700"><X className="h-4 w-4 rotate-45" /> {tr('All Audio & Video tools')}</a></section></aside>
     </div>
+    {tr('Frequently Asked Questions') === 'Frequently Asked Questions' && <section className="mt-10 max-w-3xl space-y-6">
+      {((MEDIA_DETAILS as Record<string, string[][]>)[tool.slug] || []).map(([heading, text]) => <div key={heading}>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">{heading}</h2>
+        <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-400">{text}</p>
+      </div>)}
+    </section>}
     <section className="mt-10 max-w-3xl">
       <h2 className="text-xl font-bold text-slate-900 dark:text-white">{tr('Frequently Asked Questions')}</h2>
       <dl className="mt-3 space-y-4">{tool.faq.map(({ question, answer }) => <div key={question}>

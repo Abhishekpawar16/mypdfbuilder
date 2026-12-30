@@ -1,0 +1,260 @@
+{
+ "text-to-pdf": [
+  [
+   "When it helps",
+   "Use it for notes, letters, meeting minutes or any plain text you want others to read with the same page layout on every device."
+  ],
+  [
+   "Limits",
+   "TXT uploads can be up to 5 MB. Plain text has no bold, tables or pictures, so use a word processor if your document depends on them."
+  ],
+  [
+   "If something looks wrong",
+   "If lines break in odd places, remove hard line breaks inside paragraphs before pasting. If a symbol or non-English character is missing, try another font and check the preview again."
+  ]
+ ],
+ "jpg-to-pdf": [
+  [
+   "Page sizes and orientation",
+   "A4, US Letter and Legal suit printing and application forms, in portrait or landscape. Original image size makes each page follow its picture, and custom size accepts 25 to 1000 mm on each side."
+  ],
+  [
+   "Image quality and file size",
+   "Pictures are placed on the page without cropping and stored losslessly, so no extra JPEG blur is added. The PDF can therefore be noticeably larger than the JPG files you started with. If an upload limit matters, resize large photos before adding them."
+  ],
+  [
+   "If something goes wrong",
+   "An image that will not load is usually in a format the browser cannot read, such as HEIC from some phones. Save or share it as JPG first. A sideways page should be rotated in your photo app before adding it."
+  ]
+ ],
+ "merge-pdf": [
+  [
+   "What carries over",
+   "Pages are copied in the order shown, and pages of different sizes keep their own size. Bookmarks are not carried into the combined file, and interactive form fields may stop working, so fill and check forms before merging."
+  ],
+  [
+   "Password-protected files",
+   "A locked PDF cannot be merged. If you know the password and are allowed to remove it, use Unlock PDF first, then add the unlocked copy."
+  ],
+  [
+   "Check the result",
+   "Compare the page count with the total of your source files, then look at the first and last page of each document."
+  ]
+ ],
+ "split-pdf": [
+  [
+   "What you get",
+   "The pages you list are saved into one new PDF in their original page order. A page listed twice appears once, so this tool does not reorder or duplicate pages."
+  ],
+  [
+   "Common mistakes",
+   "Printed page numbers often differ from the position in the file when there is a cover or contents page. Count the first sheet as page 1. A range written backwards, such as 7-3, is rejected."
+  ],
+  [
+   "If the file will not load",
+   "The most likely cause is a password. Unlock the file with its password first. A damaged or half-downloaded file should be downloaded again."
+  ]
+ ],
+ "compress-pdf": [
+  [
+   "What this compression does",
+   "It is lossless. It can pack the PDF's internal objects more tightly and clear the title, author, subject, keywords, creator and producer properties. Text and pictures keep their original quality."
+  ],
+  [
+   "What it cannot do",
+   "It does not lower image resolution or aim for a target size such as 100 KB. Scans and photo-based PDFs may shrink very little. For those, scan again at a lower resolution or in greyscale."
+  ],
+  [
+   "Check the output",
+   "The result message shows the size before and after. If the new file is not smaller, keep your original."
+  ]
+ ],
+ "pdf-to-jpg": [
+  [
+   "Resolution",
+   "Each page is drawn at about 108 pixels per inch and saved as high-quality JPEG. An A4 page becomes roughly 893 × 1263 pixels, which suits screens and messages but is light for large prints."
+  ],
+  [
+   "When to use it",
+   "It is useful for putting a page into a presentation, sharing a single page in a chat, or uploading to a form that accepts only images."
+  ],
+  [
+   "If something goes wrong",
+   "Long documents use a lot of memory, especially on phones. Use Split PDF to extract the pages you need first. Locked files must be unlocked before rendering."
+  ]
+ ],
+ "pdf-to-text": [
+  [
+   "How to tell if it will work",
+   "Open the PDF and try to select a sentence with your mouse or finger. If you can highlight words, the text can be extracted. If only the whole page highlights, it is a scan."
+  ],
+  [
+   "Clean up the result",
+   "Headers, footers and page numbers come out with the body text, and columns can interleave. Read through before reusing the text."
+  ]
+ ],
+ "html-to-pdf": [
+  [
+   "What is kept",
+   "Headings, paragraphs and list text are laid out on A4 pages. Stylesheets, images and scripts are ignored."
+  ],
+  [
+   "When to use something else",
+   "To keep a web page's design, open it in your browser and use Print, then Save as PDF. Use this tool when you want a plain, readable copy of the text in your markup."
+  ]
+ ],
+ "word-to-pdf": [
+  [
+   "What is kept",
+   "The tool reads the raw text of a DOCX file and lets you edit it before making the PDF. Images, tables, headers, footers and fonts from the original are not recreated."
+  ],
+  [
+   "For an exact copy",
+   "If layout matters, for example on a resume, use Save as PDF or Export in your word processor."
+  ],
+  [
+   "If the file will not open",
+   "Only DOCX is supported. Open an older DOC file in a word processor and save it as DOCX. A password-protected document must be unprotected first."
+  ]
+ ],
+ "powerpoint-to-pdf": [
+  [
+   "What the PDF contains",
+   "One landscape layout built from the text on your slides, up to 200 slides. It works well as a text handout or an outline for review."
+  ],
+  [
+   "For slides with design",
+   "Use your presentation program's Export to PDF to keep pictures, charts, backgrounds and fonts."
+  ]
+ ],
+ "excel-to-pdf": [
+  [
+   "Preparing a workbook",
+   "Remove empty columns and hidden notes you do not want in the output, and keep header names short so wide tables wrap less."
+  ],
+  [
+   "Formulas and dates",
+   "The PDF holds values, not formulas. Check dates, currency and percentages against the spreadsheet, because number formatting may differ."
+  ]
+ ],
+ "pdf-to-word": [
+  [
+   "Good and poor candidates",
+   "Simple letters, articles and reports with one column convert best. Forms, brochures, multi-column pages and heavy tables usually need manual rebuilding."
+  ],
+  [
+   "Scanned documents",
+   "A scan has no selectable text, and this tool has no optical character recognition, so the Word file would be empty or nearly so."
+  ],
+  [
+   "Limits",
+   "The PDF can be up to 25 MB. Unlock protected files first."
+  ]
+ ],
+ "pdf-to-powerpoint": [
+  [
+   "What you get",
+   "Each page is rendered to a picture and centred on its own slide. It looks like the PDF, and you can add notes or shapes on top."
+  ],
+  [
+   "Limits",
+   "Files up to 25 MB and 60 pages. Because slides are images, spell-check and text search will not see their words."
+  ]
+ ],
+ "pdf-to-excel": [
+  [
+   "Best results",
+   "Tables with clear gaps between columns convert best. Wrapped cell text can spill onto a new row."
+  ],
+  [
+   "Check the numbers",
+   "Before using totals, compare several rows and the last row with the PDF. Values may arrive as text, so set the cell format before calculating."
+  ]
+ ],
+ "pdf-to-pdfa": [
+  [
+   "What this tool is for",
+   "It sets document properties on a copy, which helps when a file shows an unhelpful title in a viewer or browser tab."
+  ],
+  [
+   "If you need real PDF/A",
+   "Use software that converts and validates to the exact PDF/A level your recipient asks for. A renamed or relabelled file will fail their validator."
+  ]
+ ],
+ "edit-pdf": [
+  [
+   "What editing means here",
+   "You add new things on top of a page: text, a watermark, a rotation or a crop. Existing paragraphs in the PDF are not rewritten."
+  ],
+  [
+   "Covering is not redacting",
+   "Placing text or shapes over private information, or cropping it away, does not remove it from the file."
+  ],
+  [
+   "Limits",
+   "The PDF can be up to 25 MB. Unlock protected files first."
+  ]
+ ],
+ "sign-pdf": [
+  [
+   "Choosing how to sign",
+   "Drawing works best on a touch screen. Typing gives a tidy result on a laptop. To upload, sign in dark ink on white paper, photograph it in good light and save it as PNG or JPG up to 5 MB. A PNG with a transparent background looks cleanest."
+  ],
+  [
+   "Before you send it",
+   "Confirm the signature sits on the right line on every page that needs it, and that it does not cover text. Keep the unsigned original."
+  ],
+  [
+   "Sharing safely",
+   "A signature image can be copied from a PDF. Send signed documents only to people who need them. Protect PDF can add a password for sending."
+  ]
+ ],
+ "protect-pdf": [
+  [
+   "Choosing a password",
+   "Use a long phrase of several unrelated words, or a password from a password manager. Avoid birthdays, phone numbers and names. Send the password separately from the file."
+  ],
+  [
+   "What protection does not do",
+   "It stops people opening the file without the password. It does not stop someone who knows the password from copying, printing or forwarding the content, and this tool does not set separate print or copy restrictions."
+  ],
+  [
+   "If the file cannot be protected",
+   "A file that already has a password must be unlocked first. Encrypting a digitally signed PDF can invalidate the signature."
+  ]
+ ],
+ "unlock-pdf": [
+  [
+   "Two kinds of PDF password",
+   "An open password is needed to view the file. An owner password controls permissions such as printing and editing. This tool needs the correct password for whichever restriction you want to remove."
+  ],
+  [
+   "After unlocking",
+   "The downloaded copy opens for anyone who has it, so store and share it carefully. Your protected original is not changed."
+  ],
+  [
+   "If the password is rejected",
+   "Check capital letters, keyboard language and spaces at the start or end. Banks and government documents often describe the password format in the email that carried the file."
+  ]
+ ],
+ "crop-pdf": [
+  [
+   "When cropping helps",
+   "Trim wide scanner borders, remove white margins to make text larger on a phone, or tidy slides exported with empty edges."
+  ],
+  [
+   "Cropping pages of different sizes",
+   "Percentages are applied to each page's own size. After cropping all pages, scroll through the whole file, since a margin that is empty on one page may hold text on another."
+  ]
+ ],
+ "watermark-pdf": [
+  [
+   "Practical examples",
+   "DRAFT across a proposal under review, a client's name on a sample you send out, or a logo near the foot of a portfolio."
+  ],
+  [
+   "Keeping pages readable",
+   "For text across the middle, a light colour and opacity around 15 to 30 percent usually leaves the content legible. Preview before applying to all pages."
+  ]
+ ]
+}

@@ -1,3 +1,5 @@
+// The interactive app replaces the static page and translates itself, so there is nothing to do there.
+(() => {
 const key = 'mypdfbuilder_lang_v1';
 const languages = new Set(['en','es','fr','de','hi','pt','zh','ar','ja','ko','ru','it','tr','id','bn']);
 const selects = [...document.querySelectorAll('#site-language, [data-site-language]')];
@@ -6,6 +8,7 @@ const attributes = new WeakMap();
 const catalogs = new Map();
 let revision = 0;
 const root = document.querySelector('.content-page');
+if (!root) return;
 const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
   acceptNode(node) {
     return node.parentElement?.closest('script,style,code,pre,select') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
@@ -58,3 +61,4 @@ for (const select of selects) select.addEventListener('change', () => {
   void applyLanguage(select.value);
 });
 window.addEventListener('storage', event => { if (event.key === key) void applyLanguage(event.newValue || 'en'); });
+})();

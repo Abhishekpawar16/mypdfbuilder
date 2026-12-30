@@ -12,11 +12,41 @@
     ],
     "note": "Cropping changes the visible page area. The content outside that area is hidden, not deleted, and some software can show it again. Do not use cropping to remove private information.",
     "questions": [
-      { "question": "Does cropping delete the hidden content?", "answer": "No. It moves the page boundary. Text and images outside the boundary stay inside the file." },
-      { "question": "Can I crop all pages at once?", "answer": "Yes. Choose all pages under Apply crop to. You can also crop each page separately." },
-      { "question": "Will cropping make the file smaller?", "answer": "Usually not, because the hidden content is still stored in the PDF." }
+      {
+        "question": "Does cropping delete the hidden content?",
+        "answer": "No. It moves the page boundary. Text and images outside the boundary stay inside the file."
+      },
+      {
+        "question": "Can I crop all pages at once?",
+        "answer": "Yes. Choose all pages under Apply crop to. You can also crop each page separately."
+      },
+      {
+        "question": "Will cropping make the file smaller?",
+        "answer": "Usually not, because the hidden content is still stored in the PDF."
+      }
     ],
-    "related": [["/edit-pdf/", "Edit PDF"], ["/watermark-pdf/", "Watermark PDF"], ["/split-pdf/", "Split PDF"], ["/compress-pdf/", "Compress PDF"]]
+    "related": [
+      [
+        "/edit-pdf/",
+        "Edit PDF"
+      ],
+      [
+        "/watermark-pdf/",
+        "Watermark PDF"
+      ],
+      [
+        "/split-pdf/",
+        "Split PDF"
+      ],
+      [
+        "/compress-pdf/",
+        "Compress PDF"
+      ],
+      [
+        "/guides/crop-pdf-pages/",
+        "How to crop PDF pages"
+      ]
+    ]
   },
   "watermark-pdf": {
     "name": "Watermark PDF",
@@ -31,10 +61,40 @@
     ],
     "note": "A watermark marks a document but does not protect it. Someone with a PDF editor may be able to remove it. Check that it does not cover text people need to read.",
     "questions": [
-      { "question": "Can I use my logo as a watermark?", "answer": "Yes. Select a PNG or JPG image. A PNG with a transparent background usually looks cleanest." },
-      { "question": "Can I watermark only one page?", "answer": "Yes. Select the page, then choose the current page under Pages." },
-      { "question": "Does a watermark stop people copying my PDF?", "answer": "No. It shows ownership or status. It does not lock or encrypt the file." }
+      {
+        "question": "Can I use my logo as a watermark?",
+        "answer": "Yes. Select a PNG or JPG image. A PNG with a transparent background usually looks cleanest."
+      },
+      {
+        "question": "Can I watermark only one page?",
+        "answer": "Yes. Select the page, then choose the current page under Pages."
+      },
+      {
+        "question": "Does a watermark stop people copying my PDF?",
+        "answer": "No. It shows ownership or status. It does not lock or encrypt the file."
+      }
     ],
-    "related": [["/edit-pdf/", "Edit PDF"], ["/crop-pdf/", "Crop PDF"], ["/merge-pdf/", "Merge PDF"], ["/compress-pdf/", "Compress PDF"]]
+    "related": [
+      [
+        "/edit-pdf/",
+        "Edit PDF"
+      ],
+      [
+        "/crop-pdf/",
+        "Crop PDF"
+      ],
+      [
+        "/merge-pdf/",
+        "Merge PDF"
+      ],
+      [
+        "/compress-pdf/",
+        "Compress PDF"
+      ],
+      [
+        "/guides/add-watermark-to-pdf/",
+        "How to add a watermark to a PDF"
+      ]
+    ]
   }
 }

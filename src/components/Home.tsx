@@ -4,6 +4,7 @@ import { findTool, MEDIA_GROUPS, PDF_GROUPS, ALL_TOOLS, type CatalogGroup } from
 import { T } from './SiteTranslation';
 import { GlobeArt } from './brand/Globe';
 import { LogoMark } from './brand/Logo';
+import FAQ from '../data/siteFaq.json';
 
 type Translate = (phrase: string) => string;
 
@@ -38,7 +39,7 @@ function FlowCard({ tr }: { tr: Translate }) {
   const box = 'flex h-[50px] items-center justify-center rounded-[10px] border px-2 text-center text-xs sm:whitespace-nowrap font-semibold sm:w-[147px]';
   return <div className="mt-[26px] flex h-[101px] items-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-3 shadow-sm sm:px-[26px] dark:border-slate-800 dark:bg-slate-900">
     <span className={`${box} border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-300`}>{tr('Input Files')}</span>{arrow}
-    <span className="flex h-[58px] shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-ink px-3 text-xs font-bold text-white sm:w-[133px] sm:justify-center dark:bg-slate-700"><LogoMark className="hidden h-6 w-6 min-[400px]:block" />Prism Core</span>{arrow}
+    <span className="flex h-[58px] shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-ink px-3 text-xs font-bold text-white sm:w-[133px] sm:justify-center dark:bg-slate-700"><LogoMark className="hidden h-6 w-6 min-[400px]:block" />{tr('Your browser')}</span>{arrow}
     <span className={`${box} border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300`}>{tr('Clean Output')}</span>
   </div>;
 }
@@ -126,7 +127,7 @@ export function Home({ tr, onMergeDrop }: { tr: Translate; onMergeDrop: (files: 
             {tr('Trusted by 1.5 million+ users worldwide')}
           </p>
           <h1 className="mt-[34px] max-w-[660px] text-[2.5rem] font-extrabold leading-none [text-wrap:wrap] sm:text-6xl lg:text-5xl lg:leading-none min-[1360px]:text-6xl min-[1360px]:leading-none">{tr('One clean workspace for PDF, Audio & Video files.')}</h1>
-          <p className="mt-8 max-w-[620px] text-lg leading-8 text-slate-600 sm:text-[22px] sm:leading-[35px] dark:text-slate-300">{tr('Convert, compress, organize, and extract media without bouncing between cluttered tools. Built with a unified design system across both product suites.')}</p>
+          <p className="mt-8 max-w-[620px] text-lg leading-8 text-slate-600 sm:text-[22px] sm:leading-[35px] dark:text-slate-300">{tr('Convert, compress, organize, and extract media without bouncing between cluttered tools. Your files are processed in your browser.')}</p>
           <div className="mt-10 flex flex-col gap-[15px] sm:flex-row sm:flex-wrap">
             <a href="/tools/" className="inline-flex h-[57px] items-center justify-center gap-3 rounded-xl bg-indigo-600 whitespace-nowrap px-[26px] text-lg font-semibold text-white shadow-lg shadow-indigo-600/20 hover:bg-indigo-700"><FileText className="h-5 w-5" aria-hidden="true" />{tr('Explore PDF Tools')}</a>
             <a href="/audio-video-tools/" className="inline-flex h-[57px] items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white whitespace-nowrap px-[26px] text-lg font-semibold text-ink shadow-sm hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-white"><Film className="h-5 w-5 text-media-600" aria-hidden="true" />{tr('Explore Audio & Video')}</a>
@@ -154,6 +155,18 @@ export function Home({ tr, onMergeDrop }: { tr: Translate; onMergeDrop: (files: 
           <h3 className="mt-4 text-lg font-semibold">{tr(title)}</h3><p className="mpb-lead mt-1 max-w-xs text-sm">{tr(text)}</p>
         </li>)}
       </ol>
+    </section>
+    <section aria-labelledby="home-faq" className="border-t border-slate-200 dark:border-slate-800">
+      <div className="mpb-wrap grid gap-8 py-16 lg:grid-cols-[.8fr_1.2fr]">
+        <div>
+          <h2 id="home-faq" className="mpb-h2">{tr('Common questions')}</h2>
+          <p className="mpb-lead mt-3 text-sm"><a className="underline" href="/file-processing/">{tr('File processing information')}</a></p>
+          <p className="mpb-lead mt-2 text-sm"><a className="underline" href="mailto:support@mypdfbuilder.com">support@mypdfbuilder.com</a></p>
+        </div>
+        <div className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+          {FAQ.map(({ question, answer }) => <details key={question}><summary className="flex min-h-14 cursor-pointer items-center py-3 font-semibold">{tr(question)}</summary><p className="mpb-lead pb-4 text-sm">{tr(answer)}</p></details>)}
+        </div>
+      </div>
     </section>
   </>;
 }

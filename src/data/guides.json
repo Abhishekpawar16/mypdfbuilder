@@ -22,9 +22,23 @@
       [
         "If the file is too large",
         "Photos make up most of the size. Include fewer images, or resize very large photos before adding them. Structural PDF compression does not reduce image resolution."
+      ],
+      [
+        "Doing it on a phone",
+        "Open JPG to PDF in your phone's browser, tap the file button and pick photos from your gallery. Check the order before converting. The PDF is saved to your downloads folder."
+      ],
+      [
+        "Common mistakes",
+        "Adding screenshots and photos at original size gives pages of very different dimensions. Choose a paper size if you want them to match."
       ]
     ],
-    "metaDescription": "Turn several JPG or PNG photos into one PDF: put them in order, pick a page size and margins, then check the result before sharing."
+    "metaDescription": "Turn several JPG or PNG photos into one PDF: put them in order, pick a page size and margins, then check the result before sharing.",
+    "faq": [
+      [
+        "Does converting reduce photo quality?",
+        "No extra lossy compression is applied. A small photo enlarged to fill a page can still look soft."
+      ]
+    ]
   },
   {
     "slug": "merge-pdfs",
@@ -49,9 +63,19 @@
       [
         "Protected files",
         "A password-protected PDF may not load. Open it with the password in a PDF viewer and, if you are allowed to, save an unprotected copy before merging."
+      ],
+      [
+        "Common mistakes",
+        "Merging before filling in forms can leave fields that no longer work. Fill and save each form first. Also check that you have not added two versions of the same file."
       ]
     ],
-    "metaDescription": "Combine several PDF files into one in the right order. Steps, file naming tips, what to check afterwards and how to handle protected files."
+    "metaDescription": "Combine several PDF files into one in the right order. Steps, file naming tips, what to check afterwards and how to handle protected files.",
+    "faq": [
+      [
+        "Is there an order limit?",
+        "You can move any file up or down before merging. Pages inside each file keep their order."
+      ]
+    ]
   },
   {
     "slug": "split-pdf-pages",
@@ -76,9 +100,19 @@
       [
         "Sharing only what is needed",
         "Extracting pages is a simple way to avoid sending unrelated information. Open the new file and check every page before sharing, especially when the original contains personal details."
+      ],
+      [
+        "Common mistakes",
+        "Using the printed page number instead of the position in the file is the most frequent error. Open the result and confirm the first and last pages."
       ]
     ],
-    "metaDescription": "Extract single pages or ranges such as 2-4, 7 from a PDF into a new file. Steps, range examples and checks before you share."
+    "metaDescription": "Extract single pages or ranges such as 2-4, 7 from a PDF into a new file. Steps, range examples and checks before you share.",
+    "faq": [
+      [
+        "Is my original changed?",
+        "No. The selected pages are written to a new file."
+      ]
+    ]
   },
   {
     "slug": "reduce-pdf-size",
@@ -103,9 +137,19 @@
       [
         "Check readability",
         "After any change, zoom in on small print, signatures and stamps. A file that meets the size limit is not useful if the recipient cannot read it."
+      ],
+      [
+        "If an application portal rejects your file",
+        "Note the exact limit and whether it is in KB or MB. If optimisation is not enough, go back to the source: scan in greyscale at a lower resolution, or export from the original document with a smaller image setting."
       ]
     ],
-    "metaDescription": "Why some PDFs stay large, what structural compression can change, and practical ways to shrink scanned documents for email or uploads."
+    "metaDescription": "Why some PDFs stay large, what structural compression can change, and practical ways to shrink scanned documents for email or uploads.",
+    "faq": [
+      [
+        "Can I reach an exact size such as 200 KB?",
+        "Not with this tool. It has no target-size setting and does not resample images."
+      ]
+    ]
   },
   {
     "slug": "a4-vs-letter",
@@ -130,6 +174,10 @@
       [
         "Printing a mismatched file",
         "If the PDF and paper differ, choose a fit-to-page option in the print dialog to avoid clipped edges. This scales the content slightly, so it is not suitable where exact measurements matter."
+      ],
+      [
+        "Legal size",
+        "US Legal measures 8.5 × 14 inches, about 216 × 356 mm. It is used for some contracts and forms, mainly in the United States. JPG to PDF offers it alongside A4 and Letter."
       ]
     ],
     "metaDescription": "A4 is 210 × 297 mm and US Letter is 8.5 × 11 in. See where each is used and how to switch or print without clipped edges."
@@ -157,6 +205,10 @@
       [
         "Think about the reader",
         "On a phone, portrait pages fill the screen better. For slides shown on a monitor or projector, landscape is the natural choice."
+      ],
+      [
+        "Fixing a sideways page",
+        "If one page of an existing PDF is sideways, open it in Edit PDF, select that page and rotate it before downloading."
       ]
     ],
     "metaDescription": "Choose portrait or landscape for a PDF based on your widest content, how it will be read and whether you need to mix both."
@@ -184,6 +236,10 @@
       [
         "Before you submit",
         "Open each final file from the folder you will upload from. Confirm it is the newest version, and keep a copy of exactly what you submitted along with any acknowledgement number."
+      ],
+      [
+        "Protected files and portals",
+        "Many portals cannot read password-protected PDFs. Unless the instructions ask for a password, upload an unprotected copy, and only to the official portal."
       ]
     ],
     "metaDescription": "A checklist for online applications: accepted formats, file size limits, clear scans, page order and final checks before you submit."
@@ -211,6 +267,10 @@
       [
         "When nothing works",
         "Ask the sender to export the document again and send it as an attachment rather than copying it through a chat app that might alter it. Do not upload a confidential file to an unknown repair service."
+      ],
+      [
+        "If you know the password",
+        "If a tool refuses a file that asks for a password, and you are allowed to remove it, Unlock PDF can make a copy that opens normally."
       ]
     ],
     "metaDescription": "Fix a PDF that will not open: check for incomplete downloads, password protection and damaged copies, and what to ask the sender."
@@ -238,6 +298,10 @@
       [
         "Saving your work",
         "Keep the original text file so you can make changes later. A draft is stored in the browser only when Auto-Save is turned on, and clearing browser data removes it."
+      ],
+      [
+        "Common mistakes",
+        "Text copied from email or chat often carries extra line breaks. Join broken lines before generating so paragraphs wrap properly."
       ]
     ],
     "metaDescription": "Convert typed text or a TXT file into a clean PDF: prepare paragraphs, set paper size and margins, and check special characters."
@@ -265,8 +329,202 @@
       [
         "Size against quality",
         "Larger images give more detail and a larger file. If there is an upload limit, resize a copy and compare it at full zoom before replacing anything."
+      ],
+      [
+        "Checking a finished file",
+        "Zoom to 100% and read the smallest text. If it is soft, rebuild the PDF from the original picture; enlarging or converting the PDF again will not recover detail."
       ]
     ],
     "metaDescription": "Why pictures look blurry in a PDF and how to choose source images and scan resolution without making the file too large."
+  },
+  {
+    "slug": "password-protect-a-pdf",
+    "title": "How to Password Protect a PDF",
+    "description": "Lock a PDF with AES-256 encryption and share the password safely.",
+    "tool": "protect-pdf",
+    "steps": [
+      "Open Protect PDF and choose a file up to 50 MB.",
+      "Type a strong password, then type it again to confirm.",
+      "Download the protected copy.",
+      "Open the copy and check that it asks for the password before you send it."
+    ],
+    "example": "Before emailing a salary slip, protect the copy and give the recipient the password by phone, not in the same email.",
+    "sections": [
+      [
+        "What the password protects",
+        "The file is encrypted, so a viewer cannot show the pages without the password. Anyone you give the password to can still read, copy and forward the content."
+      ],
+      [
+        "Picking a password you can rely on",
+        "Length matters most. Four or more unrelated words are easier to type and harder to guess than a short mix of symbols. A password manager can create and store one for you."
+      ],
+      [
+        "If you forget it",
+        "There is no reset. Keep the unprotected original somewhere safe."
+      ],
+      [
+        "Common mistakes",
+        "Sending the password in the same message as the file, reusing an account password, and deleting the original before testing the protected copy."
+      ]
+    ],
+    "metaDescription": "Password protect a PDF with AES-256 in your browser: steps, choosing a strong password, sharing it safely and common mistakes.",
+    "faq": [
+      [
+        "Is the file uploaded?",
+        "No. Encryption happens in your browser."
+      ],
+      [
+        "Will it open on a phone?",
+        "Current PDF viewers support AES-256. Very old readers may not."
+      ]
+    ]
+  },
+  {
+    "slug": "add-signature-to-pdf",
+    "title": "How to Add a Signature to a PDF",
+    "description": "Draw, type or upload a signature and place it where it belongs.",
+    "tool": "sign-pdf",
+    "steps": [
+      "Open Sign PDF and choose a file up to 25 MB.",
+      "Draw, type or upload your signature.",
+      "Add it to the page, then drag and resize it. Repeat for other pages.",
+      "Download the signed copy and check each signed page."
+    ],
+    "example": "On a rental agreement, sign the last page and, if asked, place a small copy on every earlier page.",
+    "sections": [
+      [
+        "Electronic signature or digital signature",
+        "This method places a picture of your signature on the page. A digital signature uses a certificate to show who signed and whether the file changed afterwards. Some government, tax and legal filings require the second kind."
+      ],
+      [
+        "Check before you rely on it",
+        "Ask the recipient what they accept. Acceptance depends on the document, the organisation and local law."
+      ],
+      [
+        "Signing on a phone",
+        "Turn the phone sideways for more drawing room, draw slowly, and use Clear to try again."
+      ],
+      [
+        "Common mistakes",
+        "Signing before the content is final, covering printed text, and editing an already digitally signed PDF, which can invalidate that signature."
+      ]
+    ],
+    "metaDescription": "Add a drawn, typed or uploaded signature to a PDF, and understand how that differs from a certificate-based digital signature.",
+    "faq": [
+      [
+        "Can I reuse my signature later?",
+        "It is not saved. Upload an image of it if you sign often."
+      ]
+    ]
+  },
+  {
+    "slug": "add-watermark-to-pdf",
+    "title": "How to Add a Watermark to a PDF",
+    "description": "Mark drafts and samples with text or a logo.",
+    "tool": "watermark-pdf",
+    "steps": [
+      "Open Watermark PDF and choose a file.",
+      "Type the watermark text or select a PNG or JPG logo.",
+      "Set size, opacity, angle and position, then preview it.",
+      "Apply to all pages or the current page and download the copy."
+    ],
+    "example": "Put DRAFT diagonally across a proposal at low opacity so reviewers can still read every line.",
+    "sections": [
+      [
+        "Text or image",
+        "Text suits status labels such as DRAFT or CONFIDENTIAL. A logo suits branding and works best as a PNG with a transparent background."
+      ],
+      [
+        "Placement",
+        "A large diagonal mark in the middle is harder to crop away. A small mark in a corner is less distracting. Choose by whether you care more about deterrence or readability."
+      ],
+      [
+        "What a watermark cannot do",
+        "It does not stop copying or editing, and a determined person can remove it. Use a password if the file must not be opened by others."
+      ],
+      [
+        "Common mistakes",
+        "Too much opacity, covering totals or signatures, and keeping only the watermarked copy."
+      ]
+    ],
+    "metaDescription": "Add a text or logo watermark to a PDF: choose opacity, angle and position, and learn what a watermark does not protect.",
+    "faq": [
+      [
+        "Can I remove a watermark later?",
+        "Do not count on it. Keep the unmarked original."
+      ]
+    ]
+  },
+  {
+    "slug": "crop-pdf-pages",
+    "title": "How to Crop PDF Pages",
+    "description": "Trim margins and understand what cropping keeps.",
+    "tool": "crop-pdf",
+    "steps": [
+      "Open Crop PDF and choose a file.",
+      "Drag the crop handles or enter percentages for each side.",
+      "Apply to the current page or all pages.",
+      "Download and scroll through every page."
+    ],
+    "example": "Trimming 8% from each side of a scanned book page removes dark borders and makes the text larger on a phone.",
+    "sections": [
+      [
+        "Cropping hides, it does not delete",
+        "The page boundary moves, but the hidden content stays in the file and some software can show it again. Never crop to remove account numbers or other private details."
+      ],
+      [
+        "One page or all pages",
+        "Apply to all pages only when the margins are consistent. Scans often shift from page to page."
+      ],
+      [
+        "Common mistakes",
+        "Cutting off page numbers or footnotes, and expecting a smaller file."
+      ]
+    ],
+    "metaDescription": "Crop PDF margins with a preview or percentages, and why cropping does not remove hidden or private content.",
+    "faq": [
+      [
+        "Does cropping change text quality?",
+        "No. The remaining content is not re-rendered."
+      ]
+    ]
+  },
+  {
+    "slug": "pdf-to-word-editing",
+    "title": "How to Convert PDF to Word for Editing",
+    "description": "Get editable text from a PDF and know what to fix.",
+    "tool": "pdf-to-word",
+    "steps": [
+      "Check that you can select text in the PDF.",
+      "Open PDF to Word and choose a file up to 25 MB.",
+      "Download the DOCX file.",
+      "Restore headings and tables, then compare it with the PDF."
+    ],
+    "example": "A two-page letter usually needs only paragraph spacing fixed; a brochure with columns usually needs rebuilding.",
+    "sections": [
+      [
+        "Why layout changes",
+        "A PDF records where characters sit on a page, not which of them form a paragraph or a table. Converters have to rebuild that structure, and this one focuses on the text."
+      ],
+      [
+        "Scanned PDFs",
+        "A scan is a picture. Without optical character recognition there is no text to extract."
+      ],
+      [
+        "Tidying the result",
+        "Apply heading styles, rejoin broken paragraphs, recreate tables with your word processor's table tool and proofread numbers."
+      ],
+      [
+        "When to ask for the source",
+        "If the sender can share the original DOCX, that is always more accurate than converting."
+      ]
+    ],
+    "metaDescription": "Convert a text-based PDF to an editable Word file, why layout changes, what to do with scans and how to tidy the result.",
+    "faq": [
+      [
+        "Is the PDF uploaded?",
+        "No. The conversion runs in your browser."
+      ]
+    ]
   }
 ]

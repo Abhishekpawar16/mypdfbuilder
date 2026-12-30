@@ -1,0 +1,146 @@
+{
+ "compress-video": [
+  [
+   "What makes a video large",
+   "Size is mostly bitrate multiplied by length. The small, balanced and quality profiles target about 0.7, 1.5 and 3 Mbps for video. Lowering the resolution helps the picture hold up at a low bitrate. Output is captured at 24 frames per second."
+  ],
+  [
+   "If it fails or stutters",
+   "Keep the tab in front while it records, plug in your laptop or phone, and close heavy apps. If the browser cannot play the file, it cannot convert it."
+  ]
+ ],
+ "video-to-webm": [
+  [
+   "About WebM",
+   "WebM is an open format that usually holds VP8 or VP9 video with Opus audio. It plays in modern browsers, but some phones, TVs and editing programs expect MP4, so check where you will use it."
+  ],
+  [
+   "How conversion works",
+   "Your browser plays the video and records it again, so it takes about as long as the clip and re-encoding loses a little quality."
+  ]
+ ],
+ "extract-audio": [
+  [
+   "What you get",
+   "An audio-only file in whichever format your browser can record, often WebM with Opus. It is recorded as the video plays, so it takes about as long as the clip."
+  ],
+  [
+   "If there is no sound",
+   "The video may have no audio track, or use an audio codec your browser cannot play. Try the video in the preview first."
+  ]
+ ],
+ "audio-to-wav": [
+  [
+   "WAV, MP3 and lossy audio",
+   "WAV here is uncompressed PCM. MP3, AAC and OGG are lossy: they discard detail to save space. Converting them to WAV makes editing easier but cannot restore what was discarded."
+  ],
+  [
+   "Predicting the size",
+   "At 44,100 Hz, stereo, 16-bit, WAV uses about 10.6 MB per minute. At 22,050 Hz mono it uses about 2.6 MB per minute."
+  ]
+ ],
+ "compress-audio": [
+  [
+   "How WAV compression works",
+   "The file shrinks by storing less data: a lower sample rate, one channel instead of two, or fewer bits per sample. Speech usually survives this well; music loses high frequencies and width."
+  ],
+  [
+   "When it is not enough",
+   "For much bigger savings you need a lossy format such as MP3 or AAC, which this tool does not create."
+  ]
+ ],
+ "mp3-to-wav": [
+  [
+   "Why convert MP3",
+   "Some editors, phone systems and hardware samplers accept only WAV. Expect the file to grow several times over."
+  ]
+ ],
+ "m4a-to-wav": [
+  [
+   "About M4A",
+   "M4A is a container that usually holds AAC, and sometimes Apple Lossless. Browsers differ in which they can decode, so if one browser fails, try another."
+  ]
+ ],
+ "ogg-to-wav": [
+  [
+   "About OGG",
+   "OGG is an open container, most often with Vorbis or Opus audio. It is common in games and voice messages. Some versions of Safari cannot decode it."
+  ]
+ ],
+ "flac-to-wav": [
+  [
+   "Lossless to lossless",
+   "FLAC is compressed without losing detail. Choose a sample rate and bit depth that match your source to avoid reducing it during conversion. The WAV will be larger."
+  ]
+ ],
+ "aac-to-wav": [
+  [
+   "About AAC",
+   "AAC is the lossy audio format used by many phones and video files. Raw .aac files and some variants are not decoded by every browser."
+  ]
+ ],
+ "mp4-to-webm": [
+  [
+   "Why convert MP4",
+   "WebM is useful for web pages and open-source projects. For messaging or editing, MP4 is often more widely accepted, so keep the original."
+  ]
+ ],
+ "mov-to-webm": [
+  [
+   "About MOV files",
+   "MOV is common from iPhones and cameras. Recent iPhones often record HEVC, which some browsers cannot play. If the preview stays black, try Safari or export the clip as H.264 first."
+  ]
+ ],
+ "mkv-to-webm": [
+  [
+   "About MKV files",
+   "MKV is a container that can hold many codecs. Browser support is limited and depends on what is inside, so some MKV files will not load at all."
+  ]
+ ],
+ "audio-trimmer": [
+  [
+   "Choosing cut points",
+   "Times are in seconds. Listen around the start and end and leave a fraction of a second of space so words are not clipped. The result is saved as WAV."
+  ]
+ ],
+ "video-trimmer": [
+  [
+   "How trimming works",
+   "The chosen section is re-recorded rather than copied, so it takes about as long as the section and the result is WebM. Cuts may land a fraction of a second early or late."
+  ]
+ ],
+ "merge-wav-audio": [
+  [
+   "Before merging",
+   "Order the files as you want to hear them. Recordings made with different levels will still differ in loudness, because no volume matching is applied."
+  ]
+ ],
+ "audio-metadata": [
+  [
+   "Reading the results",
+   "Sample rate is how many samples are stored each second and channels tells you mono or stereo. Some values describe the audio after your browser decoded it, not the original file."
+  ]
+ ],
+ "video-metadata": [
+  [
+   "Reading the results",
+   "Width and height give the resolution, such as 1920 × 1080. Use it with duration and file size to judge the average bitrate before compressing."
+  ]
+ ],
+ "srt-to-vtt": [
+  [
+   "SRT and VTT",
+   "Both are plain text subtitle files. VTT starts with a WEBVTT line and writes milliseconds with a dot, and it is the format web video players expect."
+  ],
+  [
+   "Characters look wrong",
+   "Save the SRT file as UTF-8 in a text editor before converting."
+  ]
+ ],
+ "vtt-to-srt": [
+  [
+   "When to use SRT",
+   "Many desktop players and video editors accept SRT but not VTT. Styling and positioning from VTT are dropped."
+  ]
+ ]
+}

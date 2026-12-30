@@ -7,6 +7,7 @@ import EXAMPLES from '../data/toolExamples.json';
 import QUESTIONS from '../data/toolQuestions.json';
 import EDITOR_PAGES from '../data/editorPages.json';
 import EXTRA_LINKS from '../data/extraLinks.json';
+import DETAILS from '../data/toolDetails.json';
 import { TOOLS_SEO } from '../data/toolsSeo';
 import type { ActivePlatformTool } from './PdfToolsSuite';
 import { useSiteTranslation } from './SiteTranslation';
@@ -21,6 +22,8 @@ export function ToolArticle({ tool, route }: { tool: ActivePlatformTool; route?:
   const related = page ? page.related : RELATED[tool].map((id) => [`/${id}/`, TOOLS_SEO[id as ActivePlatformTool].name]);
   const links = page ? related : [...related, ...(EXTRA_LINKS[tool as keyof typeof EXTRA_LINKS] || [])];
   const questions = page?.questions || QUESTIONS[tool as keyof typeof QUESTIONS] || [];
+  // The longer guidance is written in English, so it is shown only when the page is in English.
+  const details = tr('What to check') === 'What to check' ? (DETAILS as Record<string, string[][]>)[page ? route! : tool] || [] : [];
   return (
     <article className="mx-auto max-w-4xl space-y-6 px-4 py-10 text-slate-700 sm:px-6 dark:text-slate-300">
       <section>
@@ -34,6 +37,10 @@ export function ToolArticle({ tool, route }: { tool: ActivePlatformTool; route?:
         <p className="mt-2 leading-relaxed">{tr(content.note)}</p>
         {!page && <p className="mt-2 leading-relaxed">{tr(EXAMPLES[tool])}</p>}
       </section>
+      {details.map(([heading, text]) => <section key={heading}>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">{heading}</h2>
+        <p className="mt-2 leading-relaxed">{text}</p>
+      </section>)}
       {questions.length > 0 && <section>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white"><T text={"Frequently Asked Questions"} /></h2>
           <dl className="mt-3 space-y-4">{questions.map(({ question, answer }) => <div key={question}>

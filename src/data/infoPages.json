@@ -13,6 +13,18 @@
         "Choose a tool, select a file or enter text, adjust the available settings and download the result. Keep the original and review the output before sharing it."
       ],
       [
+        "What you can do here",
+        "PDF tools cover creating, merging, splitting, cropping, watermarking, signing, password protecting and unlocking documents, plus conversions between PDF, images, text and Office formats. Media tools cover converting, trimming, compressing and inspecting audio, video and subtitle files."
+      ],
+      [
+        "How we handle your files",
+        "Processing happens in your browser. You do not need an account, and the files you choose are not sent to a MyPDFBuilder conversion server."
+      ],
+      [
+        "Our approach",
+        "Each tool page says which formats it accepts, what can be lost and what it does not do. For example, the compressor does not resample images, and Sign PDF adds a visual signature, not a certificate-based one."
+      ],
+      [
         "Contact",
         "Use the contact page to prepare an email with a question or suggestion."
       ]
@@ -26,6 +38,10 @@
       [
         "Questions and feedback",
         "Email support@mypdfbuilder.com with the tool name, the steps you followed and what happened. Avoid including document contents unless they are needed to explain the issue."
+      ],
+      [
+        "What to include",
+        "Tell us your device and browser, the tool page address, the file type and approximate size, and the exact message shown. Never email passwords, identity documents or confidential files."
       ],
       [
         "Using the contact form",
@@ -43,6 +59,10 @@
         "The conversion tools process selected document contents in your browser. The application does not send those contents to a MyPDFBuilder server. Downloaded copies remain on your device."
       ],
       [
+        "Passwords and signatures",
+        "Passwords typed into Protect PDF or Unlock PDF, and signatures created in Sign PDF, are used in your browser for that task. They are not sent to MyPDFBuilder and are not saved in browser storage."
+      ],
+      [
         "Audio and video processing",
         "Audio and video tools use browser-provided media decoding and recording on your device. Selected media is not uploaded to a MyPDFBuilder conversion server. Codec support varies by browser, and each tool displays its input size and duration limits."
       ],
@@ -52,7 +72,7 @@
       ],
       [
         "Hosting and contact",
-        "Hosting services may process routine request information such as IP address, browser details and requested URLs to serve pages. Provider retention periods have not been verified. The contact form opens an email draft that you choose whether to send."
+        "Hosting services may process routine request information such as IP address, browser details and requested URLs to serve pages. Retention periods are set by the hosting provider. The contact form opens an email draft that you choose whether to send."
       ],
       [
         "Cookies and similar technologies",
@@ -84,6 +104,14 @@
       [
         "Availability",
         "The tools are provided as available. Features and limits may change. Avoid relying on a generated file as your only copy of important material."
+      ],
+      [
+        "Signatures and passwords",
+        "Sign PDF adds a visual electronic signature and does not verify identity or guarantee legal acceptance. Only unlock or change documents you own or are authorised to change. Forgotten passwords cannot be recovered."
+      ],
+      [
+        "Acceptable use",
+        "Do not use the tools to infringe copyright, forge documents, impersonate others or break the law."
       ],
       [
         "Liability",

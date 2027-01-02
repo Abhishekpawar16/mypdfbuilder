@@ -1,0 +1,282 @@
+{
+ "": {
+  "hash": "f8363c0dbe0ab90a",
+  "date": "2027-01-02"
+ },
+ "tools": {
+  "hash": "97ca897f266a197d",
+  "date": "2026-12-30"
+ },
+ "text-to-pdf": {
+  "hash": "194e66c73cdc7f92",
+  "date": "2026-12-30"
+ },
+ "jpg-to-pdf": {
+  "hash": "48377d8e9c43aa47",
+  "date": "2026-12-30"
+ },
+ "merge-pdf": {
+  "hash": "687c34e8d9dabed7",
+  "date": "2026-12-30"
+ },
+ "split-pdf": {
+  "hash": "3c6d17cbf4c76612",
+  "date": "2026-12-30"
+ },
+ "compress-pdf": {
+  "hash": "6ebe07218c426662",
+  "date": "2026-12-30"
+ },
+ "pdf-to-jpg": {
+  "hash": "6c1702c1e27fb040",
+  "date": "2026-12-30"
+ },
+ "pdf-to-text": {
+  "hash": "f57e65b5120f4f08",
+  "date": "2026-12-30"
+ },
+ "html-to-pdf": {
+  "hash": "5b7ca99f0b41ea73",
+  "date": "2026-12-30"
+ },
+ "word-to-pdf": {
+  "hash": "90ad42698eaf5b05",
+  "date": "2026-12-30"
+ },
+ "powerpoint-to-pdf": {
+  "hash": "f6d22d8a35006635",
+  "date": "2026-12-30"
+ },
+ "excel-to-pdf": {
+  "hash": "e5b79f9089e16573",
+  "date": "2026-12-30"
+ },
+ "pdf-to-word": {
+  "hash": "631408e28c76e81c",
+  "date": "2026-12-30"
+ },
+ "pdf-to-powerpoint": {
+  "hash": "6dca60197f0e1d04",
+  "date": "2026-12-30"
+ },
+ "pdf-to-excel": {
+  "hash": "5844f2a490f4d044",
+  "date": "2026-12-30"
+ },
+ "pdf-to-pdfa": {
+  "hash": "8e82dce0ed2be2ff",
+  "date": "2026-12-30"
+ },
+ "edit-pdf": {
+  "hash": "a185069a684d0e89",
+  "date": "2026-12-30"
+ },
+ "sign-pdf": {
+  "hash": "75381e7001ccf279",
+  "date": "2026-12-30"
+ },
+ "protect-pdf": {
+  "hash": "17cde9845b6fc313",
+  "date": "2026-12-30"
+ },
+ "unlock-pdf": {
+  "hash": "73101210194b4661",
+  "date": "2026-12-30"
+ },
+ "crop-pdf": {
+  "hash": "fef95145b08ddc1c",
+  "date": "2027-01-02"
+ },
+ "watermark-pdf": {
+  "hash": "26be09c0becbe23c",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools": {
+  "hash": "9deac48aaf7a3c02",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/compress-video": {
+  "hash": "e51af791eecc315f",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/video-to-webm": {
+  "hash": "10e1fa7493286029",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/extract-audio": {
+  "hash": "49439988e115f556",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/audio-to-wav": {
+  "hash": "a26d6f2c84bb2706",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/compress-audio": {
+  "hash": "fc1b3fc41f1c86c4",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/mp3-to-wav": {
+  "hash": "274771d4dca1641a",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/m4a-to-wav": {
+  "hash": "d9d83bf62f2ac68b",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/ogg-to-wav": {
+  "hash": "96f78268fdb08874",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/flac-to-wav": {
+  "hash": "4b15f1371a18e6d0",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/aac-to-wav": {
+  "hash": "dbc123db1d611f39",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/mp4-to-webm": {
+  "hash": "16892dd8aa45dc64",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/mov-to-webm": {
+  "hash": "6e5fb2be6b9adaa7",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/mkv-to-webm": {
+  "hash": "b9a84a76dd0dd98c",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/audio-trimmer": {
+  "hash": "c7d5691cf944c3c0",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/video-trimmer": {
+  "hash": "aafcd8c8cfb302b8",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/merge-wav-audio": {
+  "hash": "c352a1acdc6bba1d",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/audio-metadata": {
+  "hash": "43d9d1d07ccfce5e",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/video-metadata": {
+  "hash": "4abbed395ec52470",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/srt-to-vtt": {
+  "hash": "d651f6399bbd1553",
+  "date": "2027-01-02"
+ },
+ "audio-video-tools/vtt-to-srt": {
+  "hash": "cf18b973a0ed9192",
+  "date": "2027-01-02"
+ },
+ "faq": {
+  "hash": "ec9cbfe43228b1b1",
+  "date": "2026-12-30"
+ },
+ "guides": {
+  "hash": "8895f76719109efd",
+  "date": "2026-12-30"
+ },
+ "guides/images-in-one-pdf": {
+  "hash": "3c1638ef39fb5c77",
+  "date": "2027-01-02"
+ },
+ "guides/merge-pdfs": {
+  "hash": "bc5c5ca95c1a38d6",
+  "date": "2027-01-02"
+ },
+ "guides/split-pdf-pages": {
+  "hash": "55e2e1cc28b03546",
+  "date": "2027-01-02"
+ },
+ "guides/reduce-pdf-size": {
+  "hash": "44ac0057c170520d",
+  "date": "2027-01-02"
+ },
+ "guides/a4-vs-letter": {
+  "hash": "447ca538172b2da4",
+  "date": "2027-01-02"
+ },
+ "guides/portrait-or-landscape": {
+  "hash": "acebe9dff5dac787",
+  "date": "2027-01-02"
+ },
+ "guides/prepare-application-documents": {
+  "hash": "2d106408577fc498",
+  "date": "2027-01-02"
+ },
+ "guides/pdf-wont-open": {
+  "hash": "6f6f4c115a2d70d1",
+  "date": "2027-01-02"
+ },
+ "guides/text-documents-to-pdf": {
+  "hash": "3a3fb00c04429070",
+  "date": "2027-01-02"
+ },
+ "guides/image-quality-in-pdfs": {
+  "hash": "c374a1082ef3a746",
+  "date": "2027-01-02"
+ },
+ "guides/password-protect-a-pdf": {
+  "hash": "bfd7fe44852a3ef6",
+  "date": "2027-01-02"
+ },
+ "guides/add-signature-to-pdf": {
+  "hash": "21e0ffdd3575d650",
+  "date": "2027-01-02"
+ },
+ "guides/add-watermark-to-pdf": {
+  "hash": "e86394b874144935",
+  "date": "2027-01-02"
+ },
+ "guides/crop-pdf-pages": {
+  "hash": "a2fcbe1a38235e42",
+  "date": "2027-01-02"
+ },
+ "guides/pdf-to-word-editing": {
+  "hash": "e8c97ede573e6c43",
+  "date": "2027-01-02"
+ },
+ "about": {
+  "hash": "1757a1cfa497cf19",
+  "date": "2026-12-30"
+ },
+ "contact": {
+  "hash": "c60f52b27d9e644c",
+  "date": "2026-12-30"
+ },
+ "privacy-policy": {
+  "hash": "170d5dd04eab9e1f",
+  "date": "2026-12-30"
+ },
+ "terms": {
+  "hash": "084530c54a841a93",
+  "date": "2026-12-30"
+ },
+ "disclaimer": {
+  "hash": "aee43f196ba811df",
+  "date": "2026-12-30"
+ },
+ "file-processing": {
+  "hash": "3231e2348bf47f84",
+  "date": "2026-12-30"
+ },
+ "audio-tools": {
+  "hash": "f67356105a7ecbbb",
+  "date": "2027-01-02"
+ },
+ "video-tools": {
+  "hash": "0a6bb3dc84febeab",
+  "date": "2027-01-02"
+ },
+ "subtitle-tools": {
+  "hash": "925f1ea060c70b67",
+  "date": "2027-01-02"
+ }
+}

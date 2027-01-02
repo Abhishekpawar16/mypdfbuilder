@@ -38,7 +38,13 @@
         "Does converting reduce photo quality?",
         "No extra lossy compression is applied. A small photo enlarged to fill a page can still look soft."
       ]
-    ]
+    ],
+    "image": {
+      "src": "/guide-images/images-in-one-pdf.jpg",
+      "width": 820,
+      "height": 767,
+      "alt": "JPG to PDF tool with a picture added and page size, orientation and margin choices"
+    }
   },
   {
     "slug": "merge-pdfs",
@@ -75,7 +81,13 @@
         "Is there an order limit?",
         "You can move any file up or down before merging. Pages inside each file keep their order."
       ]
-    ]
+    ],
+    "image": {
+      "src": "/guide-images/merge-pdfs.jpg",
+      "width": 820,
+      "height": 712,
+      "alt": "Merge PDF tool with two files listed in order and the Merge and Download button"
+    }
   },
   {
     "slug": "split-pdf-pages",
@@ -112,7 +124,13 @@
         "Is my original changed?",
         "No. The selected pages are written to a new file."
       ]
-    ]
+    ],
+    "image": {
+      "src": "/guide-images/split-pdf-pages.jpg",
+      "width": 820,
+      "height": 654,
+      "alt": "Split PDF tool with the page range 1-2 entered"
+    }
   },
   {
     "slug": "reduce-pdf-size",
@@ -149,7 +167,13 @@
         "Can I reach an exact size such as 200 KB?",
         "Not with this tool. It has no target-size setting and does not resample images."
       ]
-    ]
+    ],
+    "image": {
+      "src": "/guide-images/reduce-pdf-size.jpg",
+      "width": 820,
+      "height": 676,
+      "alt": "Compress PDF tool showing the object stream and metadata options"
+    }
   },
   {
     "slug": "a4-vs-letter",
@@ -377,7 +401,13 @@
         "Will it open on a phone?",
         "Current PDF viewers support AES-256. Very old readers may not."
       ]
-    ]
+    ],
+    "image": {
+      "src": "/guide-images/password-protect-a-pdf.jpg",
+      "width": 820,
+      "height": 872,
+      "alt": "Protect PDF tool with password and confirm password fields"
+    }
   },
   {
     "slug": "add-signature-to-pdf",
@@ -415,7 +445,13 @@
         "Can I reuse my signature later?",
         "It is not saved. Upload an image of it if you sign often."
       ]
-    ]
+    ],
+    "image": {
+      "src": "/guide-images/add-signature-to-pdf.jpg",
+      "width": 820,
+      "height": 900,
+      "alt": "Sign PDF tool with the Draw, Type and Upload image choices"
+    }
   },
   {
     "slug": "add-watermark-to-pdf",

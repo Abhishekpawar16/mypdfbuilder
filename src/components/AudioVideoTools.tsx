@@ -4,6 +4,12 @@ import { useSiteTranslation } from './SiteTranslation';
 import { MEDIA_ICONS, mediaGroupFor, type MediaGroupTitle } from '../data/catalog';
 import { RelatedGuides } from './SharedLandingSections';
 import tools from '../data/audioVideoTools.json';
+import CATEGORIES from '../data/mediaCategories.json';
+
+const categoryOf = (slug: string) => {
+  const category = CATEGORIES.find((item) => item.tools.includes(slug)) || CATEGORIES[0];
+  return { url: `/${category.slug}/`, name: category.name };
+};
 import MEDIA_DETAILS from '../data/mediaDetails.json';
 
 type AudioVideoTool = (typeof tools)[number] & { extensions?: string[]; target?: string };
@@ -196,6 +202,7 @@ function AudioVideoLanding({ tr }: { tr: (phrase: string) => string }) {
         <div>
           <h1 className="text-4xl font-bold leading-[1.05] sm:text-5xl">{tr('Free Online Audio & Video Tools')}</h1>
           <p className="mpb-lead mt-4 max-w-xl">{tr('Convert, compress, trim, extract and inspect audio and video files with browser-based tools.')}</p>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-media-700 dark:text-media-300">{CATEGORIES.map((category) => <a key={category.slug} className="underline" href={`/${category.slug}/`}>{category.name}</a>)}</p>
           <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500 dark:text-slate-400">{tr('Files are processed on your device when your browser supports the selected format. Speech transcription is not available.')}</p>
           <label className="relative mt-6 block max-w-xl"><span className="sr-only">{tr('Search audio and video tools')}</span><Search className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-media-600" aria-hidden="true" /><input aria-label={tr('Search audio and video tools')} value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth' }); }} placeholder={tr('Search audio and video tools...')} className="mpb-input pe-4 ps-12 focus:border-media-500 focus:ring-media-100 dark:focus:ring-media-950" /></label>
         </div>
@@ -530,8 +537,8 @@ function AudioVideoWorkspace({ tool, tr }: { tool: AudioVideoTool; tr: (phrase: 
   const howToSteps = tr(generalSteps[0]) === generalSteps[0] ? tool.steps : generalSteps.map(tr);
   const resultPercent = file && output ? Math.round((output.size / file.size) * 100) : 0;
   return <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-    <nav aria-label={tr('Breadcrumb')} className="mb-5 text-sm text-slate-500"><a href="/" className="hover:text-media-700">MyPDFBuilder</a><span aria-hidden="true"> / </span><a href="/audio-video-tools/" className="hover:text-media-700">{tr('Audio & Video Tools')}</a><span aria-hidden="true"> / </span><span aria-current="page">{tr(tool.name)}</span></nav>
-    <div className="mb-8 flex items-start gap-4"><span className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.2rem] bg-media-600 text-white`}><ToolIcon className="h-6 w-6" /></span><div><span className="inline-flex items-center gap-2 rounded-full border border-media-100 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[.13em] text-media-800 dark:text-media-300"><CategoryIcon className="h-4 w-4" />{tr(mediaGroupFor(tool))}</span><h1 className="mt-2 text-3xl font-black tracking-tight text-ink sm:text-4xl dark:text-white">{tr(tool.name)}</h1><p className="mt-2 max-w-3xl text-base leading-7 text-slate-600 dark:text-slate-400">{tr(tool.description)}</p></div></div>
+    <nav aria-label={tr('Breadcrumb')} className="mb-5 text-sm text-slate-500"><a href="/" className="hover:text-media-700">MyPDFBuilder</a><span aria-hidden="true"> / </span><a href="/audio-video-tools/" className="hover:text-media-700">{tr('Audio & Video Tools')}</a><span aria-hidden="true"> / </span><a href={categoryOf(tool.slug).url} className="hover:text-media-700">{categoryOf(tool.slug).name}</a><span aria-hidden="true"> / </span><span aria-current="page">{tr(tool.name)}</span></nav>
+    <div className="mb-8 flex items-start gap-4"><span className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.2rem] bg-media-600 text-white`}><ToolIcon className="h-6 w-6" /></span><div><span className="inline-flex items-center gap-2 rounded-full border border-media-100 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[.13em] text-media-800 dark:text-media-300"><CategoryIcon className="h-4 w-4" />{tr(mediaGroupFor(tool))}</span><h1 className="mt-2 text-3xl font-black tracking-tight text-ink sm:text-4xl dark:text-white">{tr(tool.name) === tool.name ? tool.h1 : tr(tool.name)}</h1><p className="mt-2 max-w-3xl text-base leading-7 text-slate-600 dark:text-slate-400">{tr(tool.description)}</p></div></div>
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,.75fr)]">
       <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-7" aria-label={`${tool.name} workspace`}>
         <input ref={inputRef} data-testid="av-file-input" className="sr-only" type="file" multiple={mode === 'audio-merge'} accept={tool.accept} onChange={(event) => acceptFile(event.currentTarget.files?.[0], event.currentTarget.files || undefined)} />

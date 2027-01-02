@@ -4,7 +4,7 @@ test('homepage exposes consistent brand signals and core tool links in HTML', as
   const response = await request.get('/');
   expect(response.status()).toBe(200);
   const html = await response.text();
-  expect(html).toContain('<title>MyPDFBuilder – Free Online Client-Side PDF Tools &amp; Text to PDF Converter</title>');
+  expect(html).toContain('<title>MyPDFBuilder – Free PDF, Audio &amp; Video Tools Online</title>');
   expect(html).toContain('rel="canonical" href="https://mypdfbuilder.com/"');
   expect(html).toContain('<h1>One clean workspace for PDF, Audio &amp; Video files.</h1>');
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -14,7 +14,7 @@ test('homepage exposes consistent brand signals and core tool links in HTML', as
     expect(html).toContain(`href="/${slug}/"`);
   }
   await page.goto('/');
-  await expect(page).toHaveTitle('MyPDFBuilder – Free Online Client-Side PDF Tools & Text to PDF Converter');
+  await expect(page).toHaveTitle('MyPDFBuilder – Free PDF, Audio & Video Tools Online');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('One clean workspace for PDF, Audio & Video files.');
 });
 

@@ -46,7 +46,8 @@
         "/guides/crop-pdf-pages/",
         "How to crop PDF pages"
       ]
-    ]
+    ],
+    "h1": "Crop PDF Pages"
   },
   "watermark-pdf": {
     "name": "Watermark PDF",
@@ -95,6 +96,7 @@
         "/guides/add-watermark-to-pdf/",
         "How to add a watermark to a PDF"
       ]
-    ]
+    ],
+    "h1": "Add a Watermark to PDF"
   }
 }

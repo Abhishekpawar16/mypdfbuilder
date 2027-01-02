@@ -1,6 +1,10 @@
 {
  "compress-video": [
   [
+   "When to use it",
+   "Useful when an email, form or chat app rejects a clip for being too large, or when you want a lighter copy to share."
+  ],
+  [
    "What makes a video large",
    "Size is mostly bitrate multiplied by length. The small, balanced and quality profiles target about 0.7, 1.5 and 3 Mbps for video. Lowering the resolution helps the picture hold up at a low bitrate. Output is captured at 24 frames per second."
   ],
@@ -10,6 +14,10 @@
   ]
  ],
  "video-to-webm": [
+  [
+   "When to use it",
+   "Useful when a web page or project asks for WebM and your source is another format your browser can play."
+  ],
   [
    "About WebM",
    "WebM is an open format that usually holds VP8 or VP9 video with Opus audio. It plays in modern browsers, but some phones, TVs and editing programs expect MP4, so check where you will use it."
@@ -21,6 +29,10 @@
  ],
  "extract-audio": [
   [
+   "When to use it",
+   "Useful for keeping the sound of a recorded talk, lecture or interview without the picture, when you have the right to use it."
+  ],
+  [
    "What you get",
    "An audio-only file in whichever format your browser can record, often WebM with Opus. It is recorded as the video plays, so it takes about as long as the clip."
   ],
@@ -30,6 +42,10 @@
   ]
  ],
  "audio-to-wav": [
+  [
+   "When to use it",
+   "Useful when you have a mix of audio formats and an editor, phone system or device that accepts only WAV."
+  ],
   [
    "WAV, MP3 and lossy audio",
    "WAV here is uncompressed PCM. MP3, AAC and OGG are lossy: they discard detail to save space. Converting them to WAV makes editing easier but cannot restore what was discarded."
@@ -41,6 +57,10 @@
  ],
  "compress-audio": [
   [
+   "When to use it",
+   "Useful for voice recordings saved as large WAV files that you need to email or archive."
+  ],
+  [
    "How WAV compression works",
    "The file shrinks by storing less data: a lower sample rate, one channel instead of two, or fewer bits per sample. Speech usually survives this well; music loses high frequencies and width."
   ],
@@ -51,11 +71,19 @@
  ],
  "mp3-to-wav": [
   [
+   "When to use it",
+   "Useful for bringing a downloaded voice-over or your own MP3 recording into software that expects WAV."
+  ],
+  [
    "Why convert MP3",
    "Some editors, phone systems and hardware samplers accept only WAV. Expect the file to grow several times over."
   ]
  ],
  "m4a-to-wav": [
+  [
+   "When to use it",
+   "Useful for voice memos from a phone that you want to edit or transcribe in desktop software that does not read M4A."
+  ],
   [
    "About M4A",
    "M4A is a container that usually holds AAC, and sometimes Apple Lossless. Browsers differ in which they can decode, so if one browser fails, try another."
@@ -63,11 +91,19 @@
  ],
  "ogg-to-wav": [
   [
+   "When to use it",
+   "Useful for game sounds and voice messages saved as OGG that another program will not open."
+  ],
+  [
    "About OGG",
    "OGG is an open container, most often with Vorbis or Opus audio. It is common in games and voice messages. Some versions of Safari cannot decode it."
   ]
  ],
  "flac-to-wav": [
+  [
+   "When to use it",
+   "Useful for burning, sampling or editing a lossless recording in software that does not support FLAC."
+  ],
   [
    "Lossless to lossless",
    "FLAC is compressed without losing detail. Choose a sample rate and bit depth that match your source to avoid reducing it during conversion. The WAV will be larger."
@@ -75,11 +111,19 @@
  ],
  "aac-to-wav": [
   [
+   "When to use it",
+   "Useful when a raw AAC file from a recorder or extracted from a video needs editing."
+  ],
+  [
    "About AAC",
    "AAC is the lossy audio format used by many phones and video files. Raw .aac files and some variants are not decoded by every browser."
   ]
  ],
  "mp4-to-webm": [
+  [
+   "When to use it",
+   "Useful for adding a clip to a website that serves WebM alongside or instead of MP4."
+  ],
   [
    "Why convert MP4",
    "WebM is useful for web pages and open-source projects. For messaging or editing, MP4 is often more widely accepted, so keep the original."
@@ -87,11 +131,19 @@
  ],
  "mov-to-webm": [
   [
+   "When to use it",
+   "Useful for putting a phone or camera clip on a web page without installing a video editor."
+  ],
+  [
    "About MOV files",
    "MOV is common from iPhones and cameras. Recent iPhones often record HEVC, which some browsers cannot play. If the preview stays black, try Safari or export the clip as H.264 first."
   ]
  ],
  "mkv-to-webm": [
+  [
+   "When to use it",
+   "Useful when an MKV screen recording needs to play directly in a browser."
+  ],
   [
    "About MKV files",
    "MKV is a container that can hold many codecs. Browser support is limited and depends on what is inside, so some MKV files will not load at all."
@@ -99,11 +151,19 @@
  ],
  "audio-trimmer": [
   [
+   "When to use it",
+   "Useful for removing silence at the start of a recording, or cutting one answer out of a long interview."
+  ],
+  [
    "Choosing cut points",
    "Times are in seconds. Listen around the start and end and leave a fraction of a second of space so words are not clipped. The result is saved as WAV."
   ]
  ],
  "video-trimmer": [
+  [
+   "When to use it",
+   "Useful for cutting the dead time before and after a screen recording or picking one moment to share."
+  ],
   [
    "How trimming works",
    "The chosen section is re-recorded rather than copied, so it takes about as long as the section and the result is WebM. Cuts may land a fraction of a second early or late."
@@ -111,11 +171,19 @@
  ],
  "merge-wav-audio": [
   [
+   "When to use it",
+   "Useful for joining takes of a narration, or putting an intro before a recording."
+  ],
+  [
    "Before merging",
    "Order the files as you want to hear them. Recordings made with different levels will still differ in loudness, because no volume matching is applied."
   ]
  ],
  "audio-metadata": [
+  [
+   "When to use it",
+   "Useful for checking that a recording meets a length or size rule before you submit it."
+  ],
   [
    "Reading the results",
    "Sample rate is how many samples are stored each second and channels tells you mono or stereo. Some values describe the audio after your browser decoded it, not the original file."
@@ -123,11 +191,19 @@
  ],
  "video-metadata": [
   [
+   "When to use it",
+   "Useful for checking resolution and length before uploading to a site with limits."
+  ],
+  [
    "Reading the results",
    "Width and height give the resolution, such as 1920 × 1080. Use it with duration and file size to judge the average bitrate before compressing."
   ]
  ],
  "srt-to-vtt": [
+  [
+   "When to use it",
+   "Useful when you have SRT captions and need to attach them to a video on a web page."
+  ],
   [
    "SRT and VTT",
    "Both are plain text subtitle files. VTT starts with a WEBVTT line and writes milliseconds with a dot, and it is the format web video players expect."
@@ -138,6 +214,10 @@
   ]
  ],
  "vtt-to-srt": [
+  [
+   "When to use it",
+   "Useful when captions downloaded as VTT need to open in a desktop player or editor."
+  ],
   [
    "When to use SRT",
    "Many desktop players and video editors accept SRT but not VTT. Styling and positioning from VTT are dropped."

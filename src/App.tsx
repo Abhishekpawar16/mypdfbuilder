@@ -175,7 +175,7 @@ export default function App() {
   useEffect(() => {
     const title = isAudioVideoPage
       ? (audioVideoTool?.seoTitle || 'Audio & Video Tools | MyPDFBuilder')
-      : isDirectory ? 'All PDF Tools – Free Online | MyPDFBuilder' : isHome ? 'MyPDFBuilder – Free Online Client-Side PDF Tools & Text to PDF Converter' : activeSeo.seoTitle;
+      : isDirectory ? 'All PDF Tools – Free Online | MyPDFBuilder' : isHome ? 'MyPDFBuilder – Free PDF, Audio & Video Tools Online' : activeSeo.seoTitle;
     const description = isAudioVideoPage
       ? (audioVideoTool?.seoDescription || 'Convert, compress and extract compatible media files locally with MyPDFBuilder Audio & Video Tools.')
       : isHome ? 'Create, combine and convert documents with free browser PDF tools. Explore formats, settings and practical PDF guides.' : activeSeo.seoDescription;

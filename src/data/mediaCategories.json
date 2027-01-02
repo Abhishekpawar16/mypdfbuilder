@@ -1,0 +1,82 @@
+[
+ {
+  "slug": "audio-tools",
+  "name": "Audio Tools",
+  "title": "Free Online Audio Tools – Convert, Trim and Merge | MyPDFBuilder",
+  "h1": "Free Online Audio Tools",
+  "description": "Convert audio to WAV, cut and join clips, shrink WAV files and check audio details. The tools run in your browser with no upload.",
+  "intro": "Prepare audio for editing, sharing or a system that only accepts WAV. Every tool here runs on your device.",
+  "tools": [
+   "extract-audio",
+   "audio-to-wav",
+   "mp3-to-wav",
+   "m4a-to-wav",
+   "ogg-to-wav",
+   "flac-to-wav",
+   "aac-to-wav",
+   "compress-audio",
+   "audio-trimmer",
+   "merge-wav-audio",
+   "audio-metadata"
+  ],
+  "sections": [
+   [
+    "Which tool should I use?",
+    "Use a format-specific converter if you know your file type, or Audio to WAV for anything your browser can play. To shorten a recording use the cutter, and to join recordings convert them to WAV first, then merge."
+   ],
+   [
+    "Limits",
+    "Audio files can be up to 50 MB and five minutes. The output of these tools is WAV, except Extract Audio, which saves the format your browser can record. MP3 output is not offered."
+   ]
+  ]
+ },
+ {
+  "slug": "video-tools",
+  "name": "Video Tools",
+  "title": "Free Online Video Tools – Compress, Convert and Trim | MyPDFBuilder",
+  "h1": "Free Online Video Tools",
+  "description": "Compress, trim and convert videos to WebM and check video details in your browser. No account and no upload to a server.",
+  "intro": "Shrink a clip, cut out the part you need or make a WebM copy. The video is processed on your device.",
+  "tools": [
+   "compress-video",
+   "video-to-webm",
+   "mp4-to-webm",
+   "mov-to-webm",
+   "mkv-to-webm",
+   "video-trimmer",
+   "video-metadata"
+  ],
+  "sections": [
+   [
+    "Which tool should I use?",
+    "Use Compress Video when a file is too large, the cutter when it is too long, and a WebM converter when a site or project asks for WebM. Check the details of a file first if you are not sure what you have."
+   ],
+   [
+    "Limits",
+    "Videos can be up to 100 MB and ten minutes. Output is WebM, and conversion takes about as long as the video plays. Your browser must be able to play the source file."
+   ]
+  ]
+ },
+ {
+  "slug": "subtitle-tools",
+  "name": "Subtitle Tools",
+  "title": "Subtitle Converter Tools – SRT and VTT Online | MyPDFBuilder",
+  "h1": "Subtitle Conversion Tools",
+  "description": "Convert subtitle files between SRT and WebVTT in your browser. Free, with no upload. Speech transcription is not offered.",
+  "intro": "Change a subtitle file to the format your player or editor expects.",
+  "tools": [
+   "srt-to-vtt",
+   "vtt-to-srt"
+  ],
+  "sections": [
+   [
+    "SRT or VTT?",
+    "Web video players expect WebVTT. Many desktop players and editing programs expect SRT. The two hold the same timed text, with small differences in how timestamps and styling are written."
+   ],
+   [
+    "What is not included",
+    "These tools convert existing subtitle files. They do not transcribe speech or create subtitles from audio or video."
+   ]
+  ]
+ }
+]
